@@ -1,3 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 运行时数据：settings.json / comicbox.db / language
+data/
+
+# 本地依赖与 Xray 内核（Dockerfile 从官方 Release 获取）
+node_modules/
+bin/
 __pycache__/
 *.py[cod]
 *.so
