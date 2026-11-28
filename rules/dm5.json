@@ -1,0 +1,442 @@
+{
+  "id": "dm5",
+  "version": 1,
+  "name": "动漫屋",
+  "baseUrl": "https://www.dm5.com",
+  "searchPath": "/search?title={q}&language=1&f=2",
+  "listPath": "/pagerdata.ashx?d=1&t=2&pageindex=1&sc=1",
+  "filters": [
+    {
+      "label": "进度",
+      "key": "tst",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "value": "1"
+        },
+        {
+          "label": "完结",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "标签",
+      "key": "tagid",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "搞笑",
+          "value": "37"
+        },
+        {
+          "label": "奇幻",
+          "value": "14"
+        },
+        {
+          "label": "热血",
+          "value": "31"
+        },
+        {
+          "label": "悬疑",
+          "value": "17"
+        },
+        {
+          "label": "科幻",
+          "value": "25"
+        },
+        {
+          "label": "校园",
+          "value": "1"
+        },
+        {
+          "label": "恋爱",
+          "value": "26"
+        },
+        {
+          "label": "战争",
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "label": "受众",
+      "key": "tgroup",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "少年向",
+          "value": "1"
+        },
+        {
+          "label": "少女向",
+          "value": "2"
+        },
+        {
+          "label": "青年向",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "tarea",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "港台",
+          "value": "35"
+        },
+        {
+          "label": "日韩",
+          "value": "36"
+        },
+        {
+          "label": "大陆",
+          "value": "37"
+        },
+        {
+          "label": "欧美",
+          "value": "52"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "tsort",
+      "options": [
+        {
+          "label": "默认",
+          "value": ""
+        },
+        {
+          "label": "更新时间",
+          "value": "2"
+        },
+        {
+          "label": "热门人气",
+          "value": "4"
+        }
+      ]
+    }
+  ],
+  "listPattern": "\\{\"Id\":\\d+,(?:\"Author\":\\[\"(?P<author>[^\"]*)\"(?:,[^\\]]*)?\\],)?\"Url\":\"(?P<id>/manhua-[^\"]+)\"[^}]{0,800}?\"Title\":\"(?P<title>[^\"]+)\"[^}]{0,800}?\"BigPic\":\"(?P<cover>[^\"]+)\"[^}]{0,1200}?\"TagList\":\\[\"(?P<genre>[^\"]*)\"[^}]{0,800}?\"Categorys\":\"(?P<category>[^\"]*)\"[^}]{0,800}?\"Status\":\"(?P<status>[^\"]+)\"",
+  "searchPattern": "<div class=\"mh-item mh-card-wrap\">\\s*<p class=\"mh-cover[^\"]*\"[^>]*background-image:\\s*url\\((?P<cover>[^)]+)\\)[^>]*>[\\s\\S]{0,500}?<h2 class=\"title\">\\s*<a href=\"(?P<id>/manhua-[^\"]+)\"[^>]*title=\"(?P<title>[^\"]+)\"",
+  "titlePattern": "<div class=\"banner_detail_form\">[\\s\\S]{0,600}?<p class=\"title\">\\s*(?P<title>[^<]+?)\\s*<span class=\"right\">",
+  "coverPattern": "<div class=\"banner_detail_form\">[\\s\\S]{0,600}?<div class=\"cover\">\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"subtitle\">作者：<a[^>]*>(?P<author>[^<]+)</a>",
+  "statusPattern": "状态：<span>(?P<status>[^<]+)</span>",
+  "genrePattern": "题材：\\s*(?P<genre>(?:<a[^>]*><span>[^<]+</span></a>\\s*)+)",
+  "descriptionPattern": "<p class=\"content\"[^>]*>(?P<description>[\\s\\S]{0,900}?)</p>",
+  "updatedPattern": "最新[\\s\\S]{0,200}?(?P<updated>\\d{4}-\\d{2}-\\d{2}|今天\\s*\\d{1,2}:\\d{2})",
+  "chapterBlock": "<div id=\"chapterlistload\">[\\s\\S]*?(?=class=\"detail-more\")",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<a\\s+href=\"(?P<id>/m\\d+/)\"[^>]*>\\s*(?:<div class=\"cover\">[\\s\\S]{0,1200}?<p class=\"title[^\"]*\">)?(?P<name>[^<]+?)\\s*<span>（(?P<pages>\\d+)P）</span>",
+  "paidPattern": "<span class=\"detail-lock\"",
+  "accessWindow": 300,
+  "chapterReverse": true,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/m(?P<cid>\\d+)/",
+    "referer": "{chapter}",
+    "strict": true,
+    "error": "该章节暂无可用图片（可能是付费、下架或需要登录的章节）",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "DM5_MID\\s*=\\s*(?P<mid>\\d+);[\\s\\S]*?DM5_CID\\s*=\\s*(?P<cid>\\d+);[\\s\\S]*?DM5_IMAGE_COUNT\\s*=\\s*(?P<total>\\d+);[\\s\\S]*?DM5_VIEWSIGN=\"(?P<sign>[^\"]+)\";[\\s\\S]*?DM5_VIEWSIGN_DT=\"(?P<dt>[^\"]+)\"",
+        "into": "meta"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "mid",
+        "into": "mid"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "cid",
+        "into": "cid"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "total",
+        "into": "total"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "sign",
+        "into": "sign"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "dt",
+        "into": "dt"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "dt": "replace(dt, ' ', '%20')"
+        }
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "start": 1,
+        "end": "{total}",
+        "untilCount": "{total}",
+        "stopIfNoGrowth": true,
+        "max": 400,
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "https://www.dm5.com/chapterfun.ashx?cid={cid}&page={page}&key=&language=1&gtk=6&_cid={cid}&_mid={mid}&_dt={dt}&_sign={sign}",
+            "referer": "{chapter}",
+            "into": "body",
+            "optional": true
+          },
+          {
+            "op": "jsUnpack",
+            "from": "body",
+            "into": "code",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var pix=\"(?P<pix>[^\"]+)\"",
+            "into": "mp"
+          },
+          {
+            "op": "get",
+            "from": "mp",
+            "path": "pix",
+            "into": "pix"
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var key='(?P<key>[^']*)'",
+            "into": "mk"
+          },
+          {
+            "op": "get",
+            "from": "mk",
+            "path": "key",
+            "into": "key"
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var pvalue=\\[(?P<list>[\\s\\S]*?)\\]",
+            "into": "ml"
+          },
+          {
+            "op": "get",
+            "from": "ml",
+            "path": "list",
+            "into": "list"
+          },
+          {
+            "op": "regex",
+            "from": "list",
+            "pattern": "\"(?P<path>[^\"]+)\"",
+            "all": true,
+            "into": "parts"
+          },
+          {
+            "op": "map",
+            "over": "parts",
+            "as": "p",
+            "steps": [
+              {
+                "op": "set",
+                "from": "p.path",
+                "into": "path"
+              },
+              {
+                "op": "branch",
+                "if": {
+                  "value": "{path}",
+                  "empty": false
+                },
+                "then": [
+                  {
+                    "op": "script",
+                    "assign": {
+                      "abs": "1 if startswith(path, 'http') else 0"
+                    }
+                  },
+                  {
+                    "op": "branch",
+                    "if": {
+                      "value": "{abs}",
+                      "equals": "1"
+                    },
+                    "then": [
+                      {
+                        "op": "emit",
+                        "value": "{path}"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "emit",
+                        "value": "{pix}{path}?cid={cid}&key={key}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pagePattern": "<img[^>]+class=\"load-src\"[^>]*data-src=\"(?P<src>[^\"]+)\"",
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": false,
+    "site": "https://www.dm5.com",
+    "logo": "https://css99tel.cdndm5.com/v202609180933/dm5/images/dm5.ico",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "标签",
+        "values": [
+          "全部",
+          "搞笑",
+          "奇幻",
+          "热血",
+          "悬疑",
+          "格斗",
+          "科幻",
+          "励志",
+          "校园",
+          "爱情",
+          "恋爱",
+          "日常",
+          "战争",
+          "其他",
+          "冒险",
+          "后宫",
+          "推理",
+          "魔法",
+          "神鬼",
+          "历史",
+          "同人",
+          "运动",
+          "绅士",
+          "机甲"
+        ]
+      },
+      {
+        "label": "受众",
+        "values": [
+          "全部",
+          "少年向",
+          "少女向",
+          "青年向"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "港台",
+          "日韩",
+          "大陆",
+          "欧美"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "默认",
+          "更新时间",
+          "热门人气"
+        ]
+      },
+      {
+        "label": "付费",
+        "values": [
+          "全部",
+          "免费",
+          "付费",
+          "VIP免费"
+        ]
+      },
+      {
+        "label": "字母",
+        "values": [
+          "全部",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "0-9"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "sites": [
+    "https://www.dm5.com",
+    "https://m.dm5.com"
+  ]
+}

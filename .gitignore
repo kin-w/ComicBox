@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.so
+
+# 本地运行数据与媒体（不发布）
+data/*
+!data/.gitkeep
+comic/*
+photo/*
+manga/*
+.screenshots/
+.trae-html-share-packages/
+.workbuddy/
+
+# 依赖与构建产物
+node_modules/
+.venv/
+venv/
+bin/
+dist/
+build/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

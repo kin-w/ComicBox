@@ -1,0 +1,155 @@
+{
+  "id": "guomanwang",
+  "name": "国漫网",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.guomanwang.com",
+  "sites": [
+    "https://www.guomanwang.com"
+  ],
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "searchPath": "/search?key={q}",
+  "searchPattern": "<li class=\"stui-vodlist__item\">[\\s\\S]{0,200}?<a class=\"stui-vodlist__thumb[^\"]*\" href=\"(?P<id>/\\d+)\"[^>]*data-original=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<h4 class=\"stui-vodlist__title\">\\s*<a[^>]*>(?P<title>[^<]+)</a>",
+  "listPath": "/",
+  "listPattern": "<li class=\"stui-vodlist__item\">[\\s\\S]{0,200}?<a class=\"stui-vodlist__thumb[^\"]*\" href=\"(?P<id>/\\d+)\"[^>]*data-original=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<h4 class=\"stui-vodlist__title\">\\s*<a[^>]*>(?P<title>[^<]+)</a>",
+  "detailPattern": "<h3 class=\"title\">(?P<title>[^<]+)</h3>",
+  "titlePattern": "<h3 class=\"title\">(?P<title>[^<]+)</h3>",
+  "coverPattern": "<img[^>]+data-original=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"data\"><span>作者：</span>(?P<author>[^<]+)</p>",
+  "descriptionPattern": "<div class=\"stui-content__desc[^\"]*\">(?P<description>[^<]+)</div>",
+  "publishedPattern": "<span class=\"text-muted hidden-xs\">年份：</span>(?P<published>\\d{4})",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li><a href=\"(?P<id>/\\d+/\\d+\\.html)\">(?P<name>[^<]+)</a></li>",
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/(?P<comicId>\\d+)/(?P<chapterId>\\d+)\\.html",
+    "referer": "{chapter}",
+    "minPages": 1,
+    "error": "章节图片参数解密失败，请稍后重试",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "params\\s*=\\s*'(?P<p>[^']+)'",
+        "into": "pm"
+      },
+      {
+        "op": "get",
+        "from": "pm",
+        "path": "p",
+        "into": "enc"
+      },
+      {
+        "op": "crypto",
+        "from": "enc",
+        "codec": "base64",
+        "mode": "decode",
+        "input": "text",
+        "output": "hex",
+        "into": "rawhex"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "ivhex": "rawhex[:32]",
+          "cthex": "rawhex[32:]"
+        }
+      },
+      {
+        "op": "crypto",
+        "from": "cthex",
+        "codec": "aes",
+        "mode": "decode",
+        "cipherMode": "cbc",
+        "padding": "pkcs7",
+        "key": "9S8$vJnU2ANeSRoF",
+        "keyInput": "text",
+        "iv": "{ivhex}",
+        "ivInput": "hex",
+        "input": "hex",
+        "output": "text",
+        "into": "plain"
+      },
+      {
+        "op": "json",
+        "from": "plain",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "images",
+        "into": "items"
+      },
+      {
+        "op": "map",
+        "over": "items",
+        "as": "im",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{im}"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "site": "https://www.guomanwang.com",
+    "official": false,
+    "logo": "https://www.guomanwang.com/template/pc/guomanwang/images/favicon.ico",
+    "groups": [
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "国产漫画",
+          "日本漫画",
+          "韩国漫画",
+          "欧美漫画"
+        ]
+      }
+    ]
+  },
+  "filterPath": "/",
+  "filters": [
+    {
+      "label": "地区",
+      "key": "region",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "国产漫画",
+          "value": "1",
+          "path": "/category/list/1"
+        },
+        {
+          "label": "日本漫画",
+          "value": "2",
+          "path": "/category/list/2"
+        },
+        {
+          "label": "韩国漫画",
+          "value": "3",
+          "path": "/category/list/3"
+        },
+        {
+          "label": "欧美漫画",
+          "value": "4",
+          "path": "/category/list/4"
+        }
+      ]
+    }
+  ]
+}

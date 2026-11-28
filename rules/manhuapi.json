@@ -1,0 +1,273 @@
+{
+  "id": "manhuapi",
+  "name": "漫画皮",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.manhuapi.cc",
+  "searchApi": {
+    "steps": [
+      {
+        "op": "script",
+        "assign": {
+          "ql": "lower(q)",
+          "found": false
+        }
+      },
+      {
+        "op": "set",
+        "value": [
+          "/rank.html",
+          "/manhua/0_0_0_0_0_1.html",
+          "/manhua/0_0_0_0_0_2.html",
+          "/manhua/0_0_0_0_0_3.html",
+          "/manhua/0_0_0_0_0_4.html",
+          "/manhua/0_0_0_0_0_5.html"
+        ],
+        "into": "pages"
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "{base}{page}",
+            "into": "html",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "html",
+            "pattern": "<li><a href=\"(?P<id>/manhua/\\d+\\.html)\" title=\"(?P<title>[^\"]+)\" class=\"pic\"><img src=\"(?P<cover>[^\"]+)\"",
+            "all": true,
+            "into": "items",
+            "optional": true
+          },
+          {
+            "op": "map",
+            "over": "items",
+            "as": "item",
+            "steps": [
+              {
+                "op": "get",
+                "from": "item",
+                "path": "id",
+                "into": "sid"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "title",
+                "into": "title"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "cover",
+                "into": "cover"
+              },
+              {
+                "op": "script",
+                "assign": {
+                  "hit": "find(lower(title), ql) >= 0"
+                }
+              },
+              {
+                "op": "branch",
+                "if": {
+                  "var": "hit",
+                  "equals": true
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "value": true,
+                    "into": "found"
+                  },
+                  {
+                    "op": "script",
+                    "assign": {
+                      "rec": "base + sid + '\\t' + title + '\\t' + cover"
+                    }
+                  },
+                  {
+                    "op": "emit",
+                    "from": "rec"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "over": "pages"
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "found",
+          "equals": false
+        },
+        "then": [
+          {
+            "op": "fetch",
+            "url": "{base}/rank.html",
+            "into": "rankHtml",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "rankHtml",
+            "pattern": "<li><a href=\"(?P<id>/manhua/\\d+\\.html)\" title=\"(?P<title>[^\"]+)\" class=\"pic\"><img src=\"(?P<cover>[^\"]+)\"",
+            "all": true,
+            "into": "rankItems",
+            "optional": true
+          },
+          {
+            "op": "script",
+            "assign": {
+              "rankTop": "slice(rankItems, 0, 8)"
+            }
+          },
+          {
+            "op": "loop",
+            "over": "rankTop",
+            "var": "rankItem",
+            "max": 8,
+            "steps": [
+              {
+                "op": "set",
+                "from": "rankItem",
+                "into": "item"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "id",
+                "into": "sid"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "title",
+                "into": "title"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "cover",
+                "into": "cover"
+              },
+              {
+                "op": "script",
+                "assign": {
+                  "rec": "base + sid + '\\t' + title + '\\t' + cover"
+                }
+              },
+              {
+                "op": "emit",
+                "from": "rec"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listPath": "/manhua/",
+  "listPattern": "<li><a href=\"(?P<id>/manhua/\\d+\\.html)\" title=\"(?P<title>[^\"]+)\" class=\"pic\"><img src=\"(?P<cover>[^\"]+)\"",
+  "detailPattern": "<h1>\\s*(?P<title>[^<]+)",
+  "coverPattern": "<meta property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<meta property=\"og:novel:author\" content=\"(?P<author>[^\"]+)\"",
+  "statusPattern": "<meta property=\"og:novel:status\" content=\"(?P<status>[^\"]+)\"",
+  "genrePattern": "类别：\\s*(?P<genre>(?:<a[^>]*>[^<]+</a>\\s*)+)",
+  "descriptionPattern": "<meta property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "updatedPattern": "<meta property=\"og:novel:update_time\" content=\"(?P<updated>[^\"]+)\"",
+  "publishedPattern": "加入时间：\\s*(?P<published>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "chapterBlock": "<div class=\"cy_plist\" id=\"play_0\">[\\s\\S]*?</ul>",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li><a href=\"(?P<id>[^\"]+)\">(?P<name>[^<]+)</a></li>",
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/chapter/(?P<cid>\\d+)\\.html",
+    "referer": "{chapter}",
+    "strict": true,
+    "minPages": 1,
+    "error": "该章节未提供可用图片，或阅读页需要跳转",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "jhc-data=\"(?P<src>[^\"]+)\"",
+        "all": true,
+        "into": "jhc",
+        "optional": true
+      },
+      {
+        "op": "script",
+        "assign": {
+          "hasJhc": "len(jhc) > 0"
+        }
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "hasJhc",
+          "equals": true
+        },
+        "then": [
+          {
+            "op": "emit",
+            "each": "jhc",
+            "as": "src",
+            "value": "{src.src}"
+          }
+        ],
+        "else": [
+          {
+            "op": "regex",
+            "from": "html",
+            "pattern": "href=\"(https?://(?:www\\.)?wmanhuapi\\.com/manhua/\\d+/\\d+\\.html)\"",
+            "into": "jump"
+          },
+          {
+            "op": "get",
+            "from": "jump",
+            "path": "1",
+            "into": "readUrl"
+          },
+          {
+            "op": "fetch",
+            "url": "{readUrl}",
+            "referer": "{chapter}",
+            "into": "reader"
+          },
+          {
+            "op": "regex",
+            "from": "reader",
+            "pattern": "data-src=\"(?P<src>[^\"]+)\"[^>]*class=\"reader-image",
+            "all": true,
+            "into": "readerImages"
+          },
+          {
+            "op": "emit",
+            "each": "readerImages",
+            "as": "pic",
+            "value": "{pic.src}"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "site": "https://www.manhuapi.cc",
+    "official": false,
+    "logo": "https://www.manhuapi.cc/style/images/logo.png",
+    "groups": []
+  }
+}

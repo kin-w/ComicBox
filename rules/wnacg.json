@@ -1,0 +1,113 @@
+{
+  "id": "wnacg",
+  "version": 2,
+  "name": "紳士漫畫",
+  "baseUrl": "https://www.wnacg.com",
+  "sites": [
+    "https://www.wnacg.com"
+  ],
+  "listPath": "/",
+  "listPattern": "href=\"(?P<id>/photos-index-aid-\\d+\\.html)\" title=\"(?P<title>[^\"]+)\"[^>]*>\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "searchPath": "/search/index.php?q={q}",
+  "searchPattern": "href=\"(?P<id>/photos-index-aid-\\d+\\.html)\" title=\"(?P<title>[^\"]+)\"[^>]*>\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "titlePattern": "<h2>(?P<title>[^<]+)</h2>",
+  "coverPattern": "class=\"[^\"]*uwthumb[^\"]*\"[^>]*>\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "genrePattern": "<div class=\"addtags\">\\s*標籤：\\s*(?P<genre>(?:<a class=\"tagshow\"[^>]*>[^<]+</a>\\s*)+)",
+  "categoryPattern": "<label>分類：(?P<category>[^<]+)</label>",
+  "chapterPattern": "<a class=\"tagshow\" data-chid=\"\\d+\" href=\"(?P<id>/photos-slide-aid-\\d+-sid-\\d+\\.html)\"[^>]*>(?P<name>[^<]+)</a>",
+  "chapterFallback": {
+    "pattern": "id=\"reader-btn\"[^>]*href=\"(?P<id>/photos-slide-aid-\\d+(?:-sid-\\d+)?\\.html)\"",
+    "name": "全一册"
+  },
+  "pageApi": {
+    "match": "/photos-slide-aid-(?P<chid>\\d+)(?:-sid-(?P<sid>\\d+))?\\.html",
+    "minPages": 1,
+    "strict": true,
+    "error": "wnacg 图片地址解析失败，请稍后重试",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{base}/photos-item-aid-{chid}.html",
+        "referer": "{chapter}",
+        "into": "item"
+      },
+      {
+        "op": "regex",
+        "from": "item",
+        "pattern": "\"(?P<src>https?://[^\"]+\\.(?:jpg|jpeg|png|webp)[^\"]*)\"",
+        "all": true,
+        "into": "imgs"
+      },
+      {
+        "op": "emit",
+        "each": "imgs",
+        "as": "img",
+        "value": "{img.src}"
+      }
+    ]
+  },
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": false,
+    "site": "https://www.wnacg.com",
+    "logo": "https://www.wnacg.com/favicon.ico",
+    "groups": [
+      {
+        "label": "来源",
+        "values": [
+          "第三方"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "同人志",
+          "CG画集",
+          "单行本",
+          "Cosplay"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filters": [
+    {
+      "label": "分类",
+      "key": "cate",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/"
+        },
+        {
+          "label": "同人誌",
+          "path": "/albums-index-cate-5.html"
+        },
+        {
+          "label": "漢化",
+          "path": "/albums-index-cate-1.html"
+        },
+        {
+          "label": "CG畫集",
+          "path": "/albums-index-cate-2.html"
+        },
+        {
+          "label": "3D漫畫",
+          "path": "/albums-index-cate-22.html"
+        },
+        {
+          "label": "Cosplay",
+          "path": "/albums-index-cate-3.html"
+        },
+        {
+          "label": "單行本",
+          "path": "/albums-index-cate-6.html"
+        },
+        {
+          "label": "雜誌短篇",
+          "path": "/albums-index-cate-7.html"
+        }
+      ]
+    }
+  ]
+}

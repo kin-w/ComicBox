@@ -1,0 +1,347 @@
+{
+  "id": "zymk",
+  "name": "知音漫客",
+  "version": 3,
+  "baseUrl": "https://m.zymk.cn",
+  "sites": [
+    "https://www.zymk.cn",
+    "https://m.zymk.cn"
+  ],
+  "headers": {
+    "Referer": "https://m.zymk.cn/"
+  },
+  "searchPath": "/apinew/getsortlist_new?key={q}&page=1&client-type=wap",
+  "searchPattern": "\"comic_id\":(?P<id>\\d+),\"comic_name\":\"(?P<title>[^\"]+)\"[\\s\\S]{0,400}?\"comic_feature\":\"(?P<description>[^\"]*)\"",
+  "listPath": "/",
+  "listPattern": "<a class=\"swiper-slide lazyload\" href=\"/(?P<id>\\d+)/\"[^>]*data-src=\"(?P<cover>[^\"]+)\"[^>]*title=\"(?P<title>[^\"]+)\"",
+  "detailPattern": "<meta property=\"og:title\" content=\"(?P<title>[^\"]+)\"",
+  "titlePattern": "<meta property=\"og:title\" content=\"(?P<title>[^\"]+)\"",
+  "coverPattern": "<img[^>]+data-src=\"(?P<cover>https://chapter-cover\\.yyhao\\.com/file/[^\"]+)\"",
+  "authorPattern": "<meta property=\"og:novel:author\" content=\"(?P<author>[^\"]+)\"",
+  "genrePattern": "<meta property=\"og:novel:category\" content=\"(?P<genre>[^\"]+)\"",
+  "descriptionPattern": "<meta property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "statusPattern": "<meta property=\"og:novel:status\" content=\"(?P<status>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterPath": "{base}/{comicId}/{id}",
+  "chapterBlock": "<ul class=\"chapterlist\">[\\s\\S]*?</ul>",
+  "chapterPattern": "<li class=\"item\" data-id=\"(?P<num>\\d+)\"[^>]*>[\\s\\S]{0,300}?<a class=\"chapterBtn\" href=\"(?P<id>[^\"]+)\" title=\"(?P<name>[^\"]+)\"",
+  "chapterSort": "number",
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/(?P<cid>\\d+)/(?P<ep>\\d+)\\.html",
+    "referer": "{chapter}",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "end_var:(?P<end>\\d+)[\\s\\S]{0,2000}?middle:\"(?P<tpl>[^\"]+)\"",
+        "into": "meta"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "end",
+        "into": "end"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "tpl",
+        "into": "tpl"
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "start": 1,
+        "end": "{end}",
+        "max": 500,
+        "steps": [
+          {
+            "op": "script",
+            "assign": {
+              "imgurl": "'https://mhpic.yyhao.com/comic/' + replace(tpl, '$$', str(page))"
+            }
+          },
+          {
+            "op": "emit",
+            "value": "{imgurl}"
+          }
+        ]
+      }
+    ]
+  },
+  "pagePattern": "(?P<src>https?://mhpic\\.yyhao\\.com/comic/[^\"'\\s]+?\\.jpg-zymk\\.middle)",
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": true,
+    "site": "https://www.zymk.cn",
+    "logo": "https://m.zymk.cn/favicon.ico",
+    "groups": [
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "搞笑",
+          "玄幻",
+          "生活",
+          "恋爱",
+          "动作",
+          "科幻",
+          "战争",
+          "悬疑",
+          "恐怖",
+          "校园",
+          "历史",
+          "穿越",
+          "后宫",
+          "体育",
+          "都市",
+          "萝莉",
+          "漫改",
+          "修真",
+          "霸总",
+          "古风",
+          "游戏",
+          "真人",
+          "武侠"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结",
+          "短篇"
+        ]
+      },
+      {
+        "label": "受众",
+        "values": [
+          "全部",
+          "少男",
+          "少女",
+          "青年"
+        ]
+      },
+      {
+        "label": "媒体",
+        "values": [
+          "全部",
+          "知音漫客",
+          "神漫",
+          "飒漫画",
+          "漫客栈",
+          "飒漫乐画",
+          "其他"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filterPath": "/",
+  "filterListPattern": "<a href=\"/(?P<id>\\d+)/\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*>[\\s\\S]{0,300}?data-src=\"(?P<cover>[^\"]+)\"",
+  "multiSelect": true,
+  "localList": {
+    "url": "/apinew/allComic/",
+    "list": "data",
+    "id": "comic_id",
+    "title": "comic_name",
+    "tags": "class_idlist",
+    "latest": "last_chapter.name",
+    "cover": "https://chapter-cover.yyhao.com/file/cover/{id3}.jpg-300x400"
+  },
+  "filters": [
+    {
+      "label": "题材",
+      "key": "cate",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "path": "/sort/5.html"
+        },
+        {
+          "label": "搞笑",
+          "path": "/sort/6.html"
+        },
+        {
+          "label": "玄幻",
+          "path": "/sort/7.html"
+        },
+        {
+          "label": "生活",
+          "path": "/sort/8.html"
+        },
+        {
+          "label": "恋爱",
+          "path": "/sort/9.html"
+        },
+        {
+          "label": "动作",
+          "path": "/sort/10.html"
+        },
+        {
+          "label": "科幻",
+          "path": "/sort/11.html"
+        },
+        {
+          "label": "战争",
+          "path": "/sort/12.html"
+        },
+        {
+          "label": "悬疑",
+          "path": "/sort/13.html"
+        },
+        {
+          "label": "恐怖",
+          "path": "/sort/14.html"
+        },
+        {
+          "label": "校园",
+          "path": "/sort/15.html"
+        },
+        {
+          "label": "历史",
+          "path": "/sort/16.html"
+        },
+        {
+          "label": "穿越",
+          "path": "/sort/17.html"
+        },
+        {
+          "label": "后宫",
+          "path": "/sort/18.html"
+        },
+        {
+          "label": "体育",
+          "path": "/sort/19.html"
+        },
+        {
+          "label": "都市",
+          "path": "/sort/20.html"
+        },
+        {
+          "label": "萝莉",
+          "path": "/sort/21.html"
+        },
+        {
+          "label": "漫改",
+          "path": "/sort/22.html"
+        },
+        {
+          "label": "修真",
+          "path": "/sort/53.html"
+        },
+        {
+          "label": "霸总",
+          "path": "/sort/62.html"
+        },
+        {
+          "label": "古风",
+          "path": "/sort/63.html"
+        },
+        {
+          "label": "游戏",
+          "path": "/sort/64.html"
+        },
+        {
+          "label": "真人",
+          "path": "/sort/65.html"
+        },
+        {
+          "label": "武侠",
+          "path": "/sort/66.html"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "progress",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "path": "/sort/23.html"
+        },
+        {
+          "label": "完结",
+          "path": "/sort/24.html"
+        },
+        {
+          "label": "短篇",
+          "path": "/sort/57.html"
+        }
+      ]
+    },
+    {
+      "label": "受众",
+      "key": "audience",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "少男",
+          "path": "/sort/25.html"
+        },
+        {
+          "label": "少女",
+          "path": "/sort/26.html"
+        },
+        {
+          "label": "青年",
+          "path": "/sort/27.html"
+        }
+      ]
+    },
+    {
+      "label": "媒体",
+      "key": "media",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "知音漫客",
+          "path": "/sort/28.html"
+        },
+        {
+          "label": "神漫",
+          "path": "/sort/29.html"
+        },
+        {
+          "label": "飒漫画",
+          "path": "/sort/30.html"
+        },
+        {
+          "label": "漫客栈",
+          "path": "/sort/51.html"
+        },
+        {
+          "label": "飒漫乐画",
+          "path": "/sort/52.html"
+        },
+        {
+          "label": "其他",
+          "path": "/sort/58.html"
+        }
+      ]
+    }
+  ]
+}

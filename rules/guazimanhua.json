@@ -1,0 +1,287 @@
+{
+  "id": "guazimanhua",
+  "name": "瓜子漫画",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.guazimanhua.com",
+  "searchPath": "/category.php?keyword={q}",
+  "listPath": "/category.php",
+  "filterPath": "/category.php",
+  "listPattern": "<a class=\"cover-wrap\" href=\"(?P<id>/comic\\.php\\?id=\\d+)\"><img class=\"cover\" src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+?)(?:漫画)?封面\"[^>]*>(?:\\s*<span class=\"score\">[^<]*</span>)?(?:\\s*<span class=\"genre\">(?P<status>[^<]+)</span>)?\\s*</a>\\s*<h3><a[^>]*>[^<]+</a></h3>\\s*<div class=\"meta\">(?P<author>[^<·]+?)(?:\\s*·|</div>)",
+  "titlePattern": "<h1 id=\"cinema-title\">\\s*(?P<title>[^<]+?)\\s*</h1>",
+  "coverPattern": "<img class=\"cover cinema-cover\" src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<span>作者</span>\\s*<b>\\s*<a[^>]*>(?P<author>[^<]+)</a>",
+  "statusPattern": "<div class=\"meta\">[\\s\\S]{0,600}?<span class=\"badge\">\\s*(?P<status>[^<]+?)\\s*</span>",
+  "genrePattern": "<div class=\"meta\">[\\s\\S]{0,400}?<a class=\"badge[^\"]*\" href=\"/category\\.php\\?cid=\\d+\">\\s*(?P<genre>[^<]+?)\\s*</a>",
+  "categoryPattern": "<span>分类</span>\\s*<b>\\s*(?P<category>[^<]+?)\\s*</b>",
+  "descriptionPattern": "<div class=\"cinema-info\">[\\s\\S]{0,1500}?<p>\\s*(?P<description>[^<]+?)\\s*</p>",
+  "updatedPattern": "\"dateModified\"\\s*:\\s*\"(?P<updated>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<div class=\"mobile-chapter-grid[^\"]*\"[^>]*>[\\s\\S]*?</div>",
+  "chapterPattern": "<a[^>]*href=\"(?P<id>/chapter\\.php\\?id=\\d+)\"[^>]*>(?P<name>[^<]+)</a>",
+  "chapterReverse": true,
+  "accessWindow": 120,
+  "pagesPath": "{chapter}",
+  "pagePattern": "class=\"reading-image[^\"]*\"[\\s\\S]{0,300}?src=\"(?P<src>[^\"]+)\"",
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "cid",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "value": "13"
+        },
+        {
+          "label": "玄幻",
+          "value": "25"
+        },
+        {
+          "label": "都市",
+          "value": "42"
+        },
+        {
+          "label": "恋爱",
+          "value": "9"
+        },
+        {
+          "label": "古风",
+          "value": "23"
+        },
+        {
+          "label": "穿越",
+          "value": "8"
+        },
+        {
+          "label": "奇幻",
+          "value": "31"
+        },
+        {
+          "label": "科幻",
+          "value": "22"
+        },
+        {
+          "label": "悬疑",
+          "value": "11"
+        },
+        {
+          "label": "灵异",
+          "value": "21"
+        },
+        {
+          "label": "冒险",
+          "value": "30"
+        },
+        {
+          "label": "搞笑",
+          "value": "15"
+        },
+        {
+          "label": "校园",
+          "value": "29"
+        },
+        {
+          "label": "霸总",
+          "value": "5"
+        },
+        {
+          "label": "动作",
+          "value": "54"
+        },
+        {
+          "label": "耽美",
+          "value": "41"
+        },
+        {
+          "label": "逆袭",
+          "value": "97"
+        },
+        {
+          "label": "系统",
+          "value": "148"
+        },
+        {
+          "label": "复仇",
+          "value": "61"
+        },
+        {
+          "label": "恐怖",
+          "value": "14"
+        },
+        {
+          "label": "脑洞",
+          "value": "55"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "city",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "国漫",
+          "value": "338"
+        },
+        {
+          "label": "大陆",
+          "value": "42"
+        },
+        {
+          "label": "日韩",
+          "value": "78"
+        },
+        {
+          "label": "港台",
+          "value": "77"
+        },
+        {
+          "label": "欧美",
+          "value": "43"
+        }
+      ]
+    },
+    {
+      "label": "受众",
+      "key": "audience",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "男频",
+          "value": "1"
+        },
+        {
+          "label": "女频",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "is_end",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载中",
+          "value": "2"
+        },
+        {
+          "label": "已完结",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "sort",
+      "options": [
+        {
+          "label": "默认",
+          "value": ""
+        },
+        {
+          "label": "今日热门",
+          "value": "daily"
+        },
+        {
+          "label": "人气",
+          "value": "hits"
+        },
+        {
+          "label": "更新",
+          "value": "update"
+        },
+        {
+          "label": "评分",
+          "value": "score"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "site": "https://www.guazimanhua.com",
+    "official": false,
+    "logo": "https://www.guazimanhua.com/favicon.ico",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "全部",
+          "热血",
+          "玄幻",
+          "都市",
+          "恋爱",
+          "古风",
+          "穿越",
+          "奇幻",
+          "科幻",
+          "悬疑",
+          "灵异",
+          "冒险",
+          "搞笑",
+          "校园",
+          "霸总",
+          "动作",
+          "耽美",
+          "逆袭",
+          "系统",
+          "复仇",
+          "恐怖",
+          "脑洞"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "国漫",
+          "大陆",
+          "日韩",
+          "港台",
+          "欧美"
+        ]
+      },
+      {
+        "label": "受众",
+        "values": [
+          "全部",
+          "男频",
+          "女频"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载中",
+          "已完结"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "默认",
+          "今日热门",
+          "人气",
+          "更新",
+          "评分"
+        ]
+      }
+    ]
+  }
+}

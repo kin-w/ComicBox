@@ -1,0 +1,665 @@
+{
+  "id": "dongmanla",
+  "name": "动漫啦",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "http://www.dongman.la",
+  "sites": [
+    "http://www.dongman.la",
+    "http://m.dongman.la"
+  ],
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "searchPath": "/manhua/search/?key={q}",
+  "searchPattern": "<li class=\"flex gap-3[^\"]*\">[\\s\\S]{0,300}?<a href=\"(?P<id>/manhua/detail/\\d+/)\"[^>]*>[\\s\\S]{0,600}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,600}?<a href=\"/manhua/detail/\\d+/\"[^>]*>(?P<title>[^<]+)</a>",
+  "listPath": "/manhua/serial/",
+  "listPattern": "<a href=\"(?P<id>/manhua/detail/\\d+/)\"[^>]*>[\\s\\S]{0,600}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,600}?<h2[^>]*>[\\s\\S]{0,200}?<a[^>]*>(?P<title>[^<]+)</a>",
+  "filterPath": "/manhua/serial/",
+  "filters": [
+    {
+      "label": "进度",
+      "key": "progress",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载中",
+          "value": "/manhua/serial/",
+          "path": "/manhua/serial/"
+        },
+        {
+          "label": "完结",
+          "value": "/manhua/finish/",
+          "path": "/manhua/finish/"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "region",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "日本",
+          "value": "/manhua/japan/",
+          "path": "/manhua/japan/"
+        },
+        {
+          "label": "国产",
+          "value": "/manhua/guochan/",
+          "path": "/manhua/guochan/"
+        },
+        {
+          "label": "港台",
+          "value": "/manhua/hongkongtaiwan/",
+          "path": "/manhua/hongkongtaiwan/"
+        },
+        {
+          "label": "欧美",
+          "value": "/manhua/oumei/",
+          "path": "/manhua/oumei/"
+        },
+        {
+          "label": "韩国",
+          "value": "/manhua/hanguo/",
+          "path": "/manhua/hanguo/"
+        },
+        {
+          "label": "其他",
+          "value": "/manhua/other/",
+          "path": "/manhua/other/"
+        }
+      ]
+    },
+    {
+      "label": "题材",
+      "key": "genre",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "黑白漫",
+          "value": "2191",
+          "path": "/manhua/class/2191/"
+        },
+        {
+          "label": "复仇",
+          "value": "2190",
+          "path": "/manhua/class/2190/"
+        },
+        {
+          "label": "单女主",
+          "value": "2189",
+          "path": "/manhua/class/2189/"
+        },
+        {
+          "label": "游戏竞技",
+          "value": "2188",
+          "path": "/manhua/class/2188/"
+        },
+        {
+          "label": "多女主",
+          "value": "2187",
+          "path": "/manhua/class/2187/"
+        },
+        {
+          "label": "家庭",
+          "value": "2186",
+          "path": "/manhua/class/2186/"
+        },
+        {
+          "label": "青春",
+          "value": "2184",
+          "path": "/manhua/class/2184/"
+        },
+        {
+          "label": "灵异",
+          "value": "2183",
+          "path": "/manhua/class/2183/"
+        },
+        {
+          "label": "总裁",
+          "value": "2182",
+          "path": "/manhua/class/2182/"
+        },
+        {
+          "label": "言情",
+          "value": "2181",
+          "path": "/manhua/class/2181/"
+        },
+        {
+          "label": "合集",
+          "value": "2180",
+          "path": "/manhua/class/2180/"
+        },
+        {
+          "label": "西方",
+          "value": "2179",
+          "path": "/manhua/class/2179/"
+        },
+        {
+          "label": "橘里橘气",
+          "value": "2178",
+          "path": "/manhua/class/2178/"
+        },
+        {
+          "label": "非人类",
+          "value": "2177",
+          "path": "/manhua/class/2177/"
+        },
+        {
+          "label": "仙侠",
+          "value": "2176",
+          "path": "/manhua/class/2176/"
+        },
+        {
+          "label": "未来家",
+          "value": "2175",
+          "path": "/manhua/class/2175/"
+        },
+        {
+          "label": "2021大赛",
+          "value": "2174",
+          "path": "/manhua/class/2174/"
+        },
+        {
+          "label": "AA",
+          "value": "2173",
+          "path": "/manhua/class/2173/"
+        },
+        {
+          "label": "韩国",
+          "value": "2172",
+          "path": "/manhua/class/2172/"
+        },
+        {
+          "label": "H",
+          "value": "2171",
+          "path": "/manhua/class/2171/"
+        },
+        {
+          "label": "腐",
+          "value": "2170",
+          "path": "/manhua/class/2170/"
+        },
+        {
+          "label": "舰娘",
+          "value": "2169",
+          "path": "/manhua/class/2169/"
+        },
+        {
+          "label": "福瑞",
+          "value": "2168",
+          "path": "/manhua/class/2168/"
+        },
+        {
+          "label": "西方魔幻",
+          "value": "2167",
+          "path": "/manhua/class/2167/"
+        },
+        {
+          "label": "其他",
+          "value": "2166",
+          "path": "/manhua/class/2166/"
+        },
+        {
+          "label": "高清单行",
+          "value": "2165",
+          "path": "/manhua/class/2165/"
+        },
+        {
+          "label": "ゆり",
+          "value": "2164",
+          "path": "/manhua/class/2164/"
+        },
+        {
+          "label": "宅系",
+          "value": "2163",
+          "path": "/manhua/class/2163/"
+        },
+        {
+          "label": "秀吉",
+          "value": "2162",
+          "path": "/manhua/class/2162/"
+        },
+        {
+          "label": "TS",
+          "value": "2161",
+          "path": "/manhua/class/2161/"
+        },
+        {
+          "label": "泛爱",
+          "value": "2160",
+          "path": "/manhua/class/2160/"
+        },
+        {
+          "label": "励志",
+          "value": "2159",
+          "path": "/manhua/class/2159/"
+        },
+        {
+          "label": "生存",
+          "value": "2158",
+          "path": "/manhua/class/2158/"
+        },
+        {
+          "label": "耽美BL",
+          "value": "2157",
+          "path": "/manhua/class/2157/"
+        },
+        {
+          "label": "漫威",
+          "value": "2156",
+          "path": "/manhua/class/2156/"
+        },
+        {
+          "label": "爱情，奇幻",
+          "value": "2155",
+          "path": "/manhua/class/2155/"
+        },
+        {
+          "label": "战斗",
+          "value": "2153",
+          "path": "/manhua/class/2153/"
+        },
+        {
+          "label": "穿越",
+          "value": "117",
+          "path": "/manhua/class/117/"
+        },
+        {
+          "label": "BG",
+          "value": "116",
+          "path": "/manhua/class/116/"
+        },
+        {
+          "label": "异能",
+          "value": "115",
+          "path": "/manhua/class/115/"
+        },
+        {
+          "label": "古风",
+          "value": "114",
+          "path": "/manhua/class/114/"
+        },
+        {
+          "label": "ABO",
+          "value": "113",
+          "path": "/manhua/class/113/"
+        },
+        {
+          "label": "架空",
+          "value": "112",
+          "path": "/manhua/class/112/"
+        },
+        {
+          "label": "短篇",
+          "value": "111",
+          "path": "/manhua/class/111/"
+        },
+        {
+          "label": "同人",
+          "value": "110",
+          "path": "/manhua/class/110/"
+        },
+        {
+          "label": "怪物系",
+          "value": "109",
+          "path": "/manhua/class/109/"
+        },
+        {
+          "label": "欢乐向",
+          "value": "108",
+          "path": "/manhua/class/108/"
+        },
+        {
+          "label": "美漫",
+          "value": "106",
+          "path": "/manhua/class/106/"
+        },
+        {
+          "label": "都市",
+          "value": "105",
+          "path": "/manhua/class/105/"
+        },
+        {
+          "label": "可爱",
+          "value": "100",
+          "path": "/manhua/class/100/"
+        },
+        {
+          "label": "恋爱",
+          "value": "99",
+          "path": "/manhua/class/99/"
+        },
+        {
+          "label": "轻小说",
+          "value": "98",
+          "path": "/manhua/class/98/"
+        },
+        {
+          "label": "欢乐",
+          "value": "97",
+          "path": "/manhua/class/97/"
+        },
+        {
+          "label": "惊悚",
+          "value": "95",
+          "path": "/manhua/class/95/"
+        },
+        {
+          "label": "纯爱",
+          "value": "94",
+          "path": "/manhua/class/94/"
+        },
+        {
+          "label": "唯美",
+          "value": "93",
+          "path": "/manhua/class/93/"
+        },
+        {
+          "label": "男男",
+          "value": "89",
+          "path": "/manhua/class/89/"
+        },
+        {
+          "label": "BL",
+          "value": "86",
+          "path": "/manhua/class/86/"
+        }
+      ]
+    },
+    {
+      "label": "字母",
+      "key": "letter",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "A",
+          "value": "/manhua/letter/a/",
+          "path": "/manhua/letter/a/"
+        },
+        {
+          "label": "B",
+          "value": "/manhua/letter/b/",
+          "path": "/manhua/letter/b/"
+        },
+        {
+          "label": "C",
+          "value": "/manhua/letter/c/",
+          "path": "/manhua/letter/c/"
+        },
+        {
+          "label": "D",
+          "value": "/manhua/letter/d/",
+          "path": "/manhua/letter/d/"
+        },
+        {
+          "label": "E",
+          "value": "/manhua/letter/e/",
+          "path": "/manhua/letter/e/"
+        },
+        {
+          "label": "F",
+          "value": "/manhua/letter/f/",
+          "path": "/manhua/letter/f/"
+        },
+        {
+          "label": "G",
+          "value": "/manhua/letter/g/",
+          "path": "/manhua/letter/g/"
+        },
+        {
+          "label": "H",
+          "value": "/manhua/letter/h/",
+          "path": "/manhua/letter/h/"
+        },
+        {
+          "label": "I",
+          "value": "/manhua/letter/i/",
+          "path": "/manhua/letter/i/"
+        },
+        {
+          "label": "J",
+          "value": "/manhua/letter/j/",
+          "path": "/manhua/letter/j/"
+        },
+        {
+          "label": "K",
+          "value": "/manhua/letter/k/",
+          "path": "/manhua/letter/k/"
+        },
+        {
+          "label": "L",
+          "value": "/manhua/letter/l/",
+          "path": "/manhua/letter/l/"
+        },
+        {
+          "label": "M",
+          "value": "/manhua/letter/m/",
+          "path": "/manhua/letter/m/"
+        },
+        {
+          "label": "N",
+          "value": "/manhua/letter/n/",
+          "path": "/manhua/letter/n/"
+        },
+        {
+          "label": "O",
+          "value": "/manhua/letter/o/",
+          "path": "/manhua/letter/o/"
+        },
+        {
+          "label": "P",
+          "value": "/manhua/letter/p/",
+          "path": "/manhua/letter/p/"
+        },
+        {
+          "label": "Q",
+          "value": "/manhua/letter/q/",
+          "path": "/manhua/letter/q/"
+        },
+        {
+          "label": "R",
+          "value": "/manhua/letter/r/",
+          "path": "/manhua/letter/r/"
+        },
+        {
+          "label": "S",
+          "value": "/manhua/letter/s/",
+          "path": "/manhua/letter/s/"
+        },
+        {
+          "label": "T",
+          "value": "/manhua/letter/t/",
+          "path": "/manhua/letter/t/"
+        },
+        {
+          "label": "U",
+          "value": "/manhua/letter/u/",
+          "path": "/manhua/letter/u/"
+        },
+        {
+          "label": "V",
+          "value": "/manhua/letter/v/",
+          "path": "/manhua/letter/v/"
+        },
+        {
+          "label": "W",
+          "value": "/manhua/letter/w/",
+          "path": "/manhua/letter/w/"
+        },
+        {
+          "label": "X",
+          "value": "/manhua/letter/x/",
+          "path": "/manhua/letter/x/"
+        },
+        {
+          "label": "Y",
+          "value": "/manhua/letter/y/",
+          "path": "/manhua/letter/y/"
+        },
+        {
+          "label": "Z",
+          "value": "/manhua/letter/z/",
+          "path": "/manhua/letter/z/"
+        },
+        {
+          "label": "0-9",
+          "value": "/manhua/letter/90/",
+          "path": "/manhua/letter/90/"
+        }
+      ]
+    }
+  ],
+  "detailPattern": "<h1 itemprop=\"name\">(?P<title>[^<]+)</h1>",
+  "titlePattern": "<h1 itemprop=\"name\">(?P<title>[^<]+)</h1>",
+  "coverPattern": "<div class=\"detail-cover\"><img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "作者：<a[^>]*>(?P<author>[^<]+)</a>",
+  "genrePattern": "<p class=\"detail-meta\">题材：(?P<genre>[^<]+)</p>",
+  "statusPattern": "<span class=\"status-pill\">(?P<status>[^<]+)</span>",
+  "descriptionPattern": "<p itemprop=\"description\">(?P<description>[^<]+)</p>",
+  "updatedPattern": "更新于 (?P<updated>\\d{4}-\\d{2}-\\d{2})",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<div id=\"chapterList\"[^>]*>[\\s\\S]*?</div>",
+  "chapterPattern": "<a href=\"(?P<id>/manhua/chapter/\\d+/\\d+/)\"[^>]*>(?P<name>[^<]+)</a>",
+  "chapterReverse": true,
+  "pagesPath": "{chapter}all.html",
+  "pagePattern": "<img[^>]+src=\"(?P<src>[^\"]+)\"",
+  "pageReferer": "{chapter}",
+  "meta": {
+    "site": "http://www.dongman.la",
+    "official": false,
+    "logo": "http://www.dongman.la/favicon.ico",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载中",
+          "完结"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "日本",
+          "国产",
+          "港台",
+          "欧美",
+          "韩国",
+          "其他"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "黑白漫",
+          "复仇",
+          "单女主",
+          "游戏竞技",
+          "多女主",
+          "家庭",
+          "青春",
+          "灵异",
+          "总裁",
+          "言情",
+          "合集",
+          "西方",
+          "橘里橘气",
+          "非人类",
+          "仙侠",
+          "未来家",
+          "2021大赛",
+          "AA",
+          "韩国",
+          "H",
+          "腐",
+          "舰娘",
+          "福瑞",
+          "西方魔幻",
+          "其他",
+          "高清单行",
+          "ゆり",
+          "宅系",
+          "秀吉",
+          "TS",
+          "泛爱",
+          "励志",
+          "生存",
+          "耽美BL",
+          "漫威",
+          "爱情，奇幻",
+          "战斗",
+          "穿越",
+          "BG",
+          "异能",
+          "古风",
+          "ABO",
+          "架空",
+          "短篇",
+          "同人",
+          "怪物系",
+          "欢乐向",
+          "美漫",
+          "都市",
+          "可爱",
+          "恋爱",
+          "轻小说",
+          "欢乐",
+          "惊悚",
+          "纯爱",
+          "唯美",
+          "男男",
+          "BL"
+        ]
+      },
+      {
+        "label": "字母",
+        "values": [
+          "全部",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "0-9"
+        ]
+      }
+    ]
+  }
+}

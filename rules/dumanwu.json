@@ -1,0 +1,553 @@
+{
+  "id": "dumanwu",
+  "name": "读漫屋",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://dumanwu.com",
+  "charset": "utf-8",
+  "headers": {
+    "Content-Type": "application/x-www-form-urlencoded"
+  },
+  "searchPath": "/s",
+  "searchMethod": "POST",
+  "searchBody": "k={q}",
+  "searchIdPrefix": "/",
+  "searchPattern": "\"id\":\"(?P<id>[^\"]+)\",\"imgurl\":\"(?P<cover>[^\"]+)\",\"name\":\"(?P<title>[^\"]+)\"",
+  "listPath": "/rank/1",
+  "listPattern": "<a href=\"/(?P<id>[A-Za-z0-9]+)/\" class=\"\"><img class=\"cartoon-poster\"[^>]*data-src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,600}?<h2>(?P<title>[^<]+)</h2>",
+  "detailPattern": "<h1 class=\"banner-title\">(?P<title>[^<]+)</h1>",
+  "coverPattern": "<meta itemprop=\"image\" property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"author\">作者：(?P<author>[^<&]+)",
+  "descriptionPattern": "<p class=\"introduction\">(?P<description>[^<]+)",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<div class=\"chaplist-box\">[\\s\\S]*?(?=</ul>)",
+  "chapterPattern": "<li><a href=\"(?P<id>/[A-Za-z0-9]+/[A-Za-z0-9]+\\.html)\">(?P<name>[^<]+)</a></li>",
+  "chaptersApi": {
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "X-Requested-With": "XMLHttpRequest"
+    },
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{comic}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "<div class=\"chaplist-box\">(?P<box>[\\s\\S]*?)<div class=\"chaplist-more\">",
+        "into": "boxm"
+      },
+      {
+        "op": "get",
+        "from": "boxm",
+        "path": "box",
+        "into": "box"
+      },
+      {
+        "op": "regex",
+        "from": "box",
+        "pattern": "<li><a href=\"(?P<cid>/[A-Za-z0-9]+/[A-Za-z0-9]+\\.html)\">(?P<cname>[^<]+)</a></li>",
+        "all": true,
+        "into": "first"
+      },
+      {
+        "op": "loop",
+        "over": "first",
+        "var": "c",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{base}{c.cid}\t{c.cname}"
+          }
+        ]
+      },
+      {
+        "op": "fetch",
+        "url": "{base}/morechapter",
+        "method": "POST",
+        "body": "id={comicId}",
+        "referer": "{comic}",
+        "into": "more"
+      },
+      {
+        "op": "json",
+        "from": "more",
+        "into": "mj"
+      },
+      {
+        "op": "get",
+        "from": "mj",
+        "path": "data",
+        "into": "rest"
+      },
+      {
+        "op": "loop",
+        "over": "rest",
+        "var": "r",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{base}/{comicId}/{r.chapterid}.html\t{r.chaptername}"
+          }
+        ]
+      }
+    ]
+  },
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/(?P<bid>[A-Za-z0-9]+)/(?P<cid>[A-Za-z0-9]+)\\.html",
+    "referer": "{chapter}",
+    "strict": true,
+    "minPages": 1,
+    "error": "该章节暂无可用图片（章节下架或图片已过期）",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "jsUnpack",
+        "from": "html",
+        "into": "code"
+      },
+      {
+        "op": "regex",
+        "from": "code",
+        "pattern": "var __c0rst96=\"(?P<blob>[^\"]+)\"",
+        "into": "m"
+      },
+      {
+        "op": "get",
+        "from": "m",
+        "path": "blob",
+        "into": "blob"
+      },
+      {
+        "op": "crypto",
+        "from": "blob",
+        "into": "raw",
+        "codec": "base64",
+        "mode": "decode",
+        "input": "text",
+        "output": "latin1"
+      },
+      {
+        "op": "try",
+        "branches": [
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "smkhy258",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "smkd95fv",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "md496952",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "cdcsdwq",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "vbfsa256",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "cawf151c",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "cd56cvda",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "8kihnt9",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "dso15tlo",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ],
+          [
+            {
+              "op": "crypto",
+              "from": "raw",
+              "into": "xored",
+              "codec": "xor",
+              "key": "5ko6plhy",
+              "keyInput": "text",
+              "input": "latin1",
+              "output": "latin1"
+            },
+            {
+              "op": "crypto",
+              "from": "xored",
+              "into": "plain",
+              "codec": "base64",
+              "mode": "decode",
+              "input": "latin1",
+              "output": "text"
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "urls"
+            },
+            {
+              "op": "emit",
+              "each": "urls"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "official": false,
+    "site": "https://dumanwu.com",
+    "logo": "https://dumanwu.com/static/images/favicon.ico",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "全部",
+          "冒险",
+          "热血",
+          "都市",
+          "玄幻",
+          "悬疑",
+          "耽美",
+          "恋爱",
+          "生活",
+          "搞笑",
+          "穿越",
+          "修真",
+          "后宫",
+          "女主",
+          "古风",
+          "连载",
+          "完结"
+        ]
+      }
+    ]
+  },
+  "impersonate": "chrome",
+  "filterPath": "/rank/1",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "sort",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "冒险",
+          "path": "/sort/1"
+        },
+        {
+          "label": "热血",
+          "path": "/sort/2"
+        },
+        {
+          "label": "都市",
+          "path": "/sort/3"
+        },
+        {
+          "label": "玄幻",
+          "path": "/sort/4"
+        },
+        {
+          "label": "悬疑",
+          "path": "/sort/5"
+        },
+        {
+          "label": "耽美",
+          "path": "/sort/6"
+        },
+        {
+          "label": "恋爱",
+          "path": "/sort/7"
+        },
+        {
+          "label": "生活",
+          "path": "/sort/8"
+        },
+        {
+          "label": "搞笑",
+          "path": "/sort/9"
+        },
+        {
+          "label": "穿越",
+          "path": "/sort/10"
+        },
+        {
+          "label": "修真",
+          "path": "/sort/11"
+        },
+        {
+          "label": "后宫",
+          "path": "/sort/12"
+        },
+        {
+          "label": "女主",
+          "path": "/sort/13"
+        },
+        {
+          "label": "古风",
+          "path": "/sort/14"
+        },
+        {
+          "label": "连载",
+          "path": "/sort/15"
+        },
+        {
+          "label": "完结",
+          "path": "/sort/16"
+        }
+      ]
+    }
+  ]
+}

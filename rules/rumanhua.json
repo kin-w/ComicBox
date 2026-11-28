@@ -1,0 +1,200 @@
+{
+  "id": "rumanhua",
+  "name": "如漫画",
+  "version": 1,
+  "baseUrl": "http://rumanhua2.com",
+  "searchApi": {
+    "steps": [
+      {
+        "op": "script",
+        "assign": {
+          "h": "'x' + q.encode('utf-8').hex()",
+          "n": "len(h) - 1"
+        }
+      },
+      {
+        "op": "set",
+        "value": "",
+        "into": "enc"
+      },
+      {
+        "op": "loop",
+        "end": "{n}",
+        "var": "i",
+        "steps": [
+          {
+            "op": "script",
+            "assign": {
+              "even": "i % 2 == 0",
+              "pair": "slice(h,i-1,i+1)"
+            }
+          },
+          {
+            "op": "branch",
+            "if": {
+              "var": "even",
+              "truthy": true
+            },
+            "then": [
+              {
+                "op": "set",
+                "value": "{enc}%{pair}",
+                "into": "enc"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "fetch",
+        "url": "{base}/s",
+        "method": "POST",
+        "body": "k={enc}",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "into": "text"
+      },
+      {
+        "op": "json",
+        "from": "text",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "data",
+        "into": "items"
+      },
+      {
+        "op": "loop",
+        "over": "items",
+        "var": "item",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{base}/{item.id}/\t{item.name}\t{item.imgurl}"
+          }
+        ]
+      }
+    ]
+  },
+  "listPath": "/",
+  "listPattern": "<a href=\"/(?P<id>[A-Za-z0-9]+)/\" title=\"(?P<title>[^\"]+)\">[\\s\\S]{0,400}?data-src=\"(?P<cover>[^\"]+)\"",
+  "detailPattern": "<h1 class=\"name\">\\s*(?P<title>[^<\\n]+)",
+  "coverPattern": "<meta[^>]*property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<meta[^>]*property=\"og:author\" content=\"(?P<author>[^\"]+)\"",
+  "descriptionPattern": "<meta[^>]*property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li><a href=\"(?P<id>/[^\"]+\\.html)\">(?P<name>[^<]+)</a></li>",
+  "pagesPath": "{chapter}",
+  "pagePattern": "data-src=\"(?P<src>https?://[^\"]+\\.(?:jpeg|jpg|png|webp))\"",
+  "meta": {
+    "official": false,
+    "site": "http://rumanhua2.com",
+    "logo": "http://rumanhua2.com/static/images/favicon.ico",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "冒险",
+          "热血",
+          "都市",
+          "玄幻",
+          "悬疑",
+          "耽美",
+          "恋爱",
+          "生活",
+          "搞笑",
+          "穿越",
+          "修真",
+          "后宫",
+          "女主",
+          "古风",
+          "连载",
+          "完结"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filterPath": "/",
+  "filterListPattern": "<a href=\"/(?P<id>[A-Za-z0-9]+)/\"[^>]*>[\\s\\S]{0,250}?data-src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,500}?<h2>(?P<title>[^<]+)</h2>",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "cate",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/"
+        },
+        {
+          "label": "冒险",
+          "path": "/sort/1"
+        },
+        {
+          "label": "热血",
+          "path": "/sort/2"
+        },
+        {
+          "label": "都市",
+          "path": "/sort/3"
+        },
+        {
+          "label": "玄幻",
+          "path": "/sort/4"
+        },
+        {
+          "label": "悬疑",
+          "path": "/sort/5"
+        },
+        {
+          "label": "耽美",
+          "path": "/sort/6"
+        },
+        {
+          "label": "恋爱",
+          "path": "/sort/7"
+        },
+        {
+          "label": "生活",
+          "path": "/sort/8"
+        },
+        {
+          "label": "搞笑",
+          "path": "/sort/9"
+        },
+        {
+          "label": "穿越",
+          "path": "/sort/10"
+        },
+        {
+          "label": "修真",
+          "path": "/sort/11"
+        },
+        {
+          "label": "后宫",
+          "path": "/sort/12"
+        },
+        {
+          "label": "女主",
+          "path": "/sort/13"
+        },
+        {
+          "label": "古风",
+          "path": "/sort/14"
+        },
+        {
+          "label": "连载",
+          "path": "/sort/15"
+        },
+        {
+          "label": "完结",
+          "path": "/sort/16"
+        }
+      ]
+    }
+  ],
+  "imageDecode": "rumanhua"
+}

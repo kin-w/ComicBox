@@ -1,0 +1,191 @@
+{
+  "id": "jmcomic",
+  "name": "禁漫天堂",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://18comic.ink",
+  "impersonate": "chrome",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9"
+  },
+  "sites": [
+    "https://18comic.ink",
+    "https://18comic.vip",
+    "https://18comic.org"
+  ],
+  "searchPath": "/search/photos?search_query={q}&page=1",
+  "listPath": "/albums?o=mr",
+  "filterPath": "/albums?o=mr",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "category",
+      "options": [
+        {
+          "label": "最新A漫",
+          "path": "/albums?o=mr"
+        },
+        {
+          "label": "熱門",
+          "path": "/albums?o=mv"
+        },
+        {
+          "label": "本月熱門",
+          "path": "/albums/single?o=mv&t=m"
+        },
+        {
+          "label": "本周熱門",
+          "path": "/albums/single?o=mv&t=w"
+        },
+        {
+          "label": "天排行",
+          "path": "/albums/single?o=mv&t=t"
+        },
+        {
+          "label": "韓漫",
+          "path": "/albums/hanman"
+        },
+        {
+          "label": "單人",
+          "path": "/albums/single"
+        },
+        {
+          "label": "同人",
+          "path": "/albums/doujin"
+        },
+        {
+          "label": "短篇",
+          "path": "/albums/short"
+        },
+        {
+          "label": "English Comic",
+          "path": "/albums/meiman"
+        },
+        {
+          "label": "其他類",
+          "path": "/albums/another"
+        },
+        {
+          "label": "角色扮演",
+          "path": "/albums/another/sub/cosplay"
+        }
+      ]
+    },
+    {
+      "label": "英文漫画",
+      "key": "esub",
+      "options": [
+        {
+          "label": "All",
+          "path": "/albums/meiman"
+        },
+        {
+          "label": "18scan",
+          "path": "/albums/meiman/sub/18scan"
+        },
+        {
+          "label": "Manhwa",
+          "path": "/albums/meiman/sub/manhwa"
+        },
+        {
+          "label": "Comic",
+          "path": "/albums/meiman/sub/comic"
+        },
+        {
+          "label": "Other",
+          "path": "/albums/meiman/sub/other"
+        }
+      ]
+    }
+  ],
+  "searchPattern": "<a href=\"(?P<id>/album/\\d+)/[^\"]*\">\\s*<img[^>]*?(?:data-original|src)=\"(?P<cover>[^\"]+)\"\\s*title=\"(?P<title>[^\"]*)\"",
+  "listPattern": "<a href=\"(?P<id>/album/\\d+)/[^\"]*\">\\s*<img[^>]*?(?:data-original|src)=\"(?P<cover>[^\"]+)\"\\s*title=\"(?P<title>[^\"]*)\"",
+  "searchIdPrefix": "",
+  "titlePattern": "id=\"book-name\"[^>]*?>(?P<title>[\\s\\S]*?)<",
+  "coverPattern": "<img[^>]+(?:data-original|src)=\"(?P<cover>https://[^\"]*?/media/albums/\\d+\\.(?:jpg|webp|png)[^\"]*)\"",
+  "authorPattern": "data-type=\"author\"[^>]*>\\s*<a[^>]*>\\s*(?P<author>[^<]+)\\s*</a>",
+  "genrePattern": "data-type=\"tags\"[^>]*>\\s*(?P<genre>[\\s\\S]*?)</span>",
+  "descriptionPattern": "叙述：(?P<description>[\\s\\S]*?)</h2>",
+  "updatedPattern": "更新日期\\s*[:：]\\s*(?P<updated>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "publishedPattern": "上架日期\\s*[:：]\\s*(?P<published>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "chaptersPath": "{id}",
+  "chapterBlock": "",
+  "chapterPattern": "<a[^>]*class=\"[^\"]*reading[^\"]*\"[^>]*href=\"/photo/(?P<id>\\d+)\"[^>]*>\\s*(?P<name>[^<]+?)\\s*</a>",
+  "chapterPath": "/photo/{id}/",
+  "chapterReverse": false,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/photo/(?P<pid>\\d+)/",
+    "referer": "{chapter}",
+    "minPages": 1,
+    "strict": true,
+    "error": "该章节暂无可用图片（可能需登录或已下架）。",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "<meta property=\"og:url\" content=\"[^\"]*?/photo/(?P<pid>\\d+)/",
+        "into": "meta"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "pid",
+        "into": "pid"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "src=\"https://(?P<domain>[^\"]+?)/media/albums/blank",
+        "into": "dm"
+      },
+      {
+        "op": "get",
+        "from": "dm",
+        "path": "domain",
+        "into": "domain"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "var page_arr = (?P<arr>\\[[\\s\\S]*?\\]);",
+        "into": "pa"
+      },
+      {
+        "op": "get",
+        "from": "pa",
+        "path": "arr",
+        "into": "arr"
+      },
+      {
+        "op": "json",
+        "from": "arr",
+        "into": "list"
+      },
+      {
+        "op": "emit",
+        "each": "list",
+        "as": "f",
+        "value": "https://{domain}/media/photos/{pid}/{f}"
+      }
+    ]
+  },
+  "pageReferer": "{chapter}",
+  "imageDecode": "scramble",
+  "meta": {
+    "site": "https://18comic.ink",
+    "official": false,
+    "logo": "https://18comic.ink/favicon.ico",
+    "regions": [],
+    "categories": [],
+    "types": []
+  }
+}

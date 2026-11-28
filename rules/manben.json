@@ -1,0 +1,303 @@
+{
+  "id": "manben",
+  "version": 1,
+  "name": "漫本",
+  "baseUrl": "https://www.manben.com",
+  "searchPath": "/search?title={q}&language=1&f=2",
+  "listPath": "/pagerdata.ashx?d=1&t=2&pageindex=1&sc=1",
+  "filters": [
+    {
+      "label": "进度",
+      "key": "tst",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "value": "1"
+        },
+        {
+          "label": "完结",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "标签",
+      "key": "tagid",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "搞笑",
+          "value": "37"
+        },
+        {
+          "label": "奇幻",
+          "value": "14"
+        },
+        {
+          "label": "热血",
+          "value": "31"
+        },
+        {
+          "label": "悬疑",
+          "value": "17"
+        },
+        {
+          "label": "格斗",
+          "value": "28"
+        },
+        {
+          "label": "科幻",
+          "value": "25"
+        },
+        {
+          "label": "励志",
+          "value": "10"
+        },
+        {
+          "label": "校园",
+          "value": "1"
+        },
+        {
+          "label": "爱情",
+          "value": "26"
+        },
+        {
+          "label": "日常",
+          "value": "7"
+        },
+        {
+          "label": "战争",
+          "value": "12"
+        },
+        {
+          "label": "其他",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "受众",
+      "key": "tgroup",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "少年向",
+          "value": "1"
+        },
+        {
+          "label": "少女向",
+          "value": "2"
+        },
+        {
+          "label": "青年向",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "tarea",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "港台",
+          "value": "35"
+        },
+        {
+          "label": "日韩",
+          "value": "36"
+        },
+        {
+          "label": "大陆",
+          "value": "37"
+        },
+        {
+          "label": "欧美",
+          "value": "52"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "tsort",
+      "options": [
+        {
+          "label": "更新时间",
+          "value": "2"
+        },
+        {
+          "label": "热门人气",
+          "value": "4"
+        }
+      ]
+    }
+  ],
+  "listPattern": "\\{\"Id\":\\d+,(?:\"Author\":\\[\"(?P<author>[^\"]*)\"(?:,[^\\]]*)?\\],)?\"Url\":\"(?P<id>/mh-[^\"]+)\"[^}]{0,800}?\"Title\":\"(?P<title>[^\"]+)\"[^}]{0,800}?\"BigPic\":\"(?P<cover>[^\"]+)\"[^}]{0,1200}?\"Status\":\"(?P<status>[^\"]+)\"",
+  "searchPattern": "<div class=\"item ib\">\\s*<a href=\"(?P<id>/mh-[^\"]+/)\"[^>]*>\\s*<div class=\"book\">\\s*<img class=\"cover\" src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<p class=\"title\"><a href=\"[^\"]+\">(?P<title>[^<]+)</a></p>",
+  "titlePattern": "<div class=\"comicInfo\">[\\s\\S]{0,1500}?<p class=\"title\">\\s*<span[^>]*class=\"[^\"]*grading[^\"]*\"[^>]*>[\\s\\S]*?</span>\\s*(?P<title>[^<]+?)\\s*</p>",
+  "coverPattern": "<div class=\"comicInfo\">[\\s\\S]{0,800}?<div class=\"img\">\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<div class=\"comicInfo\">[\\s\\S]{0,2500}?作\\s*者：[\\s\\S]{0,300}?class=\"avatar\">\\s*(?P<author>[^<]+?)\\s*</a>",
+  "genrePattern": "类\\s*别：(?P<genre>[^<\\s][^<]*?)\\s*</span>",
+  "typePattern": "类\\s*型：(?P<type>[^<\\s][^<]*?)\\s*</span>",
+  "statusPattern": "状\\s*态：(?P<status>[^<\\s][^<]*?)\\s*</span>",
+  "descriptionPattern": "<p class=\"content\">(?P<description>[^<]+)</p>",
+  "updatedPattern": "更新时间：(?P<updated>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "chapterBlock": "<div class=\"chapterList\"[\\s\\S]*?(?=<div class=\"otherMore\")",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<a\\s+href=\"(?P<id>/m\\d+/)\"[^>]*class=\"ib\"[^>]*>(?P<name>[^<]+)</a>",
+  "chapterReverse": true,
+  "accessWindow": 120,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/m(?P<cid>\\d+)/",
+    "url": "/imageshow.ashx?d={ts}&cid={cid}&page={page}&showtype=1&ispre=0",
+    "referer": "{chapter}",
+    "maxPages": 400,
+    "steps": [
+      {
+        "op": "now",
+        "into": "ts"
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "start": 1,
+        "max": "{maxPages}",
+        "until": {
+          "var": "isEnd",
+          "truthy": true
+        },
+        "stopIfNoGrowth": true,
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "{apiUrl}",
+            "referer": "{chapter}",
+            "into": "text",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "text",
+            "pattern": "var\\s+chapterimage\\s*=\\s*(\\{.*?\\})\\s*;",
+            "into": "m"
+          },
+          {
+            "op": "json",
+            "from": "m.1",
+            "into": "data",
+            "optional": true
+          },
+          {
+            "op": "get",
+            "from": "data",
+            "path": "ImagePix",
+            "into": "pix"
+          },
+          {
+            "op": "get",
+            "from": "data",
+            "path": "Images",
+            "into": "images"
+          },
+          {
+            "op": "get",
+            "from": "data",
+            "path": "IsEnd",
+            "into": "isEnd"
+          },
+          {
+            "op": "map",
+            "over": "images",
+            "as": "img",
+            "steps": [
+              {
+                "op": "urljoin",
+                "base": "{pix}",
+                "path": "{img}",
+                "into": "full"
+              },
+              {
+                "op": "emit",
+                "value": "{full}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "official": false,
+    "site": "https://www.manben.com",
+    "logo": "https://css99tel.cdndm5.com/v202609180933/cartoonupload/images/new/m_header_logo.png",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "标签",
+        "values": [
+          "全部",
+          "搞笑",
+          "奇幻",
+          "热血",
+          "悬疑",
+          "格斗",
+          "科幻",
+          "励志",
+          "校园",
+          "爱情",
+          "日常",
+          "战争",
+          "其他"
+        ]
+      },
+      {
+        "label": "受众",
+        "values": [
+          "全部",
+          "少年向",
+          "少女向",
+          "青年向"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "港台",
+          "日韩",
+          "大陆",
+          "欧美"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "更新时间",
+          "热门人气"
+        ]
+      }
+    ]
+  },
+  "enabled": true
+}

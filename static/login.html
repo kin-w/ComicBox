@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5fa">
+<title>登录｜漫匣</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/theme.js"></script>
+<script src="/static/mobile.js"></script>
+<style>
+  .login-page { min-height: 100vh; display: grid; place-items: center; padding: 22px; position: relative; z-index: 1; }
+  .login-card { width: min(400px, 100%); padding: 34px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-pop); }
+  .login-card img { width: 52px; height: 52px; border-radius: 16px; margin-bottom: 18px; }
+  .login-card h1 { font-size: 24px; letter-spacing: -0.03em; }
+  .login-card p { color: var(--text-3); font-size: 13.5px; margin: 8px 0 22px; }
+  .login-err { color: var(--danger); font-size: 13px; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="login-page">
+  <form class="login-card" id="loginForm">
+    <img src="/static/logo.svg" alt="">
+    <h1>漫匣 ComicBox</h1>
+    <p>请输入访问密码以进入你的漫画书库。</p>
+    <div class="field">
+      <label for="password">访问密码</label>
+      <input class="input" id="password" type="password" autocomplete="current-password" placeholder="请输入访问密码" required>
+    </div>
+    <label class="setting-row" style="border:0;padding:0 0 4px;gap:10px;cursor:pointer">
+      <span class="switch" id="rememberSwitch" style="pointer-events:none"></span>
+      <span style="font-size:13.5px;color:var(--text-2)">记住登录状态（30 天）</span>
+    </label>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn primary" type="submit" style="width:100%;margin-top:10px">登录</button>
+  </form>
+</div>
+<script>
+  (function () {
+    var remember = true;
+    var sw = document.getElementById("rememberSwitch");
+    sw.classList.add("on");
+    document.querySelector(".setting-row").addEventListener("click", function () {
+      remember = !remember;
+      sw.classList.toggle("on", remember);
+    });
+    document.getElementById("loginForm").addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var err = document.getElementById("loginErr");
+      err.textContent = "";
+      try {
+        var res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: document.getElementById("password").value, remember: remember })
+        });
+        if (!res.ok) {
+          var data = await res.json().catch(function () { return {}; });
+          throw new Error(data.detail || "登录失败");
+        }
+        location.href = "/";
+      } catch (e) {
+        err.textContent = e.message || "登录失败";
+      }
+    });
+  })();
+</script>
+</body>
+</html>

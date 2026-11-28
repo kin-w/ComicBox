@@ -1,0 +1,732 @@
+{
+  "id": "kmanhua",
+  "version": 1,
+  "name": "K漫画",
+  "enabled": true,
+  "baseUrl": "https://www.kmanhua.com",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "searchPath": "/index.php/search?key={q}",
+  "listPath": "/category/tags/870",
+  "listPattern": "<li class=\"ewave-vodlist__item\">[\\s\\S]*?<a class=\"ewave-vodlist__thumb[^\"]*\" href=\"(?P<id>/[A-Za-z0-9]+)\"\\s*title=\"(?P<title>[^\"]+)\"[^>]*data-original=\"(?P<cover>[^\"]+)\"[\\s\\S]*?<h4 class=\"ewave-vodlist__title\">[\\s\\S]*?<a href=\"[^\"]+\" title=\"(?P<title2>[^\"]+)\">",
+  "searchPattern": "<li class=\"ewave-vodlist__item\">[\\s\\S]*?<a class=\"ewave-vodlist__thumb[^\"]*\" href=\"(?P<id>/[A-Za-z0-9]+)\"\\s*title=\"(?P<title>[^\"]+)\"[^>]*data-original=\"(?P<cover>[^\"]+)\"[\\s\\S]*?<h4 class=\"ewave-vodlist__title\">[\\s\\S]*?<a href=\"[^\"]+\" title=\"(?P<title2>[^\"]+)\">",
+  "titlePattern": "<h3 class=\"title\">(?P<title>[^<]+)</h3>",
+  "coverPattern": "<img class=\"img-responsive[^\"]*\" src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"data\"><span>作者：</span>(?P<author>[^<]+)</p>",
+  "genrePattern": "<p class=\"data\"><span>分类：</span>(?P<genre>[^<]+)</p>",
+  "statusPattern": "<span class=\"pic-text\">(?P<status>[^<]+)</span>",
+  "descriptionPattern": "<div class=\"art-content\">(?P<description>[\\s\\S]*?)</div>",
+  "updatedPattern": "<p class=\"data\"><span>更新时间：</span>(?P<updated>[^<]+)</p>",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<ul class=\"j-chapter-list\">[\\s\\S]*?</ul>",
+  "chapterPattern": "<li><a href=\"(?P<id>/chapter/[A-Za-z0-9]+\\.html)\">(?P<name>[^<]+)</a></li>",
+  "chapterReverse": false,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/chapter/(?P<cid>[A-Za-z0-9]+)\\.html",
+    "referer": "{chapter}",
+    "minPages": 1,
+    "error": "该章节暂无可用图片（可能已下架或需登录）。",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "params\\s*=\\s*'(?P<p>[^']+)'",
+        "into": "mp"
+      },
+      {
+        "op": "get",
+        "from": "mp",
+        "path": "p",
+        "into": "raw"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "raw": "replace(replace(raw, '\\\\/', '/'), '\\\\u002b', '+')"
+        }
+      },
+      {
+        "op": "crypto",
+        "from": "raw",
+        "codec": "base64",
+        "mode": "decode",
+        "output": "hex",
+        "into": "hx"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "ivh": "slice(hx, 0, 32)",
+          "cth": "slice(hx, 32)"
+        }
+      },
+      {
+        "op": "crypto",
+        "from": "cth",
+        "input": "hex",
+        "codec": "aes",
+        "mode": "decode",
+        "cipherMode": "cbc",
+        "padding": "pkcs7",
+        "key": "9S8$vJnU2ANeSRoF",
+        "keyInput": "text",
+        "iv": "{ivh}",
+        "ivInput": "hex",
+        "output": "text",
+        "into": "plain"
+      },
+      {
+        "op": "json",
+        "from": "plain",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "images",
+        "into": "list"
+      },
+      {
+        "op": "emit",
+        "each": "list",
+        "as": "u",
+        "value": "{u}"
+      }
+    ]
+  },
+  "pageReferer": "{chapter}",
+  "meta": {
+    "site": "https://www.kmanhua.com",
+    "official": false,
+    "logo": "https://www.kmanhua.com/static/img/logo.png",
+    "groups": [
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "科幻",
+          "后宫",
+          "机甲",
+          "都市",
+          "恋爱生活",
+          "恋爱",
+          "恋爱",
+          "其他",
+          "推理悬疑",
+          "魔法",
+          "奇幻",
+          "异世界",
+          "滑稽搞笑",
+          "重生",
+          "励志",
+          "浪漫",
+          "逆袭",
+          "脑洞",
+          "日常",
+          "热血机战",
+          "魔法/奇幻",
+          "武侠经典",
+          "韩漫",
+          "小说改编",
+          "穿越",
+          "非现代",
+          "大女主",
+          "腹黑",
+          "校园",
+          "剧情",
+          "爱情",
+          "复仇",
+          "玄幻",
+          "惊悚/悬疑",
+          "治愈",
+          "搞笑",
+          "总裁",
+          "冒险",
+          "浪漫爱情",
+          "动作",
+          "爆笑",
+          "热血",
+          "黑道",
+          "恐怖",
+          "惊悚",
+          "萌系",
+          "橘味",
+          "纯爱",
+          "生活",
+          "生活",
+          "少女",
+          "少女",
+          "漫客栈",
+          "霸总",
+          "宫廷",
+          "奇幻冒险",
+          "魔幻",
+          "纯情少女",
+          "百合",
+          "女强",
+          "魔法奇幻",
+          "媲美金城武",
+          "花美男",
+          "死亡",
+          "追杀",
+          "美少女",
+          "宅系",
+          "西幻",
+          "欧风",
+          "完整版",
+          "唯美",
+          "职场",
+          "橘系",
+          "武侠格斗",
+          "长条",
+          "古风",
+          "玄幻科幻",
+          "侦探推理",
+          "青春",
+          "豪快",
+          "武侠",
+          "养成",
+          "生活漫画",
+          "非H",
+          "完结",
+          "女性向",
+          "复仇行动",
+          "完局",
+          "中文",
+          "游戏",
+          "连载",
+          "丧尸",
+          "格斗",
+          "脊背发凉",
+          "午夜读物",
+          "契约关系",
+          "皇室/贵族",
+          "亲情",
+          "连载中",
+          "爱妻"
+        ]
+      }
+    ]
+  },
+  "filterPath": "/category",
+  "filters": [
+    {
+      "label": "题材",
+      "key": "tag",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "科幻",
+          "value": "867",
+          "path": "/category/tags/867"
+        },
+        {
+          "label": "后宫",
+          "value": "868",
+          "path": "/category/tags/868"
+        },
+        {
+          "label": "机甲",
+          "value": "869",
+          "path": "/category/tags/869"
+        },
+        {
+          "label": "都市",
+          "value": "870",
+          "path": "/category/tags/870"
+        },
+        {
+          "label": "恋爱生活",
+          "value": "871",
+          "path": "/category/tags/871"
+        },
+        {
+          "label": "恋爱",
+          "value": "872",
+          "path": "/category/tags/872"
+        },
+        {
+          "label": "恋爱",
+          "value": "873",
+          "path": "/category/tags/873"
+        },
+        {
+          "label": "其他",
+          "value": "874",
+          "path": "/category/tags/874"
+        },
+        {
+          "label": "推理悬疑",
+          "value": "875",
+          "path": "/category/tags/875"
+        },
+        {
+          "label": "魔法",
+          "value": "876",
+          "path": "/category/tags/876"
+        },
+        {
+          "label": "奇幻",
+          "value": "877",
+          "path": "/category/tags/877"
+        },
+        {
+          "label": "异世界",
+          "value": "878",
+          "path": "/category/tags/878"
+        },
+        {
+          "label": "滑稽搞笑",
+          "value": "879",
+          "path": "/category/tags/879"
+        },
+        {
+          "label": "重生",
+          "value": "880",
+          "path": "/category/tags/880"
+        },
+        {
+          "label": "励志",
+          "value": "881",
+          "path": "/category/tags/881"
+        },
+        {
+          "label": "浪漫",
+          "value": "882",
+          "path": "/category/tags/882"
+        },
+        {
+          "label": "逆袭",
+          "value": "883",
+          "path": "/category/tags/883"
+        },
+        {
+          "label": "脑洞",
+          "value": "884",
+          "path": "/category/tags/884"
+        },
+        {
+          "label": "日常",
+          "value": "885",
+          "path": "/category/tags/885"
+        },
+        {
+          "label": "热血机战",
+          "value": "886",
+          "path": "/category/tags/886"
+        },
+        {
+          "label": "魔法/奇幻",
+          "value": "887",
+          "path": "/category/tags/887"
+        },
+        {
+          "label": "武侠经典",
+          "value": "888",
+          "path": "/category/tags/888"
+        },
+        {
+          "label": "韩漫",
+          "value": "889",
+          "path": "/category/tags/889"
+        },
+        {
+          "label": "小说改编",
+          "value": "890",
+          "path": "/category/tags/890"
+        },
+        {
+          "label": "穿越",
+          "value": "891",
+          "path": "/category/tags/891"
+        },
+        {
+          "label": "非现代",
+          "value": "892",
+          "path": "/category/tags/892"
+        },
+        {
+          "label": "大女主",
+          "value": "893",
+          "path": "/category/tags/893"
+        },
+        {
+          "label": "腹黑",
+          "value": "894",
+          "path": "/category/tags/894"
+        },
+        {
+          "label": "校园",
+          "value": "895",
+          "path": "/category/tags/895"
+        },
+        {
+          "label": "剧情",
+          "value": "896",
+          "path": "/category/tags/896"
+        },
+        {
+          "label": "爱情",
+          "value": "897",
+          "path": "/category/tags/897"
+        },
+        {
+          "label": "复仇",
+          "value": "898",
+          "path": "/category/tags/898"
+        },
+        {
+          "label": "玄幻",
+          "value": "899",
+          "path": "/category/tags/899"
+        },
+        {
+          "label": "惊悚/悬疑",
+          "value": "900",
+          "path": "/category/tags/900"
+        },
+        {
+          "label": "治愈",
+          "value": "901",
+          "path": "/category/tags/901"
+        },
+        {
+          "label": "搞笑",
+          "value": "902",
+          "path": "/category/tags/902"
+        },
+        {
+          "label": "总裁",
+          "value": "903",
+          "path": "/category/tags/903"
+        },
+        {
+          "label": "冒险",
+          "value": "904",
+          "path": "/category/tags/904"
+        },
+        {
+          "label": "浪漫爱情",
+          "value": "905",
+          "path": "/category/tags/905"
+        },
+        {
+          "label": "动作",
+          "value": "906",
+          "path": "/category/tags/906"
+        },
+        {
+          "label": "爆笑",
+          "value": "907",
+          "path": "/category/tags/907"
+        },
+        {
+          "label": "热血",
+          "value": "908",
+          "path": "/category/tags/908"
+        },
+        {
+          "label": "黑道",
+          "value": "909",
+          "path": "/category/tags/909"
+        },
+        {
+          "label": "恐怖",
+          "value": "910",
+          "path": "/category/tags/910"
+        },
+        {
+          "label": "惊悚",
+          "value": "911",
+          "path": "/category/tags/911"
+        },
+        {
+          "label": "萌系",
+          "value": "912",
+          "path": "/category/tags/912"
+        },
+        {
+          "label": "橘味",
+          "value": "913",
+          "path": "/category/tags/913"
+        },
+        {
+          "label": "纯爱",
+          "value": "914",
+          "path": "/category/tags/914"
+        },
+        {
+          "label": "生活",
+          "value": "915",
+          "path": "/category/tags/915"
+        },
+        {
+          "label": "生活",
+          "value": "916",
+          "path": "/category/tags/916"
+        },
+        {
+          "label": "少女",
+          "value": "917",
+          "path": "/category/tags/917"
+        },
+        {
+          "label": "少女",
+          "value": "918",
+          "path": "/category/tags/918"
+        },
+        {
+          "label": "漫客栈",
+          "value": "919",
+          "path": "/category/tags/919"
+        },
+        {
+          "label": "霸总",
+          "value": "920",
+          "path": "/category/tags/920"
+        },
+        {
+          "label": "宫廷",
+          "value": "921",
+          "path": "/category/tags/921"
+        },
+        {
+          "label": "奇幻冒险",
+          "value": "922",
+          "path": "/category/tags/922"
+        },
+        {
+          "label": "魔幻",
+          "value": "923",
+          "path": "/category/tags/923"
+        },
+        {
+          "label": "纯情少女",
+          "value": "924",
+          "path": "/category/tags/924"
+        },
+        {
+          "label": "百合",
+          "value": "925",
+          "path": "/category/tags/925"
+        },
+        {
+          "label": "女强",
+          "value": "926",
+          "path": "/category/tags/926"
+        },
+        {
+          "label": "魔法奇幻",
+          "value": "927",
+          "path": "/category/tags/927"
+        },
+        {
+          "label": "媲美金城武",
+          "value": "928",
+          "path": "/category/tags/928"
+        },
+        {
+          "label": "花美男",
+          "value": "929",
+          "path": "/category/tags/929"
+        },
+        {
+          "label": "死亡",
+          "value": "930",
+          "path": "/category/tags/930"
+        },
+        {
+          "label": "追杀",
+          "value": "931",
+          "path": "/category/tags/931"
+        },
+        {
+          "label": "美少女",
+          "value": "932",
+          "path": "/category/tags/932"
+        },
+        {
+          "label": "宅系",
+          "value": "933",
+          "path": "/category/tags/933"
+        },
+        {
+          "label": "西幻",
+          "value": "934",
+          "path": "/category/tags/934"
+        },
+        {
+          "label": "欧风",
+          "value": "935",
+          "path": "/category/tags/935"
+        },
+        {
+          "label": "完整版",
+          "value": "936",
+          "path": "/category/tags/936"
+        },
+        {
+          "label": "唯美",
+          "value": "937",
+          "path": "/category/tags/937"
+        },
+        {
+          "label": "职场",
+          "value": "938",
+          "path": "/category/tags/938"
+        },
+        {
+          "label": "橘系",
+          "value": "939",
+          "path": "/category/tags/939"
+        },
+        {
+          "label": "武侠格斗",
+          "value": "940",
+          "path": "/category/tags/940"
+        },
+        {
+          "label": "长条",
+          "value": "941",
+          "path": "/category/tags/941"
+        },
+        {
+          "label": "古风",
+          "value": "942",
+          "path": "/category/tags/942"
+        },
+        {
+          "label": "玄幻科幻",
+          "value": "943",
+          "path": "/category/tags/943"
+        },
+        {
+          "label": "侦探推理",
+          "value": "944",
+          "path": "/category/tags/944"
+        },
+        {
+          "label": "青春",
+          "value": "945",
+          "path": "/category/tags/945"
+        },
+        {
+          "label": "豪快",
+          "value": "946",
+          "path": "/category/tags/946"
+        },
+        {
+          "label": "武侠",
+          "value": "947",
+          "path": "/category/tags/947"
+        },
+        {
+          "label": "养成",
+          "value": "948",
+          "path": "/category/tags/948"
+        },
+        {
+          "label": "生活漫画",
+          "value": "949",
+          "path": "/category/tags/949"
+        },
+        {
+          "label": "非H",
+          "value": "950",
+          "path": "/category/tags/950"
+        },
+        {
+          "label": "完结",
+          "value": "951",
+          "path": "/category/tags/951"
+        },
+        {
+          "label": "女性向",
+          "value": "952",
+          "path": "/category/tags/952"
+        },
+        {
+          "label": "复仇行动",
+          "value": "953",
+          "path": "/category/tags/953"
+        },
+        {
+          "label": "完局",
+          "value": "954",
+          "path": "/category/tags/954"
+        },
+        {
+          "label": "中文",
+          "value": "955",
+          "path": "/category/tags/955"
+        },
+        {
+          "label": "游戏",
+          "value": "956",
+          "path": "/category/tags/956"
+        },
+        {
+          "label": "连载",
+          "value": "957",
+          "path": "/category/tags/957"
+        },
+        {
+          "label": "丧尸",
+          "value": "958",
+          "path": "/category/tags/958"
+        },
+        {
+          "label": "格斗",
+          "value": "959",
+          "path": "/category/tags/959"
+        },
+        {
+          "label": "脊背发凉",
+          "value": "960",
+          "path": "/category/tags/960"
+        },
+        {
+          "label": "午夜读物",
+          "value": "961",
+          "path": "/category/tags/961"
+        },
+        {
+          "label": "契约关系",
+          "value": "962",
+          "path": "/category/tags/962"
+        },
+        {
+          "label": "皇室/贵族",
+          "value": "963",
+          "path": "/category/tags/963"
+        },
+        {
+          "label": "亲情",
+          "value": "964",
+          "path": "/category/tags/964"
+        },
+        {
+          "label": "连载中",
+          "value": "965",
+          "path": "/category/tags/965"
+        },
+        {
+          "label": "爱妻",
+          "value": "966",
+          "path": "/category/tags/966"
+        }
+      ]
+    }
+  ]
+}

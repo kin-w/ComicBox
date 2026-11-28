@@ -1,0 +1,2261 @@
+{
+  "id": "xiaoaimanhua",
+  "version": 1,
+  "name": "小爱漫画",
+  "enabled": true,
+  "baseUrl": "https://www.xiaoaimanhua.com",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "searchPath": "/search?q={q}",
+  "listPath": "/category",
+  "filterPath": "/category",
+  "combineFilterPaths": true,
+  "listPattern": "<a href=\"(?P<id>/\\d+)\"[^>]*title=\"(?P<title>[^\"]+)\"[\\s\\S]{0,400}?<img src=\"(?P<cover>[^\"]+)\"",
+  "searchPattern": "<a href=\"(?P<id>/\\d+)\"[^>]*title=\"(?P<title>[^\"]+)\"[\\s\\S]{0,400}?<img src=\"(?P<cover>[^\"]+)\"",
+  "titlePattern": "<h1 class=\"text-3xl font-bold[^\"]*\">(?P<title>[^<]+)</h1>",
+  "coverPattern": "<img src=\"(?P<cover>[^\"]+\\.webp)\" alt=\"[^\"]*\"[^>]*class=\"[^\"]*rounded-lg",
+  "authorPattern": "<strong>作者:</strong>\\s*(?P<author>[^<]+?)</p>",
+  "genrePattern": "<strong>题材:</strong>\\s*(?P<genre>(?:<a[^>]*>[^<]+</a>\\s*)+)",
+  "statusPattern": "<strong>状态:</strong>\\s*(?P<status>[^<]+?)</p>",
+  "descriptionPattern": "<p class=\"text-sm text-gray-700[^\"]*\">(?P<description>[^<]+)</p>",
+  "updatedPattern": "<strong>更新时间:</strong>[\\s\\S]{0,200}?(?P<updated>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<ul class=\"grid grid-cols-5 gap-4\" id=\"chapter-grid\"[\\s\\S]*?(?=</ul>)",
+  "chapterPattern": "<a href=\"(?P<id>/\\d+/\\d+\\.html)\"[^>]*>\\s*(?P<name>[^<]+?)\\s*</a>",
+  "chapterReverse": false,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/(?P<mid>\\d+)/(?P<cid>\\d+)\\.html",
+    "referer": "{chapter}",
+    "minPages": 1,
+    "error": "该章节暂无可用图片（可能已下架或需登录）。",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "params\\s*=\\s*'(?P<p>[^']+)'",
+        "into": "mp"
+      },
+      {
+        "op": "get",
+        "from": "mp",
+        "path": "p",
+        "into": "raw"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "b64": "replace(replace(replace(raw, chr(92) + '/', '/'), chr(92) + 'u002b', '+'), chr(92) + 'u002B', '+')"
+        }
+      },
+      {
+        "op": "crypto",
+        "from": "b64",
+        "codec": "base64",
+        "mode": "decode",
+        "output": "hex",
+        "into": "hx"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "ivh": "slice(hx, 0, 32)",
+          "cth": "slice(hx, 32)"
+        }
+      },
+      {
+        "op": "crypto",
+        "from": "cth",
+        "input": "hex",
+        "codec": "aes",
+        "mode": "decode",
+        "cipherMode": "cbc",
+        "padding": "pkcs7",
+        "key": "5V&RoR%Jf@pJPydF",
+        "keyInput": "text",
+        "iv": "{ivh}",
+        "ivInput": "hex",
+        "output": "text",
+        "into": "plain"
+      },
+      {
+        "op": "json",
+        "from": "plain",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "chapter_images",
+        "into": "list"
+      },
+      {
+        "op": "emit",
+        "each": "list",
+        "as": "u",
+        "value": "{u}"
+      }
+    ]
+  },
+  "pageReferer": "{chapter}",
+  "meta": {
+    "site": "https://www.xiaoaimanhua.com",
+    "official": false,
+    "logo": "https://www.xiaoaimanhua.com/favicon.ico",
+    "groups": [
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "国内",
+          "日本",
+          "韩国"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "玄幻",
+          "搞笑",
+          "格斗",
+          "热血",
+          "古风",
+          "冒险",
+          "悬疑",
+          "都市",
+          "恋爱",
+          "复仇",
+          "科幻",
+          "魔幻",
+          "穿越",
+          "奇幻",
+          "其他",
+          "战斗",
+          "生活",
+          "少女",
+          "C88",
+          "百合",
+          "全彩",
+          "校园",
+          "SC40",
+          "爱情",
+          "橘味",
+          "剧情",
+          "推理",
+          "大女主",
+          "腹黑",
+          "惊悚",
+          "治愈",
+          "逆袭",
+          "总裁",
+          "日常",
+          "动作",
+          "恐怖",
+          "重生",
+          "后宫",
+          "女仆",
+          "纯情",
+          "霸总",
+          "非现代",
+          "纯爱",
+          "少男",
+          "新作",
+          "萌系",
+          "游戏",
+          "偶像",
+          "青春",
+          "浪漫",
+          "少年",
+          "惊奇",
+          "体育",
+          "女巫",
+          "C93",
+          "C97",
+          "C91",
+          "脑洞",
+          "励志",
+          "武侠",
+          "独家",
+          "修真",
+          "历史",
+          "战争",
+          "虐心",
+          "C68",
+          "CR36",
+          "C98",
+          "浴衣",
+          "装逼",
+          "古装",
+          "职场",
+          "言情",
+          "修仙",
+          "宫廷",
+          "短裤",
+          "虐待",
+          "护士",
+          "猎奇",
+          "西幻",
+          "黑道",
+          "魂穿",
+          "惊险",
+          "恶搞",
+          "宠婚",
+          "新妻",
+          "末日",
+          "少儿",
+          "明星",
+          "灵异",
+          "怪物女孩",
+          "皮物",
+          "妖精",
+          "遮眼",
+          "伤疤",
+          "C99",
+          "生活漫画",
+          "神界漫画",
+          "梦骑士",
+          "丧尸",
+          "脊背发凉",
+          "午夜读物",
+          "社会",
+          "唯美",
+          "橘系",
+          "侦探",
+          "神仙",
+          "养成",
+          "丸吞",
+          "放尿",
+          "男神",
+          "妖怪",
+          "魔法",
+          "亲情",
+          "剧情向",
+          "欧风",
+          "金手指",
+          "神魔",
+          "暗黑",
+          "系统",
+          "逗比",
+          "疗愈",
+          "JK",
+          "怪物",
+          "换身",
+          "古代",
+          "美食",
+          "婚姻",
+          "古风穿越",
+          "僵尸",
+          "神豪",
+          "仙侠",
+          "警匪",
+          "小说",
+          "末世",
+          "电竞",
+          "竞技",
+          "狠西游",
+          "西游记",
+          "青青树",
+          "萌",
+          "黑暗",
+          "生存",
+          "架空世界",
+          "cos",
+          "青年",
+          "C101",
+          "蛇女",
+          "出轨",
+          "ntr",
+          "运动",
+          "音乐",
+          "男生",
+          "架空",
+          "宫斗",
+          "转化",
+          "高甜",
+          "异界",
+          "成长",
+          "神鬼",
+          "狐女",
+          "和服",
+          "幻想",
+          "现代",
+          "权斗",
+          "3D",
+          "巨尻",
+          "鬼族",
+          "CG",
+          "欢乐向",
+          "兽娘",
+          "港漫",
+          "经典",
+          "神话",
+          "异能",
+          "女生",
+          "东方",
+          "耽美",
+          "极力推荐",
+          "直播",
+          "四格",
+          "病娇",
+          "节操",
+          "幽默",
+          "美型",
+          "甜宠",
+          "伪娘",
+          "商战",
+          "医生",
+          "彩虹",
+          "机甲",
+          "团宠",
+          "转世",
+          "权谋",
+          "反套路",
+          "宅男",
+          "巫女",
+          "同人",
+          "傲娇",
+          "舞蹈",
+          "虐恋",
+          "本子",
+          "女高中生(JK)",
+          "单恋",
+          "单行本",
+          "转生",
+          "骨科",
+          "诡异",
+          "伦理",
+          "机战",
+          "宅系",
+          "女神",
+          "学生",
+          "燃向",
+          "正能量",
+          "萌宠",
+          "恋爱脑",
+          "媲美金城武",
+          "花美男",
+          "死亡",
+          "追杀",
+          "美少女",
+          "贵族",
+          ".",
+          "狗狗",
+          "眼镜受",
+          "豪门",
+          "고야",
+          "暗恋",
+          "幽灵",
+          "复活",
+          "可爱",
+          "甜蜜",
+          "bg",
+          "吸血鬼",
+          "高颜值",
+          "西洋风",
+          "养成系列",
+          "哨兵向导",
+          "疯批",
+          "拳击",
+          "背叛",
+          "双向暗恋",
+          "C105",
+          "非人类",
+          "精灵",
+          "睡奸",
+          "辣妹",
+          "女中学生(JC)",
+          "失忆",
+          "白川蚁ん",
+          "文月マロ",
+          "兄妹",
+          "骨科/伪骨科",
+          "项圈",
+          "洛丽塔",
+          "欧美",
+          "C106",
+          "魔法师",
+          "女高中生",
+          "C103",
+          "滑稽",
+          "骑士",
+          "异形",
+          "探险",
+          "BL",
+          "男女",
+          "宫廷东方",
+          "宅向",
+          "魔王",
+          "无敌流",
+          "兄弟",
+          "异世",
+          "怀旧",
+          "畅销",
+          "邪恶",
+          "男频",
+          "男主",
+          "双女主",
+          "笔头Penpoint",
+          "乱搭原创",
+          "温柔男主",
+          "上班族",
+          "克苏鲁",
+          "探案",
+          "大人系",
+          "橘里橘气",
+          "ai",
+          "gb",
+          "女攻男受",
+          "男性向",
+          "ai作画",
+          "C107",
+          "执著男",
+          "西方背景",
+          "王族",
+          "身分差",
+          "温柔男",
+          "能力男",
+          "能力女",
+          "高冷女",
+          "创伤女",
+          "计谋女",
+          "C95",
+          "执著",
+          "女大学生(DK)",
+          "男大学生(DD)",
+          "女大学生(JD)",
+          "魔王 / 勇者",
+          "妹妹系",
+          "中二",
+          "女装",
+          "男小学生(DS)",
+          "师生恋",
+          "年下男",
+          "机翻",
+          "美食家",
+          "初恋",
+          "原神: 夜兰",
+          "原神:凝光",
+          "原神:八重神子",
+          "原神:申鹤",
+          "短发",
+          "原神:胡桃",
+          "原神:七七",
+          "原神:烟绯",
+          "原神:珊瑚宫心海",
+          "原神:钟离",
+          "原神:甘雨",
+          "原神:神里绫华",
+          "原神:魈",
+          "原神:枫原万叶",
+          "原神:宵宫",
+          "绅士",
+          "勇者",
+          "求生",
+          "生化",
+          "真人化",
+          "天才少女",
+          "C108",
+          "朋友＞恋人",
+          "成长向",
+          "性格反差",
+          "行动",
+          "龙骑士",
+          "戏剧",
+          "超自然",
+          "谜团",
+          "种田",
+          "异界料理",
+          "食物",
+          "料理",
+          "世界观",
+          "鬼神",
+          "恐怖·惊悚",
+          "搞笑搞笑",
+          "直球女主",
+          "菁英女主",
+          "转生穿越",
+          "欧洲宫廷",
+          "诅咒",
+          "先婚后爱",
+          "后宫·宫廷",
+          "呆萌女主",
+          "成长立志",
+          "狡猾男主",
+          "直球男主",
+          "心理",
+          "超能力",
+          "都市奇幻",
+          "反派主角",
+          "恋爱,奇幻,剧情,穿越,养成,病娇,女性向",
+          "女警",
+          "心动",
+          "日本漫画",
+          "欢乐",
+          "轻改",
+          "动作,奇幻,搞笑,剧情,心理,异界,职场",
+          "周五连载",
+          "只在BOMTOON",
+          "吴老师",
+          "甲乙关系",
+          "误会/误解",
+          "美男攻",
+          "菁英攻",
+          "技巧高超攻",
+          "强攻",
+          "冰山攻",
+          "端庄受",
+          "叛逆受",
+          "穷受",
+          "强受",
+          "年下受",
+          "周三连载",
+          "学长学弟",
+          "迟钝攻",
+          "幼稚攻",
+          "纯情攻",
+          "攻单恋受",
+          "深情攻",
+          "菁英受",
+          "狡猾受",
+          "温柔受",
+          "创伤受",
+          "足球选手攻x教练受",
+          "问题儿童攻",
+          "腹黑受/心机受",
+          "同居",
+          "穷攻",
+          "温柔攻"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "热门人气",
+          "更新时间"
+        ]
+      }
+    ]
+  },
+  "filters": [
+    {
+      "label": "地区",
+      "key": "area",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "国内",
+          "path": "/category/area/guonei"
+        },
+        {
+          "label": "日本",
+          "path": "/category/area/riben"
+        },
+        {
+          "label": "韩国",
+          "path": "/category/area/hanguo"
+        }
+      ]
+    },
+    {
+      "label": "题材",
+      "key": "theme",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "玄幻",
+          "path": "/category/theme/xuanhuan"
+        },
+        {
+          "label": "搞笑",
+          "path": "/category/theme/gaoxiao"
+        },
+        {
+          "label": "格斗",
+          "path": "/category/theme/gedou"
+        },
+        {
+          "label": "热血",
+          "path": "/category/theme/rexue"
+        },
+        {
+          "label": "古风",
+          "path": "/category/theme/gufeng"
+        },
+        {
+          "label": "冒险",
+          "path": "/category/theme/maoxian"
+        },
+        {
+          "label": "悬疑",
+          "path": "/category/theme/xuanyi"
+        },
+        {
+          "label": "都市",
+          "path": "/category/theme/dushi"
+        },
+        {
+          "label": "恋爱",
+          "path": "/category/theme/lianai"
+        },
+        {
+          "label": "复仇",
+          "path": "/category/theme/fuchou"
+        },
+        {
+          "label": "科幻",
+          "path": "/category/theme/kehuan"
+        },
+        {
+          "label": "魔幻",
+          "path": "/category/theme/mohuan"
+        },
+        {
+          "label": "穿越",
+          "path": "/category/theme/chuanyue"
+        },
+        {
+          "label": "奇幻",
+          "path": "/category/theme/qihuan"
+        },
+        {
+          "label": "其他",
+          "path": "/category/theme/qita"
+        },
+        {
+          "label": "战斗",
+          "path": "/category/theme/zhandou"
+        },
+        {
+          "label": "生活",
+          "path": "/category/theme/shenghuo"
+        },
+        {
+          "label": "少女",
+          "path": "/category/theme/shaonv"
+        },
+        {
+          "label": "C88",
+          "path": "/category/theme/C88"
+        },
+        {
+          "label": "百合",
+          "path": "/category/theme/baihe"
+        },
+        {
+          "label": "全彩",
+          "path": "/category/theme/quancai"
+        },
+        {
+          "label": "校园",
+          "path": "/category/theme/xiaoyuan"
+        },
+        {
+          "label": "SC40",
+          "path": "/category/theme/SC40"
+        },
+        {
+          "label": "爱情",
+          "path": "/category/theme/aiqing"
+        },
+        {
+          "label": "橘味",
+          "path": "/category/theme/juwei"
+        },
+        {
+          "label": "剧情",
+          "path": "/category/theme/juqing"
+        },
+        {
+          "label": "推理",
+          "path": "/category/theme/tuili"
+        },
+        {
+          "label": "大女主",
+          "path": "/category/theme/danvzhu"
+        },
+        {
+          "label": "腹黑",
+          "path": "/category/theme/fuhei"
+        },
+        {
+          "label": "惊悚",
+          "path": "/category/theme/jingsong"
+        },
+        {
+          "label": "治愈",
+          "path": "/category/theme/zhiyu"
+        },
+        {
+          "label": "逆袭",
+          "path": "/category/theme/nixi"
+        },
+        {
+          "label": "总裁",
+          "path": "/category/theme/zongcai"
+        },
+        {
+          "label": "日常",
+          "path": "/category/theme/richang"
+        },
+        {
+          "label": "动作",
+          "path": "/category/theme/dongzuo"
+        },
+        {
+          "label": "恐怖",
+          "path": "/category/theme/kongbu"
+        },
+        {
+          "label": "重生",
+          "path": "/category/theme/zhongsheng"
+        },
+        {
+          "label": "后宫",
+          "path": "/category/theme/hougong"
+        },
+        {
+          "label": "女仆",
+          "path": "/category/theme/nvpu"
+        },
+        {
+          "label": "纯情",
+          "path": "/category/theme/chunqing"
+        },
+        {
+          "label": "霸总",
+          "path": "/category/theme/bazong"
+        },
+        {
+          "label": "非现代",
+          "path": "/category/theme/feixiandai"
+        },
+        {
+          "label": "纯爱",
+          "path": "/category/theme/chunai"
+        },
+        {
+          "label": "少男",
+          "path": "/category/theme/shaonan"
+        },
+        {
+          "label": "新作",
+          "path": "/category/theme/xinzuo"
+        },
+        {
+          "label": "萌系",
+          "path": "/category/theme/mengxi"
+        },
+        {
+          "label": "游戏",
+          "path": "/category/theme/youxi"
+        },
+        {
+          "label": "偶像",
+          "path": "/category/theme/ouxiang"
+        },
+        {
+          "label": "青春",
+          "path": "/category/theme/qingchun"
+        },
+        {
+          "label": "浪漫",
+          "path": "/category/theme/langman"
+        },
+        {
+          "label": "少年",
+          "path": "/category/theme/shaonian"
+        },
+        {
+          "label": "惊奇",
+          "path": "/category/theme/jingqi"
+        },
+        {
+          "label": "体育",
+          "path": "/category/theme/tiyu"
+        },
+        {
+          "label": "女巫",
+          "path": "/category/theme/nvwu"
+        },
+        {
+          "label": "C93",
+          "path": "/category/theme/C93"
+        },
+        {
+          "label": "C97",
+          "path": "/category/theme/C97"
+        },
+        {
+          "label": "C91",
+          "path": "/category/theme/C91"
+        },
+        {
+          "label": "脑洞",
+          "path": "/category/theme/naodong"
+        },
+        {
+          "label": "励志",
+          "path": "/category/theme/lizhi"
+        },
+        {
+          "label": "武侠",
+          "path": "/category/theme/wuxia"
+        },
+        {
+          "label": "独家",
+          "path": "/category/theme/dujia"
+        },
+        {
+          "label": "修真",
+          "path": "/category/theme/xiuzhen"
+        },
+        {
+          "label": "历史",
+          "path": "/category/theme/lishi"
+        },
+        {
+          "label": "战争",
+          "path": "/category/theme/zhanzheng"
+        },
+        {
+          "label": "虐心",
+          "path": "/category/theme/nuexin"
+        },
+        {
+          "label": "C68",
+          "path": "/category/theme/C68"
+        },
+        {
+          "label": "CR36",
+          "path": "/category/theme/CR36"
+        },
+        {
+          "label": "C98",
+          "path": "/category/theme/C98"
+        },
+        {
+          "label": "浴衣",
+          "path": "/category/theme/yuyi"
+        },
+        {
+          "label": "装逼",
+          "path": "/category/theme/zhuangbi"
+        },
+        {
+          "label": "古装",
+          "path": "/category/theme/guzhuang"
+        },
+        {
+          "label": "职场",
+          "path": "/category/theme/zhichang"
+        },
+        {
+          "label": "言情",
+          "path": "/category/theme/yanqing"
+        },
+        {
+          "label": "修仙",
+          "path": "/category/theme/xiuxian"
+        },
+        {
+          "label": "宫廷",
+          "path": "/category/theme/gongting"
+        },
+        {
+          "label": "短裤",
+          "path": "/category/theme/duanku"
+        },
+        {
+          "label": "虐待",
+          "path": "/category/theme/nuedai"
+        },
+        {
+          "label": "护士",
+          "path": "/category/theme/hushi"
+        },
+        {
+          "label": "猎奇",
+          "path": "/category/theme/lieqi"
+        },
+        {
+          "label": "西幻",
+          "path": "/category/theme/xihuan"
+        },
+        {
+          "label": "黑道",
+          "path": "/category/theme/heidao"
+        },
+        {
+          "label": "魂穿",
+          "path": "/category/theme/hunchuan"
+        },
+        {
+          "label": "惊险",
+          "path": "/category/theme/jingxian"
+        },
+        {
+          "label": "恶搞",
+          "path": "/category/theme/egao"
+        },
+        {
+          "label": "宠婚",
+          "path": "/category/theme/chonghun"
+        },
+        {
+          "label": "新妻",
+          "path": "/category/theme/xinqi"
+        },
+        {
+          "label": "末日",
+          "path": "/category/theme/mori"
+        },
+        {
+          "label": "少儿",
+          "path": "/category/theme/shaoer"
+        },
+        {
+          "label": "明星",
+          "path": "/category/theme/mingxing"
+        },
+        {
+          "label": "灵异",
+          "path": "/category/theme/lingyi"
+        },
+        {
+          "label": "怪物女孩",
+          "path": "/category/theme/guaiwunvhai"
+        },
+        {
+          "label": "皮物",
+          "path": "/category/theme/piwu"
+        },
+        {
+          "label": "妖精",
+          "path": "/category/theme/yaojing"
+        },
+        {
+          "label": "遮眼",
+          "path": "/category/theme/zheyan"
+        },
+        {
+          "label": "伤疤",
+          "path": "/category/theme/shangba"
+        },
+        {
+          "label": "C99",
+          "path": "/category/theme/C99"
+        },
+        {
+          "label": "生活漫画",
+          "path": "/category/theme/shenghuomanhua"
+        },
+        {
+          "label": "神界漫画",
+          "path": "/category/theme/shenjiemanhua"
+        },
+        {
+          "label": "梦骑士",
+          "path": "/category/theme/mengqishi"
+        },
+        {
+          "label": "丧尸",
+          "path": "/category/theme/sangshi"
+        },
+        {
+          "label": "脊背发凉",
+          "path": "/category/theme/jibeifaliang"
+        },
+        {
+          "label": "午夜读物",
+          "path": "/category/theme/wuyeduwu"
+        },
+        {
+          "label": "社会",
+          "path": "/category/theme/shehui"
+        },
+        {
+          "label": "唯美",
+          "path": "/category/theme/weimei"
+        },
+        {
+          "label": "橘系",
+          "path": "/category/theme/juxi"
+        },
+        {
+          "label": "侦探",
+          "path": "/category/theme/zhentan"
+        },
+        {
+          "label": "神仙",
+          "path": "/category/theme/shenxian"
+        },
+        {
+          "label": "养成",
+          "path": "/category/theme/yangcheng"
+        },
+        {
+          "label": "丸吞",
+          "path": "/category/theme/wantun"
+        },
+        {
+          "label": "放尿",
+          "path": "/category/theme/fangniao"
+        },
+        {
+          "label": "男神",
+          "path": "/category/theme/nanshen"
+        },
+        {
+          "label": "妖怪",
+          "path": "/category/theme/yaoguai"
+        },
+        {
+          "label": "魔法",
+          "path": "/category/theme/mofa"
+        },
+        {
+          "label": "亲情",
+          "path": "/category/theme/qinqing"
+        },
+        {
+          "label": "剧情向",
+          "path": "/category/theme/juqingxiang"
+        },
+        {
+          "label": "欧风",
+          "path": "/category/theme/oufeng"
+        },
+        {
+          "label": "金手指",
+          "path": "/category/theme/jinshouzhi"
+        },
+        {
+          "label": "神魔",
+          "path": "/category/theme/shenmo"
+        },
+        {
+          "label": "暗黑",
+          "path": "/category/theme/anhei"
+        },
+        {
+          "label": "系统",
+          "path": "/category/theme/xitong"
+        },
+        {
+          "label": "逗比",
+          "path": "/category/theme/doubi"
+        },
+        {
+          "label": "疗愈",
+          "path": "/category/theme/liaoyu"
+        },
+        {
+          "label": "JK",
+          "path": "/category/theme/JK"
+        },
+        {
+          "label": "怪物",
+          "path": "/category/theme/guaiwu"
+        },
+        {
+          "label": "换身",
+          "path": "/category/theme/huanshen"
+        },
+        {
+          "label": "古代",
+          "path": "/category/theme/gudai"
+        },
+        {
+          "label": "美食",
+          "path": "/category/theme/meishi"
+        },
+        {
+          "label": "婚姻",
+          "path": "/category/theme/hunyin"
+        },
+        {
+          "label": "古风穿越",
+          "path": "/category/theme/gufengchuanyue"
+        },
+        {
+          "label": "僵尸",
+          "path": "/category/theme/jiangshi"
+        },
+        {
+          "label": "神豪",
+          "path": "/category/theme/shenhao"
+        },
+        {
+          "label": "仙侠",
+          "path": "/category/theme/xianxia"
+        },
+        {
+          "label": "警匪",
+          "path": "/category/theme/jingfei"
+        },
+        {
+          "label": "小说",
+          "path": "/category/theme/xiaoshuo"
+        },
+        {
+          "label": "末世",
+          "path": "/category/theme/moshi"
+        },
+        {
+          "label": "电竞",
+          "path": "/category/theme/dianjing"
+        },
+        {
+          "label": "竞技",
+          "path": "/category/theme/jingji"
+        },
+        {
+          "label": "狠西游",
+          "path": "/category/theme/henxiyou"
+        },
+        {
+          "label": "西游记",
+          "path": "/category/theme/xiyouji"
+        },
+        {
+          "label": "青青树",
+          "path": "/category/theme/qingqingshu"
+        },
+        {
+          "label": "萌",
+          "path": "/category/theme/meng"
+        },
+        {
+          "label": "黑暗",
+          "path": "/category/theme/heian"
+        },
+        {
+          "label": "生存",
+          "path": "/category/theme/shengcun"
+        },
+        {
+          "label": "架空世界",
+          "path": "/category/theme/jiakongshijie"
+        },
+        {
+          "label": "cos",
+          "path": "/category/theme/cos"
+        },
+        {
+          "label": "青年",
+          "path": "/category/theme/qingnian"
+        },
+        {
+          "label": "C101",
+          "path": "/category/theme/C101"
+        },
+        {
+          "label": "蛇女",
+          "path": "/category/theme/shenv"
+        },
+        {
+          "label": "出轨",
+          "path": "/category/theme/chugui"
+        },
+        {
+          "label": "ntr",
+          "path": "/category/theme/ntr"
+        },
+        {
+          "label": "运动",
+          "path": "/category/theme/yundong"
+        },
+        {
+          "label": "音乐",
+          "path": "/category/theme/yinyue"
+        },
+        {
+          "label": "男生",
+          "path": "/category/theme/nansheng"
+        },
+        {
+          "label": "架空",
+          "path": "/category/theme/jiakong"
+        },
+        {
+          "label": "宫斗",
+          "path": "/category/theme/gongdou"
+        },
+        {
+          "label": "转化",
+          "path": "/category/theme/zhuanhua"
+        },
+        {
+          "label": "高甜",
+          "path": "/category/theme/gaotian"
+        },
+        {
+          "label": "异界",
+          "path": "/category/theme/yijie"
+        },
+        {
+          "label": "成长",
+          "path": "/category/theme/chengzhang"
+        },
+        {
+          "label": "神鬼",
+          "path": "/category/theme/shengui"
+        },
+        {
+          "label": "狐女",
+          "path": "/category/theme/hunv"
+        },
+        {
+          "label": "和服",
+          "path": "/category/theme/hefu"
+        },
+        {
+          "label": "幻想",
+          "path": "/category/theme/huanxiang"
+        },
+        {
+          "label": "现代",
+          "path": "/category/theme/xiandai"
+        },
+        {
+          "label": "权斗",
+          "path": "/category/theme/quandou"
+        },
+        {
+          "label": "3D",
+          "path": "/category/theme/3D"
+        },
+        {
+          "label": "巨尻",
+          "path": "/category/theme/jukao"
+        },
+        {
+          "label": "鬼族",
+          "path": "/category/theme/guizu"
+        },
+        {
+          "label": "CG",
+          "path": "/category/theme/CG"
+        },
+        {
+          "label": "欢乐向",
+          "path": "/category/theme/huanlexiang"
+        },
+        {
+          "label": "兽娘",
+          "path": "/category/theme/shouniang"
+        },
+        {
+          "label": "港漫",
+          "path": "/category/theme/gangman"
+        },
+        {
+          "label": "经典",
+          "path": "/category/theme/jingdian"
+        },
+        {
+          "label": "神话",
+          "path": "/category/theme/shenhua"
+        },
+        {
+          "label": "异能",
+          "path": "/category/theme/yineng"
+        },
+        {
+          "label": "女生",
+          "path": "/category/theme/nvsheng"
+        },
+        {
+          "label": "东方",
+          "path": "/category/theme/dongfang"
+        },
+        {
+          "label": "耽美",
+          "path": "/category/theme/danmei"
+        },
+        {
+          "label": "极力推荐",
+          "path": "/category/theme/jilituijian"
+        },
+        {
+          "label": "直播",
+          "path": "/category/theme/zhibo"
+        },
+        {
+          "label": "四格",
+          "path": "/category/theme/sige"
+        },
+        {
+          "label": "病娇",
+          "path": "/category/theme/bingjiao"
+        },
+        {
+          "label": "节操",
+          "path": "/category/theme/jiecao"
+        },
+        {
+          "label": "幽默",
+          "path": "/category/theme/youmo"
+        },
+        {
+          "label": "美型",
+          "path": "/category/theme/meixing"
+        },
+        {
+          "label": "甜宠",
+          "path": "/category/theme/tianchong"
+        },
+        {
+          "label": "伪娘",
+          "path": "/category/theme/weiniang"
+        },
+        {
+          "label": "商战",
+          "path": "/category/theme/shangzhan"
+        },
+        {
+          "label": "医生",
+          "path": "/category/theme/yisheng"
+        },
+        {
+          "label": "彩虹",
+          "path": "/category/theme/caihong"
+        },
+        {
+          "label": "机甲",
+          "path": "/category/theme/jijia"
+        },
+        {
+          "label": "团宠",
+          "path": "/category/theme/tuanchong"
+        },
+        {
+          "label": "转世",
+          "path": "/category/theme/zhuanshi"
+        },
+        {
+          "label": "权谋",
+          "path": "/category/theme/quanmou"
+        },
+        {
+          "label": "反套路",
+          "path": "/category/theme/fantaolu"
+        },
+        {
+          "label": "宅男",
+          "path": "/category/theme/zhainan"
+        },
+        {
+          "label": "巫女",
+          "path": "/category/theme/wunv"
+        },
+        {
+          "label": "同人",
+          "path": "/category/theme/tongren"
+        },
+        {
+          "label": "傲娇",
+          "path": "/category/theme/aojiao"
+        },
+        {
+          "label": "舞蹈",
+          "path": "/category/theme/wudao"
+        },
+        {
+          "label": "虐恋",
+          "path": "/category/theme/nuelian"
+        },
+        {
+          "label": "本子",
+          "path": "/category/theme/benzi"
+        },
+        {
+          "label": "女高中生(JK)",
+          "path": "/category/theme/nvgaozhongshengJK"
+        },
+        {
+          "label": "单恋",
+          "path": "/category/theme/danlian"
+        },
+        {
+          "label": "单行本",
+          "path": "/category/theme/danxingben"
+        },
+        {
+          "label": "转生",
+          "path": "/category/theme/zhuansheng"
+        },
+        {
+          "label": "骨科",
+          "path": "/category/theme/guke"
+        },
+        {
+          "label": "诡异",
+          "path": "/category/theme/guiyi"
+        },
+        {
+          "label": "伦理",
+          "path": "/category/theme/lunli"
+        },
+        {
+          "label": "机战",
+          "path": "/category/theme/jizhan"
+        },
+        {
+          "label": "宅系",
+          "path": "/category/theme/zhaixi"
+        },
+        {
+          "label": "女神",
+          "path": "/category/theme/nvshen"
+        },
+        {
+          "label": "学生",
+          "path": "/category/theme/xuesheng"
+        },
+        {
+          "label": "燃向",
+          "path": "/category/theme/ranxiang"
+        },
+        {
+          "label": "正能量",
+          "path": "/category/theme/zhengnengliang"
+        },
+        {
+          "label": "萌宠",
+          "path": "/category/theme/mengchong"
+        },
+        {
+          "label": "恋爱脑",
+          "path": "/category/theme/lianainao"
+        },
+        {
+          "label": "媲美金城武",
+          "path": "/category/theme/pimeijinchengwu"
+        },
+        {
+          "label": "花美男",
+          "path": "/category/theme/huameinan"
+        },
+        {
+          "label": "死亡",
+          "path": "/category/theme/siwang"
+        },
+        {
+          "label": "追杀",
+          "path": "/category/theme/zhuisha"
+        },
+        {
+          "label": "美少女",
+          "path": "/category/theme/meishaonv"
+        },
+        {
+          "label": "贵族",
+          "path": "/category/theme/324"
+        },
+        {
+          "label": ".",
+          "path": "/category/theme/325"
+        },
+        {
+          "label": "狗狗",
+          "path": "/category/theme/gougou"
+        },
+        {
+          "label": "眼镜受",
+          "path": "/category/theme/yanjingshou"
+        },
+        {
+          "label": "豪门",
+          "path": "/category/theme/haomen"
+        },
+        {
+          "label": "고야",
+          "path": "/category/theme/329"
+        },
+        {
+          "label": "暗恋",
+          "path": "/category/theme/anlian"
+        },
+        {
+          "label": "幽灵",
+          "path": "/category/theme/youling"
+        },
+        {
+          "label": "复活",
+          "path": "/category/theme/fuhuo"
+        },
+        {
+          "label": "可爱",
+          "path": "/category/theme/keai"
+        },
+        {
+          "label": "甜蜜",
+          "path": "/category/theme/tianmi"
+        },
+        {
+          "label": "bg",
+          "path": "/category/theme/bg"
+        },
+        {
+          "label": "吸血鬼",
+          "path": "/category/theme/xixiegui"
+        },
+        {
+          "label": "高颜值",
+          "path": "/category/theme/gaoyanzhi"
+        },
+        {
+          "label": "西洋风",
+          "path": "/category/theme/xiyangfeng"
+        },
+        {
+          "label": "养成系列",
+          "path": "/category/theme/yangchengxilie"
+        },
+        {
+          "label": "哨兵向导",
+          "path": "/category/theme/shaobingxiangdao"
+        },
+        {
+          "label": "疯批",
+          "path": "/category/theme/fengpi"
+        },
+        {
+          "label": "拳击",
+          "path": "/category/theme/quanji"
+        },
+        {
+          "label": "背叛",
+          "path": "/category/theme/beipan"
+        },
+        {
+          "label": "双向暗恋",
+          "path": "/category/theme/shuangxianganlian"
+        },
+        {
+          "label": "C105",
+          "path": "/category/theme/C105"
+        },
+        {
+          "label": "非人类",
+          "path": "/category/theme/feirenlei"
+        },
+        {
+          "label": "精灵",
+          "path": "/category/theme/jingling"
+        },
+        {
+          "label": "睡奸",
+          "path": "/category/theme/shuijian"
+        },
+        {
+          "label": "辣妹",
+          "path": "/category/theme/lamei"
+        },
+        {
+          "label": "女中学生(JC)",
+          "path": "/category/theme/nvzhongxueshengJC"
+        },
+        {
+          "label": "失忆",
+          "path": "/category/theme/shiyi"
+        },
+        {
+          "label": "白川蚁ん",
+          "path": "/category/theme/baichuanyi"
+        },
+        {
+          "label": "文月マロ",
+          "path": "/category/theme/wenyue"
+        },
+        {
+          "label": "兄妹",
+          "path": "/category/theme/xiongmei"
+        },
+        {
+          "label": "骨科/伪骨科",
+          "path": "/category/theme/gukeweiguke"
+        },
+        {
+          "label": "项圈",
+          "path": "/category/theme/xiangquan"
+        },
+        {
+          "label": "洛丽塔",
+          "path": "/category/theme/luolita"
+        },
+        {
+          "label": "欧美",
+          "path": "/category/theme/358"
+        },
+        {
+          "label": "C106",
+          "path": "/category/theme/C106"
+        },
+        {
+          "label": "魔法师",
+          "path": "/category/theme/mofashi"
+        },
+        {
+          "label": "女高中生",
+          "path": "/category/theme/nvgaozhongsheng"
+        },
+        {
+          "label": "C103",
+          "path": "/category/theme/C103"
+        },
+        {
+          "label": "滑稽",
+          "path": "/category/theme/huaji"
+        },
+        {
+          "label": "骑士",
+          "path": "/category/theme/qishi"
+        },
+        {
+          "label": "异形",
+          "path": "/category/theme/yixing"
+        },
+        {
+          "label": "探险",
+          "path": "/category/theme/tanxian"
+        },
+        {
+          "label": "BL",
+          "path": "/category/theme/BL"
+        },
+        {
+          "label": "男女",
+          "path": "/category/theme/nannv"
+        },
+        {
+          "label": "宫廷东方",
+          "path": "/category/theme/gongtingdongfang"
+        },
+        {
+          "label": "宅向",
+          "path": "/category/theme/zhaixiang"
+        },
+        {
+          "label": "魔王",
+          "path": "/category/theme/mowang"
+        },
+        {
+          "label": "无敌流",
+          "path": "/category/theme/wudiliu"
+        },
+        {
+          "label": "兄弟",
+          "path": "/category/theme/xiongdi"
+        },
+        {
+          "label": "异世",
+          "path": "/category/theme/yishi"
+        },
+        {
+          "label": "怀旧",
+          "path": "/category/theme/huaijiu"
+        },
+        {
+          "label": "畅销",
+          "path": "/category/theme/changxiao"
+        },
+        {
+          "label": "邪恶",
+          "path": "/category/theme/xiee"
+        },
+        {
+          "label": "男频",
+          "path": "/category/theme/nanpin"
+        },
+        {
+          "label": "男主",
+          "path": "/category/theme/nanzhu"
+        },
+        {
+          "label": "双女主",
+          "path": "/category/theme/shuangnvzhu"
+        },
+        {
+          "label": "笔头Penpoint",
+          "path": "/category/theme/bitouPenpoint"
+        },
+        {
+          "label": "乱搭原创",
+          "path": "/category/theme/luandayuanchuang"
+        },
+        {
+          "label": "温柔男主",
+          "path": "/category/theme/wenrounanzhu"
+        },
+        {
+          "label": "上班族",
+          "path": "/category/theme/shangbanzu"
+        },
+        {
+          "label": "克苏鲁",
+          "path": "/category/theme/kesulu"
+        },
+        {
+          "label": "探案",
+          "path": "/category/theme/tanan"
+        },
+        {
+          "label": "大人系",
+          "path": "/category/theme/darenxi"
+        },
+        {
+          "label": "橘里橘气",
+          "path": "/category/theme/julijuqi"
+        },
+        {
+          "label": "ai",
+          "path": "/category/theme/ai"
+        },
+        {
+          "label": "gb",
+          "path": "/category/theme/gb"
+        },
+        {
+          "label": "女攻男受",
+          "path": "/category/theme/nvgongnanshou"
+        },
+        {
+          "label": "男性向",
+          "path": "/category/theme/nanxingxiang"
+        },
+        {
+          "label": "ai作画",
+          "path": "/category/theme/aizuohua"
+        },
+        {
+          "label": "C107",
+          "path": "/category/theme/C107"
+        },
+        {
+          "label": "执著男",
+          "path": "/category/theme/zhizhuonan"
+        },
+        {
+          "label": "西方背景",
+          "path": "/category/theme/xifangbeijing"
+        },
+        {
+          "label": "王族",
+          "path": "/category/theme/wangzu"
+        },
+        {
+          "label": "身分差",
+          "path": "/category/theme/shenfencha"
+        },
+        {
+          "label": "温柔男",
+          "path": "/category/theme/wenrounan"
+        },
+        {
+          "label": "能力男",
+          "path": "/category/theme/nenglinan"
+        },
+        {
+          "label": "能力女",
+          "path": "/category/theme/nenglinv"
+        },
+        {
+          "label": "高冷女",
+          "path": "/category/theme/gaolengnv"
+        },
+        {
+          "label": "创伤女",
+          "path": "/category/theme/chuangshangnv"
+        },
+        {
+          "label": "计谋女",
+          "path": "/category/theme/jimounv"
+        },
+        {
+          "label": "C95",
+          "path": "/category/theme/C95"
+        },
+        {
+          "label": "执著",
+          "path": "/category/theme/zhizhuo"
+        },
+        {
+          "label": "女大学生(DK)",
+          "path": "/category/theme/nvdaxueshengDK"
+        },
+        {
+          "label": "男大学生(DD)",
+          "path": "/category/theme/nandaxueshengDD"
+        },
+        {
+          "label": "女大学生(JD)",
+          "path": "/category/theme/nvdaxueshengJD"
+        },
+        {
+          "label": "魔王 / 勇者",
+          "path": "/category/theme/mowangyongzhe"
+        },
+        {
+          "label": "妹妹系",
+          "path": "/category/theme/meimeixi"
+        },
+        {
+          "label": "中二",
+          "path": "/category/theme/zhonger"
+        },
+        {
+          "label": "女装",
+          "path": "/category/theme/nvzhuang"
+        },
+        {
+          "label": "男小学生(DS)",
+          "path": "/category/theme/nanxiaoxueshengDS"
+        },
+        {
+          "label": "师生恋",
+          "path": "/category/theme/shishenglian"
+        },
+        {
+          "label": "年下男",
+          "path": "/category/theme/nianxianan"
+        },
+        {
+          "label": "机翻",
+          "path": "/category/theme/jifan"
+        },
+        {
+          "label": "美食家",
+          "path": "/category/theme/meishijia"
+        },
+        {
+          "label": "初恋",
+          "path": "/category/theme/chulian"
+        },
+        {
+          "label": "原神: 夜兰",
+          "path": "/category/theme/yuanshenyelan"
+        },
+        {
+          "label": "原神:凝光",
+          "path": "/category/theme/yuanshenningguang"
+        },
+        {
+          "label": "原神:八重神子",
+          "path": "/category/theme/yuanshenbazhongshenzi"
+        },
+        {
+          "label": "原神:申鹤",
+          "path": "/category/theme/yuanshenshenhe"
+        },
+        {
+          "label": "短发",
+          "path": "/category/theme/duanfa"
+        },
+        {
+          "label": "原神:胡桃",
+          "path": "/category/theme/yuanshenhutao"
+        },
+        {
+          "label": "原神:七七",
+          "path": "/category/theme/yuanshenqiqi"
+        },
+        {
+          "label": "原神:烟绯",
+          "path": "/category/theme/yuanshenyanfei"
+        },
+        {
+          "label": "原神:珊瑚宫心海",
+          "path": "/category/theme/yuanshenshanhugongxinhai"
+        },
+        {
+          "label": "原神:钟离",
+          "path": "/category/theme/yuanshenzhongli"
+        },
+        {
+          "label": "原神:甘雨",
+          "path": "/category/theme/yuanshenganyu"
+        },
+        {
+          "label": "原神:神里绫华",
+          "path": "/category/theme/yuanshenshenlilinghua"
+        },
+        {
+          "label": "原神:魈",
+          "path": "/category/theme/yuanshenxiao"
+        },
+        {
+          "label": "原神:枫原万叶",
+          "path": "/category/theme/yuanshenfengyuanwanye"
+        },
+        {
+          "label": "原神:宵宫",
+          "path": "/category/theme/yuanshenxiaogong"
+        },
+        {
+          "label": "绅士",
+          "path": "/category/theme/shenshi"
+        },
+        {
+          "label": "勇者",
+          "path": "/category/theme/yongzhe"
+        },
+        {
+          "label": "求生",
+          "path": "/category/theme/qiusheng"
+        },
+        {
+          "label": "生化",
+          "path": "/category/theme/shenghua"
+        },
+        {
+          "label": "真人化",
+          "path": "/category/theme/zhenrenhua"
+        },
+        {
+          "label": "天才少女",
+          "path": "/category/theme/tiancaishaonv"
+        },
+        {
+          "label": "C108",
+          "path": "/category/theme/C108"
+        },
+        {
+          "label": "朋友＞恋人",
+          "path": "/category/theme/pengyoulianren"
+        },
+        {
+          "label": "成长向",
+          "path": "/category/theme/chengzhangxiang"
+        },
+        {
+          "label": "性格反差",
+          "path": "/category/theme/xinggefancha"
+        },
+        {
+          "label": "行动",
+          "path": "/category/theme/xingdong"
+        },
+        {
+          "label": "龙骑士",
+          "path": "/category/theme/longqishi"
+        },
+        {
+          "label": "戏剧",
+          "path": "/category/theme/xiju"
+        },
+        {
+          "label": "超自然",
+          "path": "/category/theme/chaoziran"
+        },
+        {
+          "label": "谜团",
+          "path": "/category/theme/mituan"
+        },
+        {
+          "label": "种田",
+          "path": "/category/theme/zhongtian"
+        },
+        {
+          "label": "异界料理",
+          "path": "/category/theme/yijieliaoli"
+        },
+        {
+          "label": "食物",
+          "path": "/category/theme/shiwu"
+        },
+        {
+          "label": "料理",
+          "path": "/category/theme/liaoli"
+        },
+        {
+          "label": "世界观",
+          "path": "/category/theme/shijieguan"
+        },
+        {
+          "label": "鬼神",
+          "path": "/category/theme/guishen"
+        },
+        {
+          "label": "恐怖·惊悚",
+          "path": "/category/theme/kongbujingsong"
+        },
+        {
+          "label": "搞笑搞笑",
+          "path": "/category/theme/gaoxiaogaoxiao"
+        },
+        {
+          "label": "直球女主",
+          "path": "/category/theme/zhiqiunvzhu"
+        },
+        {
+          "label": "菁英女主",
+          "path": "/category/theme/jingyingnvzhu"
+        },
+        {
+          "label": "转生穿越",
+          "path": "/category/theme/zhuanshengchuanyue"
+        },
+        {
+          "label": "欧洲宫廷",
+          "path": "/category/theme/ouzhougongting"
+        },
+        {
+          "label": "诅咒",
+          "path": "/category/theme/zuzhou"
+        },
+        {
+          "label": "先婚后爱",
+          "path": "/category/theme/xianhunhouai"
+        },
+        {
+          "label": "后宫·宫廷",
+          "path": "/category/theme/hougonggongting"
+        },
+        {
+          "label": "呆萌女主",
+          "path": "/category/theme/daimengnvzhu"
+        },
+        {
+          "label": "成长立志",
+          "path": "/category/theme/chengzhanglizhi"
+        },
+        {
+          "label": "狡猾男主",
+          "path": "/category/theme/jiaohuananzhu"
+        },
+        {
+          "label": "直球男主",
+          "path": "/category/theme/zhiqiunanzhu"
+        },
+        {
+          "label": "心理",
+          "path": "/category/theme/xinli"
+        },
+        {
+          "label": "超能力",
+          "path": "/category/theme/chaonengli"
+        },
+        {
+          "label": "都市奇幻",
+          "path": "/category/theme/dushiqihuan"
+        },
+        {
+          "label": "反派主角",
+          "path": "/category/theme/fanpaizhujue"
+        },
+        {
+          "label": "恋爱,奇幻,剧情,穿越,养成,病娇,女性向",
+          "path": "/category/theme/lianaiqihuanjuqingchuanyueyangchengbingjiaonvxingxiang"
+        },
+        {
+          "label": "女警",
+          "path": "/category/theme/nvjing"
+        },
+        {
+          "label": "心动",
+          "path": "/category/theme/xindong"
+        },
+        {
+          "label": "日本漫画",
+          "path": "/category/theme/ribenmanhua"
+        },
+        {
+          "label": "欢乐",
+          "path": "/category/theme/huanle"
+        },
+        {
+          "label": "轻改",
+          "path": "/category/theme/qinggai"
+        },
+        {
+          "label": "动作,奇幻,搞笑,剧情,心理,异界,职场",
+          "path": "/category/theme/dongzuoqihuangaoxiaojuqingxinliyijiezhichang"
+        },
+        {
+          "label": "周五连载",
+          "path": "/category/theme/zhouwulianzai"
+        },
+        {
+          "label": "只在BOMTOON",
+          "path": "/category/theme/zhizaiBOMTOON"
+        },
+        {
+          "label": "吴老师",
+          "path": "/category/theme/wulaoshi"
+        },
+        {
+          "label": "甲乙关系",
+          "path": "/category/theme/jiayiguanxi"
+        },
+        {
+          "label": "误会/误解",
+          "path": "/category/theme/wuhuiwujie"
+        },
+        {
+          "label": "美男攻",
+          "path": "/category/theme/meinangong"
+        },
+        {
+          "label": "菁英攻",
+          "path": "/category/theme/jingyinggong"
+        },
+        {
+          "label": "技巧高超攻",
+          "path": "/category/theme/jiqiaogaochaogong"
+        },
+        {
+          "label": "强攻",
+          "path": "/category/theme/qianggong"
+        },
+        {
+          "label": "冰山攻",
+          "path": "/category/theme/bingshangong"
+        },
+        {
+          "label": "端庄受",
+          "path": "/category/theme/duanzhuangshou"
+        },
+        {
+          "label": "叛逆受",
+          "path": "/category/theme/pannishou"
+        },
+        {
+          "label": "穷受",
+          "path": "/category/theme/qiongshou"
+        },
+        {
+          "label": "强受",
+          "path": "/category/theme/qiangshou"
+        },
+        {
+          "label": "年下受",
+          "path": "/category/theme/nianxiashou"
+        },
+        {
+          "label": "周三连载",
+          "path": "/category/theme/zhousanlianzai"
+        },
+        {
+          "label": "学长学弟",
+          "path": "/category/theme/xuezhangxuedi"
+        },
+        {
+          "label": "迟钝攻",
+          "path": "/category/theme/chidungong"
+        },
+        {
+          "label": "幼稚攻",
+          "path": "/category/theme/youzhigong"
+        },
+        {
+          "label": "纯情攻",
+          "path": "/category/theme/chunqinggong"
+        },
+        {
+          "label": "攻单恋受",
+          "path": "/category/theme/gongdanlianshou"
+        },
+        {
+          "label": "深情攻",
+          "path": "/category/theme/shenqinggong"
+        },
+        {
+          "label": "菁英受",
+          "path": "/category/theme/jingyingshou"
+        },
+        {
+          "label": "狡猾受",
+          "path": "/category/theme/jiaohuashou"
+        },
+        {
+          "label": "温柔受",
+          "path": "/category/theme/wenroushou"
+        },
+        {
+          "label": "创伤受",
+          "path": "/category/theme/chuangshangshou"
+        },
+        {
+          "label": "足球选手攻x教练受",
+          "path": "/category/theme/zuqiuxuanshougongxjiaolianshou"
+        },
+        {
+          "label": "问题儿童攻",
+          "path": "/category/theme/wentiertonggong"
+        },
+        {
+          "label": "腹黑受/心机受",
+          "path": "/category/theme/fuheishouxinjishou"
+        },
+        {
+          "label": "同居",
+          "path": "/category/theme/tongju"
+        },
+        {
+          "label": "穷攻",
+          "path": "/category/theme/qionggong"
+        },
+        {
+          "label": "温柔攻",
+          "path": "/category/theme/wenrougong"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "state",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "path": "/category/state/lianzai"
+        },
+        {
+          "label": "完结",
+          "path": "/category/state/wanjie"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "order",
+      "options": [
+        {
+          "label": "热门人气",
+          "path": "/category/order/views"
+        },
+        {
+          "label": "更新时间",
+          "path": "/category/order/update"
+        }
+      ]
+    }
+  ]
+}

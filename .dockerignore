@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 运行时数据与媒体，不进构建上下文
+data/
+comic/
+photo/
+manga/
+node_modules/
+.screenshots/
+.trae-html-share-packages/
+.workbuddy/
+.venv/
+venv/
+.git/
+.github/
+.vscode/
+.idea/
+*.md
+*.log
+.DS_Store
+Thumbs.db
+
+# Xray 由 Dockerfile 从官方 Release 获取
+bin/

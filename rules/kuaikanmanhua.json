@@ -1,0 +1,346 @@
+{
+  "id": "kuaikanmanhua",
+  "version": 1,
+  "name": "快看漫画",
+  "enabled": true,
+  "baseUrl": "https://m.kuaikanmanhua.com",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Linux; Android 13; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+  },
+  "searchPath": "/search/web/complex?q={q}&f=4",
+  "searchIdPrefix": "/mobile/",
+  "listPath": "/search/mini/topic/multi_filter?page=1&size=30&tag_id={tag}&update_status={update_status}&pay_status={pay_status}&sort={sort}&label_dimension_origin=1&fav_filter=0&gender=0",
+  "filterPath": "/search/mini/topic/multi_filter?page=1&size=30&tag_id={tag}&update_status={update_status}&pay_status={pay_status}&sort={sort}&label_dimension_origin=1&fav_filter=0&gender=0",
+  "filterIdPrefix": "/mobile/",
+  "filters": [
+    {
+      "label": "题材",
+      "key": "tag",
+      "options": [
+        {
+          "label": "全部",
+          "value": "0"
+        },
+        {
+          "label": "恋爱",
+          "value": "20"
+        },
+        {
+          "label": "古风",
+          "value": "46"
+        },
+        {
+          "label": "大女主",
+          "value": "77"
+        },
+        {
+          "label": "穿越",
+          "value": "80"
+        },
+        {
+          "label": "校园",
+          "value": "74"
+        },
+        {
+          "label": "玄幻",
+          "value": "63"
+        },
+        {
+          "label": "总裁",
+          "value": "52"
+        },
+        {
+          "label": "悬疑",
+          "value": "65"
+        },
+        {
+          "label": "非人类",
+          "value": "92"
+        },
+        {
+          "label": "恐怖",
+          "value": "81"
+        },
+        {
+          "label": "异能",
+          "value": "68"
+        },
+        {
+          "label": "奇幻",
+          "value": "22"
+        },
+        {
+          "label": "系统",
+          "value": "86"
+        },
+        {
+          "label": "重生",
+          "value": "89"
+        },
+        {
+          "label": "末世",
+          "value": "91"
+        },
+        {
+          "label": "都市",
+          "value": "48"
+        },
+        {
+          "label": "热血",
+          "value": "67"
+        },
+        {
+          "label": "剧情",
+          "value": "23"
+        },
+        {
+          "label": "萌系",
+          "value": "62"
+        },
+        {
+          "label": "搞笑",
+          "value": "71"
+        },
+        {
+          "label": "武侠",
+          "value": "85"
+        },
+        {
+          "label": "正能量",
+          "value": "54"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "update_status",
+      "options": [
+        {
+          "label": "全部",
+          "value": "0"
+        },
+        {
+          "label": "连载中",
+          "value": "1"
+        },
+        {
+          "label": "已完结",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "属性",
+      "key": "pay_status",
+      "options": [
+        {
+          "label": "全部",
+          "value": "0"
+        },
+        {
+          "label": "免费",
+          "value": "1"
+        },
+        {
+          "label": "付费",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "sort",
+      "options": [
+        {
+          "label": "推荐",
+          "value": "1"
+        },
+        {
+          "label": "最热",
+          "value": "2"
+        },
+        {
+          "label": "新上架",
+          "value": "3"
+        }
+      ]
+    }
+  ],
+  "listPattern": "\"id\"\\s*:\\s*(?P<id>\\d+)\\s*,\\s*(?:\"topic_id\"\\s*:\\s*\\d+\\s*,\\s*)?\"title\"\\s*:\\s*\"(?P<title>[^\"]+)\"[^{}]{0,600}?\"cover_image_url\"\\s*:\\s*\"(?P<cover>[^\"]+)\"",
+  "searchPattern": "\"id\"\\s*:\\s*(?P<id>\\d+)\\s*,\\s*(?:\"topic_id\"\\s*:\\s*\\d+\\s*,\\s*)?\"title\"\\s*:\\s*\"(?P<title>[^\"]+)\"[^{}]{0,600}?\"cover_image_url\"\\s*:\\s*\"(?P<cover>[^\"]+)\"",
+  "titlePattern": "<div class=\"head-banner\"[^>]*>[\\s\\S]{0,600}?<p class=\"title\"[^>]*>(?P<title>[^<]+)</p>",
+  "coverPattern": "<div id=\"chapters-list\"[^>]*>[\\s\\S]{0,600}?<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<div class=\"authors[^\"]*\"[^>]*>\\s*<div[^>]*>(?:<img[^>]*>)?\\s*(?P<author>[^<]+?)\\s*</div>",
+  "descriptionPattern": "<meta[^>]+name=\"description\"[^>]+content=\"(?:[^\"]*?简介：)?(?P<description>[^\"]+)\"",
+  "statusPattern": "<div class=\"chapters-info\"[^>]*>\\s*<span[^>]*>\\s*(?P<status>[^<|]+?)\\s*\\|",
+  "genrePattern": "<div class=\"classifications\"[^>]*>\\s*<span[^>]*>(?P<genre>[^<]+)</span>",
+  "chaptersApi": {
+    "url": "/mini/v1/comic/mkuaikan/topic/detail?topic_id={slug}&page_source=7",
+    "list": "data.comic_list",
+    "name": "title",
+    "order": "serial_no",
+    "pageCount": "storyboard_cnt",
+    "chapterUrl": "{base}/mobile/comics/{id}",
+    "access": "can_view",
+    "accessMap": {
+      "false": "paid",
+      "true": "free"
+    }
+  },
+  "detailApi": {
+    "url": "/mini/v1/comic/mkuaikan/topic/detail?topic_id={slug}&page_source=7",
+    "list": "data.topic_info",
+    "fields": {
+      "title": "title",
+      "cover": "cover_image_url",
+      "author": "user.nickname",
+      "description": "description",
+      "genre": "category",
+      "status": "update_status",
+      "updated": "updated_at|date"
+    }
+  },
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/mobile/comics/(?P<cid>\\d+)",
+    "referer": "{chapter}",
+    "strict": true,
+    "minPages": 1,
+    "error": "该章节为付费或锁定章节，移动站只返回一张提示图，无法在线阅读。",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{base}/",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "<div class=\"ComicPics[^\"]*\"[^>]*>(?P<block>[\\s\\S]{0,8000}?)</div>",
+        "into": "mh"
+      },
+      {
+        "op": "get",
+        "from": "mh",
+        "path": "block",
+        "into": "headblock"
+      },
+      {
+        "op": "regex",
+        "from": "headblock",
+        "pattern": "data-src=\"(?P<src>https://[^\"]+sign=[^\"]+)\"",
+        "all": true,
+        "into": "heads"
+      },
+      {
+        "op": "map",
+        "over": "heads",
+        "as": "h",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{h.src}"
+          }
+        ]
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "comicInfo:[\\s\\S]{0,600}?images:\\[(?P<list>[\\s\\S]*?)\\]",
+        "into": "ma"
+      },
+      {
+        "op": "get",
+        "from": "ma",
+        "path": "list",
+        "into": "arr"
+      },
+      {
+        "op": "regex",
+        "from": "arr",
+        "pattern": "\"(?P<src>https:[^\"]+)\"",
+        "all": true,
+        "into": "parts"
+      },
+      {
+        "op": "map",
+        "over": "parts",
+        "as": "p",
+        "steps": [
+          {
+            "op": "script",
+            "assign": {
+              "u": "replace(get(p, 'src'), chr(92) + 'u002F', '/')"
+            }
+          },
+          {
+            "op": "emit",
+            "value": "{u}"
+          }
+        ]
+      }
+    ]
+  },
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": true,
+    "site": "https://m.kuaikanmanhua.com",
+    "logo": "https://m.kuaikanmanhua.com/favicon.ico",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载中",
+          "已完结"
+        ]
+      },
+      {
+        "label": "属性",
+        "values": [
+          "全部",
+          "免费",
+          "付费"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "恋爱",
+          "古风",
+          "大女主",
+          "穿越",
+          "校园",
+          "玄幻",
+          "总裁",
+          "悬疑",
+          "非人类",
+          "恐怖",
+          "异能",
+          "奇幻",
+          "系统",
+          "重生",
+          "末世",
+          "都市",
+          "热血",
+          "剧情",
+          "萌系",
+          "搞笑",
+          "武侠",
+          "正能量"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "推荐",
+          "最热",
+          "新上架"
+        ]
+      }
+    ]
+  }
+}

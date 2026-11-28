@@ -1,0 +1,586 @@
+{
+  "id": "kanman",
+  "version": 1,
+  "name": "看漫画",
+  "baseUrl": "https://www.kanman.com",
+  "charset": "utf-8",
+  "searchPath": "/api/getsortlist/?search_key={q}",
+  "listPath": "/sort/",
+  "filterPath": "/sort/",
+  "listPattern": "<li class=\"acgn-item\"><a class=\"acgn-thumbnail\" href=\"(?P<id>/\\d+/)\"[^>]*>[\\s\\S]{0,300}?data-src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,600}?<h3 class=\"acgn-title\"><a[^>]*>(?P<title>[^<]+)</a>",
+  "searchPattern": "\\{\"comic_id\":(?P<id>\\d+),\"comic_name\":\"(?P<title>[^\"]+)\"[\\s\\S]{0,900}?\"comic_author\":\"(?P<author>[^\"]*)\"[\\s\\S]{0,900}?\"cover_img\":\"(?P<cover>[^\"]+)\"",
+  "titlePattern": "<meta property=\"og:title\" content=\"(?P<title>[^\"]+)\"",
+  "coverPattern": "<meta property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<meta property=\"og:novel:author\" content=\"(?P<author>[^\"]+)\"",
+  "statusPattern": "<meta property=\"og:novel:status\" content=\"(?P<status>[^\"]+)\"",
+  "genrePattern": "<meta property=\"og:novel:category\" content=\"(?P<genre>[^\"]+)\"",
+  "descriptionPattern": "<meta property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "updatedPattern": "<meta property=\"og:novel:update_time\" content=\"(?P<updated>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<ol class=\"chapter-list[^\"]*\"[^>]*id=\"j_chapter_list\"[^>]*>[\\s\\S]*?</ol>",
+  "chapterPattern": "<li class=\"item[^\"]*\"[^>]*data-chapter=\"(?P<num>\\d+)\"[^>]*><a title=\"(?P<name>[^\"]*)\" href=\"(?P<id>[^\"]+)\"",
+  "paidPattern": "ift-lock",
+  "accessWindow": 500,
+  "pagesPath": "{chapter}",
+  "pageListTTL": 1800,
+  "pagePattern": "(?P<src>https?://[^\"\\s]+?\\?auth_key=[^\"]+)(?=[\\s\\S]*prev_chapter:)",
+  "localList": {
+    "url": "/api/getComicList/",
+    "list": "data",
+    "id": "comic_id",
+    "itemUrl": "/{id}/",
+    "title": "comic_name",
+    "tags": "cartoon_type_list_name",
+    "tagFormat": "pairs",
+    "match": "any",
+    "latest": "latest_cartoon_topic_name",
+    "cover": "https://image.yqmh.com/mh/{id}.jpg"
+  },
+  "multiSelect": true,
+  "filters": [
+    {
+      "label": "题材",
+      "key": "story",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/sort/story.html",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "path": "/sort/rexue.html",
+          "value": "rexue",
+          "tag": "rexue"
+        },
+        {
+          "label": "机战",
+          "path": "/sort/jizhan.html",
+          "value": "jizhan",
+          "tag": "jizhan"
+        },
+        {
+          "label": "运动",
+          "path": "/sort/yundong.html",
+          "value": "yundong",
+          "tag": "yundong"
+        },
+        {
+          "label": "推理",
+          "path": "/sort/tuili.html",
+          "value": "tuili",
+          "tag": "tuili"
+        },
+        {
+          "label": "冒险",
+          "path": "/sort/maoxian.html",
+          "value": "maoxian",
+          "tag": "maoxian"
+        },
+        {
+          "label": "搞笑",
+          "path": "/sort/gaoxiao.html",
+          "value": "gaoxiao",
+          "tag": "gaoxiao"
+        },
+        {
+          "label": "战争",
+          "path": "/sort/zhanzhen.html",
+          "value": "zhanzhen",
+          "tag": "zhanzhen"
+        },
+        {
+          "label": "神魔",
+          "path": "/sort/shenmo.html",
+          "value": "shenmo",
+          "tag": "shenmo"
+        },
+        {
+          "label": "忍者",
+          "path": "/sort/renzhe.html",
+          "value": "renzhe",
+          "tag": "renzhe"
+        },
+        {
+          "label": "竞技",
+          "path": "/sort/jingji.html",
+          "value": "jingji",
+          "tag": "jingji"
+        },
+        {
+          "label": "悬疑",
+          "path": "/sort/xuanyi.html",
+          "value": "xuanyi",
+          "tag": "xuanyi"
+        },
+        {
+          "label": "社会",
+          "path": "/sort/shehui.html",
+          "value": "shehui",
+          "tag": "shehui"
+        },
+        {
+          "label": "恋爱",
+          "path": "/sort/lianai.html",
+          "value": "lianai",
+          "tag": "lianai"
+        },
+        {
+          "label": "宠物",
+          "path": "/sort/chongwu.html",
+          "value": "chongwu",
+          "tag": "chongwu"
+        },
+        {
+          "label": "吸血",
+          "path": "/sort/xixue.html",
+          "value": "xixue",
+          "tag": "xixue"
+        },
+        {
+          "label": "萝莉",
+          "path": "/sort/luoli.html",
+          "value": "luoli",
+          "tag": "luoli"
+        },
+        {
+          "label": "御姐",
+          "path": "/sort/yujie.html",
+          "value": "yujie",
+          "tag": "yujie"
+        },
+        {
+          "label": "霸总",
+          "path": "/sort/bazong.html",
+          "value": "bazong",
+          "tag": "bazong"
+        },
+        {
+          "label": "玄幻",
+          "path": "/sort/xuanhuan.html",
+          "value": "xuanhuan",
+          "tag": "xuanhuan"
+        },
+        {
+          "label": "古风",
+          "path": "/sort/gufeng.html",
+          "value": "gufeng",
+          "tag": "gufeng"
+        },
+        {
+          "label": "历史",
+          "path": "/sort/lishi.html",
+          "value": "lishi",
+          "tag": "lishi"
+        },
+        {
+          "label": "漫改",
+          "path": "/sort/mangai.html",
+          "value": "mangai",
+          "tag": "mangai"
+        },
+        {
+          "label": "游戏",
+          "path": "/sort/youxi.html",
+          "value": "youxi",
+          "tag": "youxi"
+        },
+        {
+          "label": "穿越",
+          "path": "/sort/chuanyue.html",
+          "value": "chuanyue",
+          "tag": "chuanyue"
+        },
+        {
+          "label": "恐怖",
+          "path": "/sort/kongbu.html",
+          "value": "kongbu",
+          "tag": "kongbu"
+        },
+        {
+          "label": "真人",
+          "path": "/sort/zhenren.html",
+          "value": "zhenren",
+          "tag": "zhenren"
+        },
+        {
+          "label": "科幻",
+          "path": "/sort/kehuan.html",
+          "value": "kehuan",
+          "tag": "kehuan"
+        },
+        {
+          "label": "都市",
+          "path": "/sort/dushi.html",
+          "value": "dushi",
+          "tag": "dushi"
+        },
+        {
+          "label": "武侠",
+          "path": "/sort/wuxia.html",
+          "value": "wuxia",
+          "tag": "wuxia"
+        },
+        {
+          "label": "修真",
+          "path": "/sort/xiuzhen.html",
+          "value": "xiuzhen",
+          "tag": "xiuzhen"
+        },
+        {
+          "label": "生活",
+          "path": "/sort/shenghuo.html",
+          "value": "shenghuo",
+          "tag": "shenghuo"
+        },
+        {
+          "label": "动作",
+          "path": "/sort/dongzuo.html",
+          "value": "dongzuo",
+          "tag": "dongzuo"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "area",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/sort/area.html",
+          "value": ""
+        },
+        {
+          "label": "大陆",
+          "path": "/sort/dalu.html",
+          "value": "dalu",
+          "tag": "dalu"
+        },
+        {
+          "label": "日本",
+          "path": "/sort/riben.html",
+          "value": "riben",
+          "tag": "riben"
+        },
+        {
+          "label": "港台",
+          "path": "/sort/gangtai.html",
+          "value": "gangtai",
+          "tag": "gangtai"
+        },
+        {
+          "label": "欧美",
+          "path": "/sort/oumei.html",
+          "value": "oumei",
+          "tag": "oumei"
+        },
+        {
+          "label": "韩国",
+          "path": "/sort/os.html",
+          "value": "os",
+          "tag": "os"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "status",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/sort/status.html",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "path": "/sort/lianzai.html",
+          "value": "lianzai",
+          "tag": "lianzai"
+        },
+        {
+          "label": "完结",
+          "path": "/sort/wanjie.html",
+          "value": "wanjie",
+          "tag": "wanjie"
+        }
+      ]
+    },
+    {
+      "label": "其他",
+      "key": "other",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/sort/other.html",
+          "value": ""
+        },
+        {
+          "label": "精品",
+          "path": "/sort/jingpin.html",
+          "value": "jingpin",
+          "tag": "jingpin"
+        },
+        {
+          "label": "限免",
+          "path": "/sort/mingjia.html",
+          "value": "mingjia",
+          "tag": "mingjia"
+        },
+        {
+          "label": "小说改编",
+          "path": "/sort/xiaoshuo.html",
+          "value": "xiaoshuo",
+          "tag": "xiaoshuo"
+        },
+        {
+          "label": "折扣专区",
+          "path": "/sort/baozou.html",
+          "value": "baozou",
+          "tag": "baozou"
+        },
+        {
+          "label": "免费读",
+          "path": "/sort/zazhi.html",
+          "value": "zazhi",
+          "tag": "zazhi"
+        }
+      ]
+    },
+    {
+      "label": "字母",
+      "key": "letter",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/sort/letter.html",
+          "value": ""
+        },
+        {
+          "label": "A",
+          "path": "/sort/A.html",
+          "value": "A",
+          "tag": "A"
+        },
+        {
+          "label": "B",
+          "path": "/sort/B.html",
+          "value": "B",
+          "tag": "B"
+        },
+        {
+          "label": "C",
+          "path": "/sort/C.html",
+          "value": "C",
+          "tag": "C"
+        },
+        {
+          "label": "D",
+          "path": "/sort/D.html",
+          "value": "D",
+          "tag": "D"
+        },
+        {
+          "label": "E",
+          "path": "/sort/E.html",
+          "value": "E",
+          "tag": "E"
+        },
+        {
+          "label": "F",
+          "path": "/sort/F.html",
+          "value": "F",
+          "tag": "F"
+        },
+        {
+          "label": "G",
+          "path": "/sort/G.html",
+          "value": "G",
+          "tag": "G"
+        },
+        {
+          "label": "H",
+          "path": "/sort/H.html",
+          "value": "H",
+          "tag": "H"
+        },
+        {
+          "label": "I",
+          "path": "/sort/I.html",
+          "value": "I",
+          "tag": "I"
+        },
+        {
+          "label": "J",
+          "path": "/sort/J.html",
+          "value": "J",
+          "tag": "J"
+        },
+        {
+          "label": "K",
+          "path": "/sort/K.html",
+          "value": "K",
+          "tag": "K"
+        },
+        {
+          "label": "L",
+          "path": "/sort/L.html",
+          "value": "L",
+          "tag": "L"
+        },
+        {
+          "label": "M",
+          "path": "/sort/M.html",
+          "value": "M",
+          "tag": "M"
+        },
+        {
+          "label": "N",
+          "path": "/sort/N.html",
+          "value": "N",
+          "tag": "N"
+        },
+        {
+          "label": "O",
+          "path": "/sort/O.html",
+          "value": "O",
+          "tag": "O"
+        },
+        {
+          "label": "P",
+          "path": "/sort/P.html",
+          "value": "P",
+          "tag": "P"
+        },
+        {
+          "label": "Q",
+          "path": "/sort/Q.html",
+          "value": "Q",
+          "tag": "Q"
+        },
+        {
+          "label": "R",
+          "path": "/sort/R.html",
+          "value": "R",
+          "tag": "R"
+        },
+        {
+          "label": "S",
+          "path": "/sort/S.html",
+          "value": "S",
+          "tag": "S"
+        },
+        {
+          "label": "T",
+          "path": "/sort/T.html",
+          "value": "T",
+          "tag": "T"
+        },
+        {
+          "label": "U",
+          "path": "/sort/U.html",
+          "value": "U",
+          "tag": "U"
+        },
+        {
+          "label": "V",
+          "path": "/sort/V.html",
+          "value": "V",
+          "tag": "V"
+        },
+        {
+          "label": "W",
+          "path": "/sort/W.html",
+          "value": "W",
+          "tag": "W"
+        },
+        {
+          "label": "X",
+          "path": "/sort/X.html",
+          "value": "X",
+          "tag": "X"
+        },
+        {
+          "label": "Y",
+          "path": "/sort/Y.html",
+          "value": "Y",
+          "tag": "Y"
+        },
+        {
+          "label": "Z",
+          "path": "/sort/Z.html",
+          "value": "Z",
+          "tag": "Z"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "official": true,
+    "site": "https://www.kanman.com",
+    "logo": "https://resource.mhxk.com/kanman_pc/static/images/favicon.ico",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "大陆",
+          "日本",
+          "港台",
+          "欧美",
+          "韩国"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "机战",
+          "运动",
+          "推理",
+          "冒险",
+          "搞笑",
+          "战争",
+          "神魔",
+          "忍者",
+          "竞技",
+          "悬疑",
+          "社会",
+          "恋爱",
+          "宠物",
+          "吸血",
+          "萝莉",
+          "御姐",
+          "霸总",
+          "玄幻",
+          "古风",
+          "历史",
+          "漫改",
+          "游戏",
+          "穿越",
+          "恐怖",
+          "真人",
+          "科幻",
+          "都市",
+          "武侠",
+          "修真",
+          "生活",
+          "动作"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "sites": [
+    "https://www.kanman.com",
+    "https://m.kanman.com"
+  ]
+}

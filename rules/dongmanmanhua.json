@@ -1,0 +1,106 @@
+{
+  "id": "dongmanmanhua",
+  "name": "咚漫",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://m.dongmanmanhua.cn",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    "Referer": "https://m.dongmanmanhua.cn/"
+  },
+  "searchPath": "/search",
+  "searchMethod": "POST",
+  "searchBody": "searchType=ALL&keyword={q}",
+  "searchPattern": "<li id=\"title_li_\\d+\"[\\s\\S]{0,1200}?href=\"(?P<id>//m\\.dongmanmanhua\\.cn/[^\"]*?/list\\?title_no=\\d+)[^\"]*\"[\\s\\S]{0,900}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+)\"",
+  "listPath": "/genre",
+  "listPattern": "<li id=\"title_li_\\d+\"[\\s\\S]{0,1200}?href=\"(?P<id>//m\\.dongmanmanhua\\.cn/[^\"]*?/list\\?title_no=\\d+)[^\"]*\"[\\s\\S]{0,900}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+)\"",
+  "filterPath": "/genre?sortOrder={order}",
+  "filterListPattern": "<li id=\"title_li_\\d+\"[\\s\\S]{0,1200}?href=\"(?P<id>//m\\.dongmanmanhua\\.cn/[^\"]*?/list\\?title_no=\\d+)[^\"]*\"[\\s\\S]{0,900}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+)\"",
+  "listBlockSplit": "<div class=\"flick-ct\"",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "cate",
+      "options": [
+        { "label": "全部", "value": "" },
+        { "label": "恋爱", "value": "LOVE", "block": 0 },
+        { "label": "少年", "value": "BOY", "block": 1 },
+        { "label": "古风", "value": "ANCIENTCHINESE", "block": 2 },
+        { "label": "奇幻", "value": "FANTASY", "block": 3 },
+        { "label": "搞笑", "value": "COMEDY", "block": 4 },
+        { "label": "校园", "value": "CAMPUS", "block": 5 },
+        { "label": "都市", "value": "METROPOLIS", "block": 6 },
+        { "label": "治愈", "value": "HEALING", "block": 7 },
+        { "label": "悬疑", "value": "SUSPENSE", "block": 8 },
+        { "label": "励志", "value": "INSPIRATIONAL", "block": 9 },
+        { "label": "影视化", "value": "FILMADAPTATION", "block": 10 },
+        { "label": "完结", "value": "TERMINATION", "block": 11 }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "order",
+      "options": [
+        { "label": "按人气", "value": "READ_COUNT" },
+        { "label": "按点赞数", "value": "LIKEIT" },
+        { "label": "按更新时间", "value": "UPDATE" }
+      ]
+    }
+  ],
+  "titlePattern": "<p class=\"subj\">(?P<title>[^<]+)</p>",
+  "coverPattern": "<meta property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"author\">(?P<author>[^<]+)</p>",
+  "genrePattern": "<p class=\"genre g_[^\"]*\">(?P<genre>[^<]+)</p>",
+  "descriptionPattern": "<meta property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "statusPattern": "<div class=\"info_update\">[\\s\\S]{0,300}?(?P<status>完结|在[^<]{0,12}更新)",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li id=\"episode_(?P<number>\\d+)\"[\\s\\S]{0,1800}?data-href=\"(?P<id>/[^\"]*?/viewer\\?title_no=\\d+&(?:amp;)?episode_no=\\d+)[\\s\\S]{0,2500}?<p class=\"sub_title\">\\s*<span class=\"ellipsis\">(?P<name>[^<]+)</span>",
+  "accessWindow": 300,
+  "pagesPath": "{chapter}",
+  "pagePattern": "<script[^>]*>\\s*var imageList = \\[(?P<block>[\\s\\S]*?)\\];",
+  "pageSteps": [
+    {
+      "op": "regex",
+      "from": "block",
+      "pattern": "url\\s*:\\s*\"(?P<src>[^\"]+)\"",
+      "all": true,
+      "into": "items"
+    },
+    {
+      "op": "emit",
+      "each": "items",
+      "as": "i",
+      "value": "{i.src}"
+    }
+  ],
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": true,
+    "site": "https://m.dongmanmanhua.cn",
+    "logo": "https://cdn-static.dongmanmanhua.cn/image/favicon/iPhone_114X114_2_dongman.png",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "恋爱",
+          "少年",
+          "古风",
+          "奇幻",
+          "搞笑",
+          "校园",
+          "都市",
+          "治愈",
+          "悬疑",
+          "励志",
+          "影视化",
+          "完结"
+        ]
+      }
+    ]
+  },
+  "sites": [
+    "https://m.dongmanmanhua.cn",
+    "https://www.dongmanmanhua.cn"
+  ]
+}

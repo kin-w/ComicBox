@@ -1,0 +1,608 @@
+{
+  "id": "manhuaren",
+  "name": "漫画人",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.manhuaren.net",
+  "searchPath": "/search?title={q}&language=1&f=2",
+  "listPath": "/manhua-list/",
+  "listPattern": "<div class=\"mh-item mh-card-wrap\">\\s*<p class=\"mh-cover[^\"]*\"[^>]*background-image:\\s*url\\((?P<cover>[^)]+)\\)[^>]*>[\\s\\S]{0,500}?<h2 class=\"title\">\\s*<a href=\"(?P<id>/manhua-[^\"]+)\"[^>]*title=\"(?P<title>[^\"]+)\"",
+  "searchPattern": "<div class=\"mh-item mh-card-wrap\">\\s*<p class=\"mh-cover[^\"]*\"[^>]*background-image:\\s*url\\((?P<cover>[^)]+)\\)[^>]*>[\\s\\S]{0,500}?<h2 class=\"title\">\\s*<a href=\"(?P<id>/manhua-[^\"]+)\"[^>]*title=\"(?P<title>[^\"]+)\"",
+  "titlePattern": "<div class=\"banner_detail_form\">[\\s\\S]{0,600}?<p class=\"title\">\\s*(?P<title>[^<]+?)\\s*<span class=\"right\">",
+  "coverPattern": "<div class=\"banner_detail_form\">[\\s\\S]{0,600}?<div class=\"cover\">\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<p class=\"subtitle\">作者：<a[^>]*>(?P<author>[^<]+)</a>",
+  "statusPattern": "状态：<span>(?P<status>[^<]+)</span>",
+  "genrePattern": "题材：\\s*(?P<genre>(?:<a[^>]*><span>[^<]+</span></a>\\s*)+)",
+  "descriptionPattern": "<p class=\"content\"[^>]*>(?P<description>[\\s\\S]{1,900}?)</p>",
+  "updatedPattern": "<span class=\"s\">[\\s\\S]{0,300}?(?P<updated>\\d{4}-\\d{2}-\\d{2})",
+  "chaptersPath": "{id}",
+  "chapterBlock": "<div id=\"chapterlistload\">[\\s\\S]*?(?=class=\"detail-more\")",
+  "chapterPattern": "<a\\s+href=\"(?P<id>/m\\d+/)\"[^>]*>\\s*(?:<div class=\"cover\">[\\s\\S]{0,1200}?<p class=\"title[^\"]*\">)?(?P<name>[^<]+?)\\s*<span>（(?P<pages>\\d+)P）</span>",
+  "paidPattern": "<span class=\"detail-lock\"",
+  "accessWindow": 300,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/m(?P<cid>\\d+)/",
+    "referer": "{chapter}",
+    "strict": true,
+    "error": "该章节暂无可用图片（可能是付费、下架或需要登录的章节）",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "DM5_MID\\s*=\\s*(?P<mid>\\d+);[\\s\\S]*?DM5_CID\\s*=\\s*(?P<cid>\\d+);[\\s\\S]*?DM5_IMAGE_COUNT\\s*=\\s*(?P<total>\\d+);[\\s\\S]*?DM5_VIEWSIGN=\"(?P<sign>[^\"]+)\";[\\s\\S]*?DM5_VIEWSIGN_DT=\"(?P<dt>[^\"]+)\"",
+        "into": "meta"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "mid",
+        "into": "mid"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "cid",
+        "into": "cid"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "total",
+        "into": "total"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "sign",
+        "into": "sign"
+      },
+      {
+        "op": "get",
+        "from": "meta",
+        "path": "dt",
+        "into": "dt"
+      },
+      {
+        "op": "script",
+        "assign": {
+          "dt": "replace(dt, ' ', '%20')"
+        }
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "start": 1,
+        "end": "{total}",
+        "untilCount": "{total}",
+        "stopIfNoGrowth": true,
+        "max": 400,
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "https://www.manhuaren.net/chapterfun.ashx?cid={cid}&page={page}&key=&language=1&gtk=6&_cid={cid}&_mid={mid}&_dt={dt}&_sign={sign}",
+            "referer": "{chapter}",
+            "into": "body",
+            "optional": true
+          },
+          {
+            "op": "jsUnpack",
+            "from": "body",
+            "into": "code",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var pix=\"(?P<pix>[^\"]+)\"",
+            "into": "mp"
+          },
+          {
+            "op": "get",
+            "from": "mp",
+            "path": "pix",
+            "into": "pix"
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var key='(?P<key>[^']*)'",
+            "into": "mk"
+          },
+          {
+            "op": "get",
+            "from": "mk",
+            "path": "key",
+            "into": "key"
+          },
+          {
+            "op": "regex",
+            "from": "code",
+            "pattern": "var pvalue=\\[(?P<list>[\\s\\S]*?)\\]",
+            "into": "ml"
+          },
+          {
+            "op": "get",
+            "from": "ml",
+            "path": "list",
+            "into": "list"
+          },
+          {
+            "op": "regex",
+            "from": "list",
+            "pattern": "\"(?P<path>[^\"]+)\"",
+            "all": true,
+            "into": "parts"
+          },
+          {
+            "op": "map",
+            "over": "parts",
+            "as": "p",
+            "steps": [
+              {
+                "op": "set",
+                "from": "p.path",
+                "into": "path"
+              },
+              {
+                "op": "branch",
+                "if": {
+                  "value": "{path}",
+                  "empty": false
+                },
+                "then": [
+                  {
+                    "op": "script",
+                    "assign": {
+                      "abs": "1 if startswith(path, 'http') else 0"
+                    }
+                  },
+                  {
+                    "op": "branch",
+                    "if": {
+                      "value": "{abs}",
+                      "equals": "1"
+                    },
+                    "then": [
+                      {
+                        "op": "emit",
+                        "value": "{path}"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "emit",
+                        "value": "{pix}{path}?cid={cid}&key={key}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pagePattern": "<img[^>]+class=\"load-src\"[^>]*data-src=\"(?P<src>[^\"]+)\"",
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "meta": {
+    "site": "https://www.manhuaren.net",
+    "official": true,
+    "logo": "https://css99tel.cdndm5.com/v202609180933/manhuaren/images/dm5.ico",
+    "groups": [
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "恋爱",
+          "校园",
+          "冒险",
+          "后宫",
+          "科幻",
+          "战争",
+          "悬疑",
+          "推理",
+          "搞笑",
+          "奇幻",
+          "魔法",
+          "神鬼",
+          "历史",
+          "同人",
+          "运动",
+          "绅士",
+          "机甲"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "港台",
+          "日韩",
+          "大陆",
+          "欧美"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "受众",
+        "values": [
+          "全部",
+          "少年向",
+          "少女向",
+          "青年向"
+        ]
+      },
+      {
+        "label": "付费",
+        "values": [
+          "全部",
+          "免费",
+          "付费",
+          "VIP免费"
+        ]
+      },
+      {
+        "label": "字母",
+        "values": [
+          "全部",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "0-9"
+        ]
+      }
+    ]
+  },
+  "chapterSort": "number",
+  "filterPath": "/manhua-list/",
+  "filters": [
+    {
+      "label": "题材",
+      "key": "story",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "value": "31"
+        },
+        {
+          "label": "恋爱",
+          "value": "26"
+        },
+        {
+          "label": "校园",
+          "value": "1"
+        },
+        {
+          "label": "冒险",
+          "value": "2"
+        },
+        {
+          "label": "后宫",
+          "value": "8"
+        },
+        {
+          "label": "科幻",
+          "value": "25"
+        },
+        {
+          "label": "战争",
+          "value": "12"
+        },
+        {
+          "label": "悬疑",
+          "value": "17"
+        },
+        {
+          "label": "推理",
+          "value": "33"
+        },
+        {
+          "label": "搞笑",
+          "value": "37"
+        },
+        {
+          "label": "奇幻",
+          "value": "14"
+        },
+        {
+          "label": "魔法",
+          "value": "15"
+        },
+        {
+          "label": "神鬼",
+          "value": "20"
+        },
+        {
+          "label": "历史",
+          "value": "4"
+        },
+        {
+          "label": "同人",
+          "value": "30"
+        },
+        {
+          "label": "运动",
+          "value": "34"
+        },
+        {
+          "label": "绅士",
+          "value": "36"
+        },
+        {
+          "label": "机甲",
+          "value": "40"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "area",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "港台",
+          "value": "35"
+        },
+        {
+          "label": "日韩",
+          "value": "36"
+        },
+        {
+          "label": "大陆",
+          "value": "37"
+        },
+        {
+          "label": "欧美",
+          "value": "52"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "status",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "value": "1"
+        },
+        {
+          "label": "完结",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "受众",
+      "key": "audience",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "少年向",
+          "value": "1"
+        },
+        {
+          "label": "少女向",
+          "value": "2"
+        },
+        {
+          "label": "青年向",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "付费",
+      "key": "pay",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "免费",
+          "value": "0"
+        },
+        {
+          "label": "付费",
+          "value": "1"
+        },
+        {
+          "label": "VIP免费",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "字母",
+      "key": "letter",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "A",
+          "value": "A"
+        },
+        {
+          "label": "B",
+          "value": "B"
+        },
+        {
+          "label": "C",
+          "value": "C"
+        },
+        {
+          "label": "D",
+          "value": "D"
+        },
+        {
+          "label": "E",
+          "value": "E"
+        },
+        {
+          "label": "F",
+          "value": "F"
+        },
+        {
+          "label": "G",
+          "value": "G"
+        },
+        {
+          "label": "H",
+          "value": "H"
+        },
+        {
+          "label": "I",
+          "value": "I"
+        },
+        {
+          "label": "J",
+          "value": "J"
+        },
+        {
+          "label": "K",
+          "value": "K"
+        },
+        {
+          "label": "L",
+          "value": "L"
+        },
+        {
+          "label": "M",
+          "value": "M"
+        },
+        {
+          "label": "N",
+          "value": "N"
+        },
+        {
+          "label": "O",
+          "value": "O"
+        },
+        {
+          "label": "P",
+          "value": "P"
+        },
+        {
+          "label": "Q",
+          "value": "Q"
+        },
+        {
+          "label": "R",
+          "value": "R"
+        },
+        {
+          "label": "S",
+          "value": "S"
+        },
+        {
+          "label": "T",
+          "value": "T"
+        },
+        {
+          "label": "U",
+          "value": "U"
+        },
+        {
+          "label": "V",
+          "value": "V"
+        },
+        {
+          "label": "W",
+          "value": "W"
+        },
+        {
+          "label": "X",
+          "value": "X"
+        },
+        {
+          "label": "Y",
+          "value": "Y"
+        },
+        {
+          "label": "Z",
+          "value": "Z"
+        },
+        {
+          "label": "0-9",
+          "value": "0-9"
+        }
+      ]
+    }
+  ],
+  "filterSegments": {
+    "base": "/manhua-list",
+    "order": [
+      "area",
+      "letter",
+      "story",
+      "audience",
+      "pay",
+      "status"
+    ],
+    "templates": {
+      "area": "-area{value}",
+      "letter": "-char{value}",
+      "story": "-tag{value}",
+      "audience": "-group{value}",
+      "pay": "-pay{value}",
+      "status": "-st{value}"
+    },
+    "suffix": "/"
+  }
+}

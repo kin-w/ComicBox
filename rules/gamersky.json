@@ -1,0 +1,356 @@
+{
+  "id": "gamersky",
+  "name": "动漫星空",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://acg.gamersky.com",
+  "searchApi": {
+    "steps": [
+      {
+        "op": "script",
+        "assign": {
+          "ql": "lower(q)",
+          "found": false
+        }
+      },
+      {
+        "op": "set",
+        "value": [
+          "/manhua/",
+          "/manhua/675/",
+          "/manhua/4923/",
+          "/manhua/31675/",
+          "/manhua/20031/",
+          "/manhua/41620/",
+          "/manhua/31936/",
+          "/manhua/32037/",
+          "/manhua/19803/"
+        ],
+        "into": "pages"
+      },
+      {
+        "op": "loop",
+        "var": "page",
+        "over": "pages",
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "{base}{page}",
+            "into": "html",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "html",
+            "pattern": "<a href=\"(?P<id>[^\"]*/manhua/content/[^\"]+\\.shtml)\"[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"[^>]*>\\s*<div class=\"tit\">(?P<title>[^<]+)</div>",
+            "all": true,
+            "into": "items",
+            "optional": true
+          },
+          {
+            "op": "map",
+            "over": "items",
+            "as": "item",
+            "steps": [
+              {
+                "op": "get",
+                "from": "item",
+                "path": "title",
+                "into": "title"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "id",
+                "into": "artUrl"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "cover",
+                "into": "cover"
+              },
+              {
+                "op": "script",
+                "assign": {
+                  "hit": "find(lower(title), ql) >= 0"
+                }
+              },
+              {
+                "op": "branch",
+                "if": {
+                  "var": "hit",
+                  "equals": true
+                },
+                "then": [
+                  {
+                    "op": "set",
+                    "value": true,
+                    "into": "found"
+                  },
+                  {
+                    "op": "fetch",
+                    "url": "{artUrl}",
+                    "into": "art",
+                    "optional": true
+                  },
+                  {
+                    "op": "regex",
+                    "from": "art",
+                    "pattern": "href=\"(?P<sid>[^\"]*/manhua/all/\\d+/)\"[^>]*title=\"(?P<stitle>[^\"]+)\"",
+                    "into": "sm",
+                    "optional": true
+                  },
+                  {
+                    "op": "get",
+                    "from": "sm",
+                    "path": "sid",
+                    "into": "sid",
+                    "default": "{artUrl}"
+                  },
+                  {
+                    "op": "get",
+                    "from": "sm",
+                    "path": "stitle",
+                    "into": "seriesTitle",
+                    "default": "{title}"
+                  },
+                  {
+                    "op": "script",
+                    "assign": {
+                      "rec": "artUrl + '\\t' + seriesTitle + '\\t' + cover"
+                    }
+                  },
+                  {
+                    "op": "emit",
+                    "from": "rec"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "found",
+          "equals": false
+        },
+        "then": [
+          {
+            "op": "fetch",
+            "url": "{base}/manhua/",
+            "into": "homeHtml",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "homeHtml",
+            "pattern": "<a href=\"(?P<id>[^\"]*/manhua/all/\\d+/)\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"",
+            "all": true,
+            "into": "series",
+            "optional": true
+          },
+          {
+            "op": "script",
+            "assign": {
+              "seriesTop": "slice(series, 0, 8)"
+            }
+          },
+          {
+            "op": "loop",
+            "over": "seriesTop",
+            "var": "entry",
+            "steps": [
+              {
+                "op": "set",
+                "from": "entry",
+                "into": "item"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "id",
+                "into": "sid"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "title",
+                "into": "seriesTitle"
+              },
+              {
+                "op": "get",
+                "from": "item",
+                "path": "cover",
+                "into": "cover"
+              },
+              {
+                "op": "fetch",
+                "url": "{sid}",
+                "into": "fbSeries",
+                "optional": true
+              },
+              {
+                "op": "regex",
+                "from": "fbSeries",
+                "pattern": "href=\"(?P<aid>[^\"]*/manhua/content/[^\"]+\\.shtml)\"",
+                "into": "fbArt",
+                "optional": true
+              },
+              {
+                "op": "get",
+                "from": "fbArt",
+                "path": "aid",
+                "into": "artUrl",
+                "default": "{sid}"
+              },
+              {
+                "op": "script",
+                "assign": {
+                  "rec": "artUrl + '\\t' + seriesTitle + '\\t' + cover"
+                }
+              },
+              {
+                "op": "emit",
+                "from": "rec"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "listPath": "/manhua/",
+  "listPattern": "<a href=\"(?P<id>[^\"]*/manhua/all/\\d+/)\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "detailPattern": "<div class=\"tit\">(?P<title>[^<]+)</div>",
+  "titlePattern": "<div class=\"tit\">(?P<title>[^<]+)</div>",
+  "coverPattern": "<div class=\"img\">\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<div class=\"txt\"><span>作者：</span>\\s*(?P<author>[^<]+)</div>",
+  "statusPattern": "<div class=\"txt\"><span>状态：</span>\\s*(?P<status>[^<]+?)\\s*</div>",
+  "genrePattern": "<div class=\"txt\"><span>类型：</span>(?P<genre>[\\s\\S]*?)</div>",
+  "descriptionPattern": "<div class=\"tet\">(?P<description>[\\s\\S]*?)</div>",
+  "chaptersPath": "{id}",
+  "pagesPath": "{chapter}",
+  "pagePattern": "<img[^>]+class=\"picact\"[^>]*src=\"(?P<src>[^\"]+)\"",
+  "pageReferer": "{chapter}",
+  "meta": {
+    "site": "https://acg.gamersky.com/manhua/",
+    "official": false,
+    "logo": "https://www.gamersky.com/favicon.ico",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "恐怖",
+          "搞笑",
+          "爱情",
+          "校园",
+          "亲情",
+          "友情",
+          "BL",
+          "百合",
+          "治愈",
+          "星座"
+        ]
+      }
+    ]
+  },
+  "chapterBlock": "<div class=\"catalog none\"[\\s\\S]*?</ul>",
+  "chapterPattern": "<li data-ganeralid=\"\\d+\"><a href=\"(?P<id>[^\"]+)\" title=\"(?P<name>[^\"]+)\"",
+  "filterPath": "/manhua/",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "cate",
+      "options": [
+        {
+          "label": "全部",
+          "path": "/manhua/"
+        },
+        {
+          "label": "恐怖",
+          "path": "/manhua/675/"
+        },
+        {
+          "label": "搞笑",
+          "path": "/manhua/4923/"
+        },
+        {
+          "label": "爱情",
+          "path": "/manhua/31675/"
+        },
+        {
+          "label": "校园",
+          "path": "/manhua/20031/"
+        },
+        {
+          "label": "亲情",
+          "path": "/manhua/41620/"
+        },
+        {
+          "label": "友情",
+          "path": "/manhua/31936/"
+        },
+        {
+          "label": "BL",
+          "path": "/manhua/6689/"
+        },
+        {
+          "label": "百合",
+          "path": "/manhua/28481/"
+        },
+        {
+          "label": "治愈",
+          "path": "/manhua/32037/"
+        },
+        {
+          "label": "星座",
+          "path": "/manhua/19803/"
+        }
+      ]
+    }
+  ],
+  "filterListPattern": "<a href=\"(?P<id>[^\"]*/manhua/content/[^\"]+\\.shtml)\"[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"[^>]*>\\s*<div class=\"tit\">(?P<title>[^<]+)</div>",
+  "chapterFallbackSelf": true,
+  "chaptersApi": {
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "http://db2.gamersky.com/ContentAjaxNew.aspx?jsondata=%7Btype%3A%27getcontentacg%27%2CGeneralId%3A{comicId}%2Ccachetime%3A300%7D",
+        "referer": "{comic}",
+        "into": "r"
+      },
+      {
+        "op": "regex",
+        "from": "r",
+        "pattern": "^\\s*\\((?P<json>[\\s\\S]*)\\)\\s*;?\\s*$",
+        "into": "m"
+      },
+      {
+        "op": "get",
+        "from": "m",
+        "path": "json",
+        "into": "j"
+      },
+      {
+        "op": "json",
+        "from": "j",
+        "into": "items"
+      },
+      {
+        "op": "loop",
+        "over": "items",
+        "var": "it",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{it.Path}\t{it.Title}\t{it.PicCount}"
+          }
+        ]
+      }
+    ],
+    "match": "/manhua/all/\\d+/"
+  }
+}

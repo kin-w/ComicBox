@@ -1,0 +1,349 @@
+{
+  "id": "bilibili",
+  "version": 1,
+  "name": "哔哩哔哩漫画",
+  "baseUrl": "https://manga.bilibili.com",
+  "sites": [
+    "https://manga.bilibili.com"
+  ],
+  "headers": {
+    "Content-Type": "application/json",
+    "Referer": "https://manga.bilibili.com/"
+  },
+  "cookie": "buvid3=763487F6-2273-3BA5-9A8A-A3E524FDE98102584infoc",
+  "searchApi": {
+    "url": "https://manga.bilibili.com/twirp/comic.v1.Comic/Search?device=pc&platform=web&nov=27&a=810",
+    "method": "POST",
+    "body": "{\"key_word\":\"{q}\",\"page_num\":1,\"page_size\":20}",
+    "list": "data.list",
+    "id": "id",
+    "title": "title",
+    "cover": "vertical_cover",
+    "author": "author_name",
+    "status": "is_finish",
+    "itemUrl": "/detail/mc{id}"
+  },
+  "searchPattern": "\"id\":(?P<id>\\d+),\"title\":\"(?P<title>[^\"]+)\",\"org_title\":\"[^\"]*\",\"alia_title\":\\[[^\\]]*\\],[\\s\\S]{0,600}?\"vertical_cover\":\"(?P<cover>[^\"]+)\"",
+  "listPath": "/m/classify?from=manga_homepage",
+  "listPattern": "\"season_id\":(?P<id>\\d+),\"title\":\"(?P<title>(?:[^\"\\\\]|\\\\.)*)\",\"horizontal_cover\":\"[^\"]*\",\"square_cover\":\"[^\"]*\",\"vertical_cover\":\"(?P<cover>[^\"]*)\",\"is_finish\":(?P<status>\\d+)[\\s\\S]{0,600}?\"author\":\\[(?P<author>(?:\"[^\"]*\")(?:,\"[^\"]*\")*)\\]",
+  "detailUrl": "https://manga.bilibili.com/m/detail/mc{id}",
+  "titlePattern": "\"title\":\"(?P<title>[^\"]+)\"",
+  "coverPattern": "\"vertical_cover\":\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "\"author_name\":\\[\"(?P<author>[^\"]+)\"",
+  "descriptionPattern": "\"evaluate\":\"(?P<description>[^\"]+)\"",
+  "statusPattern": "\"is_finish\":(?P<status>\\d+)",
+  "statusMap": {
+    "0": "连载中",
+    "1": "已完结"
+  },
+  "genrePattern": "\"styles\":\\[\"(?P<genre>[^\"]+)\"",
+  "chaptersPath": "/m/detail/mc{id}",
+  "chapterPattern": "\"ep_id\":(?P<id>\\d+)[\\s\\S]{0,300}?\"title\":\"(?P<name>[^\"]+)\"",
+  "chapterReverse": true,
+  "chaptersApi": {
+    "headers": {
+      "Referer": "https://manga.bilibili.com/"
+    },
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "https://manga.bilibili.com/m/detail/{comicId}",
+        "referer": "https://manga.bilibili.com/",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "\"ep_list\":\\[(?P<body>[\\s\\S]*?)\\]",
+        "into": "epm"
+      },
+      {
+        "op": "get",
+        "from": "epm",
+        "path": "body",
+        "into": "body"
+      },
+      {
+        "op": "regex",
+        "from": "body",
+        "pattern": "\"id\":(?P<cid>\\d+),\"ord\":\\d+,[\\s\\S]{0,200}?\"title\":\"(?P<cname>[^\"]*)\"",
+        "all": true,
+        "into": "eps"
+      },
+      {
+        "op": "loop",
+        "over": "eps",
+        "var": "ep",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "https://manga.bilibili.com/{comicId}/{ep.cid}\t{ep.cname}"
+          }
+        ]
+      }
+    ]
+  },
+  "pagesPath": "{chapter}",
+  "pagePattern": "(?P<src>https?://i\\d\\.hdslb\\.com/bfs/manga-static/[^\"'\\s]+)",
+  "pageReferer": "https://manga.bilibili.com/",
+  "readBlocked": "哔哩哔哩漫画正文图片接口需要 WASM ultra_sign 签名，规则引擎暂不支持在线阅读，仅可浏览目录。",
+  "meta": {
+    "official": true,
+    "site": "https://manga.bilibili.com",
+    "logo": "https://i0.hdslb.com/bfs/activity-plat/static/20250402/1e16455b3e0f77ddb2522c3ae2aba5d9/MLIQlScSGl.ico",
+    "groups": [
+      {
+        "label": "来源",
+        "values": [
+          "官方"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "古风",
+          "玄幻",
+          "奇幻",
+          "悬疑",
+          "都市",
+          "历史",
+          "武侠仙侠",
+          "游戏竞技",
+          "悬疑灵异",
+          "架空",
+          "青春",
+          "西幻",
+          "现代",
+          "正能量",
+          "科幻"
+        ]
+      },
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "大陆",
+          "日本",
+          "韩国",
+          "其他"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "收费",
+        "values": [
+          "全部",
+          "免费",
+          "付费",
+          "等就免费"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "人气推荐",
+          "更新时间",
+          "上架时间"
+        ]
+      },
+      {
+        "label": "专题",
+        "values": [
+          "全部",
+          "番剧原作",
+          "漫画人"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filterPath": "/m/classify?from=manga_homepage",
+  "filters": [
+    {
+      "label": "题材",
+      "key": "styles",
+      "options": [
+        {
+          "label": "全部",
+          "value": "-1"
+        },
+        {
+          "label": "热血",
+          "value": "999"
+        },
+        {
+          "label": "古风",
+          "value": "997"
+        },
+        {
+          "label": "玄幻",
+          "value": "1016"
+        },
+        {
+          "label": "奇幻",
+          "value": "998"
+        },
+        {
+          "label": "悬疑",
+          "value": "1023"
+        },
+        {
+          "label": "都市",
+          "value": "1002"
+        },
+        {
+          "label": "历史",
+          "value": "1096"
+        },
+        {
+          "label": "武侠仙侠",
+          "value": "1092"
+        },
+        {
+          "label": "游戏竞技",
+          "value": "1088"
+        },
+        {
+          "label": "悬疑灵异",
+          "value": "1081"
+        },
+        {
+          "label": "架空",
+          "value": "1063"
+        },
+        {
+          "label": "青春",
+          "value": "1060"
+        },
+        {
+          "label": "西幻",
+          "value": "1054"
+        },
+        {
+          "label": "现代",
+          "value": "1048"
+        },
+        {
+          "label": "正能量",
+          "value": "1028"
+        },
+        {
+          "label": "科幻",
+          "value": "1015"
+        }
+      ]
+    },
+    {
+      "label": "地区",
+      "key": "areas",
+      "options": [
+        {
+          "label": "全部",
+          "value": "-1"
+        },
+        {
+          "label": "大陆",
+          "value": "1"
+        },
+        {
+          "label": "日本",
+          "value": "2"
+        },
+        {
+          "label": "韩国",
+          "value": "6"
+        },
+        {
+          "label": "其他",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "status",
+      "options": [
+        {
+          "label": "全部",
+          "value": "-1"
+        },
+        {
+          "label": "连载",
+          "value": "0"
+        },
+        {
+          "label": "完结",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "label": "收费",
+      "key": "prices",
+      "options": [
+        {
+          "label": "全部",
+          "value": "-1"
+        },
+        {
+          "label": "免费",
+          "value": "1"
+        },
+        {
+          "label": "付费",
+          "value": "2"
+        },
+        {
+          "label": "等就免费",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "orders",
+      "options": [
+        {
+          "label": "人气推荐",
+          "value": "0"
+        },
+        {
+          "label": "更新时间",
+          "value": "1"
+        },
+        {
+          "label": "上架时间",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "专题",
+      "key": "special",
+      "options": [
+        {
+          "label": "全部",
+          "value": "0"
+        },
+        {
+          "label": "番剧原作",
+          "value": "2"
+        },
+        {
+          "label": "漫画人",
+          "value": "3"
+        }
+      ]
+    }
+  ],
+  "listIdPrefix": "mc"
+}

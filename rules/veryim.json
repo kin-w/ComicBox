@@ -1,0 +1,344 @@
+{
+  "id": "veryim",
+  "name": "非常爱漫",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.veryim.com",
+  "sites": [
+    "https://www.veryim.com",
+    "http://wap.veryim.com"
+  ],
+  "searchPath": "/statics/search.aspx?key={q}",
+  "listPath": "/list/",
+  "searchPattern": "<a href=\"(?P<id>/manhua/\\d+/)\"\\s+title='(?P<title>[^']+)'[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "listPattern": "<a href=\"(?P<id>/manhua/\\d+/)\"\\s+title='(?P<title>[^']+)'[^>]*>\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "detailPattern": "<h1 class=\"text-left\">\\s*(?P<title>[^<]+)",
+  "coverPattern": "<div class=\"info1\">\\s*<img src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "作者:\\s*<a href=\"/author/\\d+/\">(?P<author>[^<]+)</a>",
+  "statusPattern": "漫画状态：(?P<status>[^<]+)",
+  "genrePattern": "漫画类别：<a href=\"/list/[^\"]+/\">(?P<genre>[^<]+)</a>",
+  "descriptionPattern": "<meta\\s+name=\"description\"\\s+content=\"(?P<description>[^\"]+)\"",
+  "updatedPattern": "最后更新：<font color=\"red\">(?P<updated>[^<]+)</font>",
+  "chapterBlock": "<div class=\"impanel-body\" id=\"play_0\">[\\s\\S]*?</ul>",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li><a href=\"(?P<id>[^\"]+)\">(?P<name>[^<]+)</a></li>",
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/manhua/(?P<bid>\\d+)/(?P<cid>\\d+)\\.html",
+    "referer": "{chapter}",
+    "strict": true,
+    "minPages": 1,
+    "error": "该章节未返回可用图片",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{comic}",
+        "into": "html"
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "var qTcms_S_m_murl_e=\"(?P<packed>[^\"]+)\"",
+        "into": "m"
+      },
+      {
+        "op": "get",
+        "from": "m",
+        "path": "packed",
+        "into": "packed"
+      },
+      {
+        "op": "decode",
+        "from": "packed",
+        "into": "plain"
+      },
+      {
+        "op": "split",
+        "from": "plain",
+        "sep": "$qingtiandy$",
+        "dropEmpty": true,
+        "into": "items"
+      },
+      {
+        "op": "map",
+        "over": "items",
+        "as": "url",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{url}"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "site": "https://www.veryim.com",
+    "official": false,
+    "logo": "https://www.veryim.com/favicon.ico",
+    "groups": [
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "完结",
+          "连载中"
+        ]
+      },
+      {
+        "label": "字母",
+        "values": [
+          "全部",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "O",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T",
+          "U",
+          "V",
+          "W",
+          "X",
+          "Y",
+          "Z",
+          "0~9"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "格斗",
+          "搞笑",
+          "耽美",
+          "少女",
+          "冒险",
+          "魔幻",
+          "校园",
+          "百合",
+          "JJ韩漫",
+          "韩耽",
+          "国漫",
+          "韩国"
+        ]
+      }
+    ]
+  },
+  "filterPath": "/list/",
+  "filters": [
+    {
+      "label": "进度",
+      "key": "status",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "完结",
+          "path": "/list/wanjie/"
+        },
+        {
+          "label": "连载中",
+          "path": "/list/lianzai/"
+        }
+      ]
+    },
+    {
+      "label": "字母",
+      "key": "letter",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "A",
+          "path": "/list/lettera/"
+        },
+        {
+          "label": "B",
+          "path": "/list/letterb/"
+        },
+        {
+          "label": "C",
+          "path": "/list/letterc/"
+        },
+        {
+          "label": "D",
+          "path": "/list/letterd/"
+        },
+        {
+          "label": "E",
+          "path": "/list/lettere/"
+        },
+        {
+          "label": "F",
+          "path": "/list/letterf/"
+        },
+        {
+          "label": "G",
+          "path": "/list/letterg/"
+        },
+        {
+          "label": "H",
+          "path": "/list/letterh/"
+        },
+        {
+          "label": "I",
+          "path": "/list/letteri/"
+        },
+        {
+          "label": "J",
+          "path": "/list/letterj/"
+        },
+        {
+          "label": "K",
+          "path": "/list/letterk/"
+        },
+        {
+          "label": "L",
+          "path": "/list/letterl/"
+        },
+        {
+          "label": "M",
+          "path": "/list/letterm/"
+        },
+        {
+          "label": "N",
+          "path": "/list/lettern/"
+        },
+        {
+          "label": "O",
+          "path": "/list/lettero/"
+        },
+        {
+          "label": "P",
+          "path": "/list/letterp/"
+        },
+        {
+          "label": "Q",
+          "path": "/list/letterq/"
+        },
+        {
+          "label": "R",
+          "path": "/list/letterr/"
+        },
+        {
+          "label": "S",
+          "path": "/list/letters/"
+        },
+        {
+          "label": "T",
+          "path": "/list/lettert/"
+        },
+        {
+          "label": "U",
+          "path": "/list/letteru/"
+        },
+        {
+          "label": "V",
+          "path": "/list/letterv/"
+        },
+        {
+          "label": "W",
+          "path": "/list/letterw/"
+        },
+        {
+          "label": "X",
+          "path": "/list/letterx/"
+        },
+        {
+          "label": "Y",
+          "path": "/list/lettery/"
+        },
+        {
+          "label": "Z",
+          "path": "/list/letterz/"
+        },
+        {
+          "label": "0~9",
+          "path": "/list/letterqita/"
+        }
+      ]
+    },
+    {
+      "label": "题材",
+      "key": "story",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "path": "/list/rexue/"
+        },
+        {
+          "label": "格斗",
+          "path": "/list/gedou/"
+        },
+        {
+          "label": "搞笑",
+          "path": "/list/gaoxiao/"
+        },
+        {
+          "label": "耽美",
+          "path": "/list/danmei/"
+        },
+        {
+          "label": "少女",
+          "path": "/list/shaonv/"
+        },
+        {
+          "label": "冒险",
+          "path": "/list/maoxian/"
+        },
+        {
+          "label": "魔幻",
+          "path": "/list/mohuan/"
+        },
+        {
+          "label": "校园",
+          "path": "/list/xiaoyuan/"
+        },
+        {
+          "label": "百合",
+          "path": "/list/baihe/"
+        },
+        {
+          "label": "JJ韩漫",
+          "path": "/list/JJ/"
+        },
+        {
+          "label": "韩耽",
+          "path": "/list/handan/"
+        },
+        {
+          "label": "国漫",
+          "path": "/list/guoman/"
+        },
+        {
+          "label": "韩国",
+          "path": "/list/hanguo/"
+        }
+      ]
+    }
+  ]
+}

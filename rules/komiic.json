@@ -1,0 +1,157 @@
+{
+  "id": "komiic",
+  "version": 1,
+  "name": "Komiic漫畫",
+  "baseUrl": "https://komiic.com",
+  "sites": [
+    "https://komiic.com",
+    "https://komiic.cc"
+  ],
+  "searchApi": {
+    "url": "https://komiic.com/api/query",
+    "method": "POST",
+    "body": "{\"query\":\"query s($keyword: String!) { searchComicsAndAuthors(keyword: $keyword) { comics { id title status imageUrl authors { name } categories { name } } } }\",\"variables\":{\"keyword\":\"{q}\"}}",
+    "emptyBody": "{\"query\":\"query h($pagination: Pagination!) { hotComics(pagination: $pagination) { id title status imageUrl authors { name } categories { name } } }\",\"variables\":{\"pagination\":{\"limit\":20,\"offset\":0,\"orderBy\":\"MONTH_VIEWS\",\"asc\":false}}}",
+    "list": "data.searchComicsAndAuthors.comics",
+    "emptyList": "data.hotComics",
+    "categoryKey": "category",
+    "categoryBody": "{\"query\":\"query { comicByCategories(categoryId: [\\\"{category}\\\"], pagination: { limit: 30, offset: 0, orderBy: DATE_UPDATED, asc: false }) { id title status imageUrl authors { name } categories { name } } }\"}",
+    "categoryList": "data.comicByCategories",
+    "id": "id",
+    "title": "title",
+    "cover": "imageUrl",
+    "author": "authors",
+    "genre": "categories",
+    "status": "status",
+    "itemUrl": "{base}/comic/{id}",
+    "noAuth": true
+  },
+  "categoryApi": {
+    "url": "https://komiic.com/api/query",
+    "method": "POST",
+    "body": "{\"query\":\"query { allCategory { id name group comicCount } }\"}",
+    "list": "data.allCategory",
+    "id": "id",
+    "name": "name",
+    "group": "group",
+    "count": "comicCount",
+    "noAuth": true
+  },
+  "detailApi": {
+    "match": "/comic/(?P<comicId>\\d+)",
+    "url": "https://komiic.com/api/query",
+    "method": "POST",
+    "body": "{\"query\":\"query c($id: ID!) { comicById(comicId: $id) { id title status year imageUrl description authors { name } categories { name } } }\",\"variables\":{\"id\":\"{comicId}\"}}",
+    "list": "data.comicById",
+    "fields": {
+      "title": "title",
+      "cover": "imageUrl",
+      "author": "authors",
+      "description": "description",
+      "genre": "categories",
+      "status": "status",
+      "published": "year"
+    }
+  },
+  "statusMap": {
+    "ongoing": "连载中",
+    "completed": "已完结"
+  },
+  "chaptersApi": {
+    "match": "/comic/(?P<comicId>\\d+)",
+    "url": "https://komiic.com/api/query",
+    "method": "POST",
+    "body": "{\"query\":\"query c($id: ID!) { chaptersByComicId(comicId: $id) { id serial type } }\",\"variables\":{\"id\":\"{comicId}\"}}",
+    "list": "data.chaptersByComicId",
+    "id": "id",
+    "name": "serial",
+    "nameTemplate": "第{serial}话",
+    "number": "serial",
+    "chapterUrl": "{base}/comic/{comicId}/chapter/{id}"
+  },
+  "pageApi": {
+    "match": "/chapter/(?P<cid>\\d+)",
+    "errorFrom": "d",
+    "errorHint": "漫画图片每日有免费配额限制，登录后配额更高；请在网络源设置中登录 Komiic 账号",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "https://komiic.com/api/query",
+        "method": "POST",
+        "literalBody": true,
+        "body": "{\"query\":\"query t($cid: ID!) { imageTicketsByChapterId(chapterId: $cid) { url ticket } }\",\"variables\":{\"cid\":\"{cid}\"}}",
+        "into": "r"
+      },
+      {
+        "op": "json",
+        "from": "r",
+        "into": "d"
+      },
+      {
+        "op": "get",
+        "from": "d",
+        "path": "data.imageTicketsByChapterId",
+        "into": "tickets"
+      },
+      {
+        "op": "map",
+        "over": "tickets",
+        "as": "t",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{t.url}#__mb_ticket__={t.ticket}"
+          }
+        ]
+      }
+    ]
+  },
+  "imageTicketHeader": "X-Image-Ticket",
+  "meta": {
+    "official": false,
+    "site": "https://komiic.com",
+    "logo": "https://komiic.com/favicon.ico",
+    "groups": [
+      {
+        "label": "来源",
+        "values": [
+          "第三方"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "繁体中文",
+          "漫画",
+          "同人"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "login": {
+    "url": "https://komiic.com/api/login",
+    "method": "POST",
+    "body": "{\"email\":\"{username}\",\"password\":\"{password}\"}",
+    "referer": "https://komiic.com/login",
+    "ttl": 1800,
+    "sites": [
+      {
+        "url": "https://komiic.com/api/login",
+        "origin": "https://komiic.com",
+        "referer": "https://komiic.com/login",
+        "headers": {
+          "Origin": "https://komiic.com"
+        }
+      },
+      {
+        "url": "https://komiic.cc/api/login",
+        "origin": "https://komiic.cc",
+        "referer": "https://komiic.cc/login",
+        "headers": {
+          "Origin": "https://komiic.cc"
+        }
+      }
+    ]
+  }
+}

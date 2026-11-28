@@ -1,0 +1,365 @@
+{
+  "id": "ac-qq",
+  "version": 1,
+  "name": "腾讯动漫",
+  "baseUrl": "https://ac.qq.com",
+  "searchPath": "/Comic/searchList/search/{q}",
+  "listPath": "/Comic/all/search/time/page/1",
+  "filterPath": "/Comic/all/search/{sort}/page/1",
+  "filters": [
+    {
+      "label": "属性",
+      "key": "vip",
+      "query": true,
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "付费",
+          "value": "2"
+        },
+        {
+          "label": "免费",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "finish",
+      "query": true,
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载",
+          "value": "1"
+        },
+        {
+          "label": "完结",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "label": "标签",
+      "key": "theme",
+      "query": true,
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "恋爱",
+          "value": "105"
+        },
+        {
+          "label": "玄幻",
+          "value": "101"
+        },
+        {
+          "label": "奇幻",
+          "value": "102"
+        },
+        {
+          "label": "异能",
+          "value": "103"
+        },
+        {
+          "label": "冒险",
+          "value": "104"
+        },
+        {
+          "label": "剧情",
+          "value": "106"
+        },
+        {
+          "label": "科幻",
+          "value": "108"
+        },
+        {
+          "label": "悬疑",
+          "value": "112"
+        },
+        {
+          "label": "恐怖",
+          "value": "110"
+        },
+        {
+          "label": "武侠",
+          "value": "115"
+        },
+        {
+          "label": "战争",
+          "value": "117"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "sort",
+      "options": [
+        {
+          "label": "更新时间",
+          "value": "time"
+        },
+        {
+          "label": "人气",
+          "value": "hot"
+        }
+      ]
+    }
+  ],
+  "listPattern": "<a[^>]*title=\"(?P<title>[^\"]+)\"[^>]*href=\"(?P<id>/Comic/comicInfo/id/\\d+)\"[\\s\\S]{0,600}?data-original=\"(?P<cover>[^\"]+)\"",
+  "searchPattern": "<a[^>]+href=\"(?P<id>/Comic/comicInfo/id/\\d+)\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*class=\"[^\"]*mod_book_cover[^\"]*\"[\\s\\S]{0,400}?data-original=['\"](?P<cover>[^'\"]+)",
+  "titlePattern": "<h1[^>]*class=\"[^\"]*works-intro-title[^\"]*\"[^>]*>\\s*<strong>(?P<title>[^<]+)</strong>",
+  "coverPattern": "class=\"works-cover[^\"]*\"[\\s\\S]{0,300}?<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "class=\"works-author-name\"[^>]*>(?P<author>[^<]+)</a>",
+  "statusPattern": "class=\"works-intro-status[^\"]*\"[^>]*>(?P<status>[^<]+)<",
+  "updatedPattern": "最新话[\\s\\S]{0,240}?ui-text-gray6\"?\\s*>\\s*(?P<updated>\\d{4}[.\\-/]\\d{1,2}[.\\-/]\\d{1,2})",
+  "publishedPattern": "本作品于\\s*(?P<published>\\d{4}-\\d{1,2}-\\d{1,2})\\s*在",
+  "descriptionPattern": "<meta\\s+name=\"Description\"\\s+content=\"(?P<description>[^\"]+)\"",
+  "chapterBlock": "<ol[^>]*class=\"[^\"]*works-chapter-list[^\"]*\"[^>]*>[\\s\\S]*?</ol>",
+  "chaptersPath": "{id}",
+  "chapterPattern": "href=\"(?P<id>/ComicView/index/id/\\d+/cid/\\d+)\"[^>]*>\\s*(?P<name>[^<]+?)\\s*</a>",
+  "paidPattern": "ui-icon-pay",
+  "freePattern": "ui-icon-free",
+  "accessWindow": 200,
+  "pagesPath": "{chapter}",
+  "pagePattern": "\"(?P<src>https?://manhua\\.acimg\\.cn/[^\"]+?\\.(?:jpe?g|png|webp)[^\"]*)\"",
+  "pageApi": {
+    "match": "/id/(?P<id>\\d+)/cid/(?P<cid>\\d+)",
+    "url": "https://m.ac.qq.com/chapter/index/id/{id}/cid/{cid}?style=plain",
+    "referer": "https://m.ac.qq.com/",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1",
+      "X-Requested-With": "XMLHttpRequest",
+      "Accept": "application/json, text/javascript, */*; q=0.01"
+    },
+    "list": "picture",
+    "field": "url",
+    "minPages": 2,
+    "strict": true,
+    "error": "腾讯章节图片解析失败，请稍后重试",
+    "steps": [
+      {
+        "op": "try",
+        "branches": [
+          [
+            {
+              "op": "fetch",
+              "url": "{apiUrl}",
+              "referer": "{referer}",
+              "into": "payload",
+              "optional": true
+            },
+            {
+              "op": "regex",
+              "from": "payload",
+              "pattern": "window\\s*\\[[^\\]]*\\]\\s*=\\s*(.+)",
+              "all": true,
+              "into": "nonceLines"
+            },
+            {
+              "op": "set",
+              "value": "",
+              "into": "nonce"
+            },
+            {
+              "op": "map",
+              "over": "nonceLines",
+              "as": "line",
+              "steps": [
+                {
+                  "op": "jsConcat",
+                  "from": "line.1",
+                  "into": "piece"
+                },
+                {
+                  "op": "set",
+                  "value": "{piece}",
+                  "into": "nonce"
+                }
+              ]
+            },
+            {
+              "op": "lines",
+              "from": "payload",
+              "into": "payloadLines"
+            },
+            {
+              "op": "get",
+              "from": "payloadLines",
+              "path": "0",
+              "into": "packed"
+            },
+            {
+              "op": "nonceStrip",
+              "from": "packed",
+              "tokensFrom": "nonce",
+              "into": "clean"
+            },
+            {
+              "op": "decode",
+              "from": "clean",
+              "into": "plain",
+              "stripNonBase64": true,
+              "optional": true
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "data",
+              "optional": true
+            },
+            {
+              "op": "get",
+              "from": "data",
+              "path": "picture",
+              "into": "pictures",
+              "default": []
+            },
+            {
+              "op": "emit",
+              "each": "pictures",
+              "value": "{item.url}"
+            }
+          ],
+          [
+            {
+              "op": "fetch",
+              "url": "{chapter}",
+              "referer": "{comic}",
+              "into": "html",
+              "optional": true,
+              "headers": {}
+            },
+            {
+              "op": "regex",
+              "from": "html",
+              "pattern": "var\\s+DATA\\s*=\\s*'([^']+)'",
+              "into": "dm"
+            },
+            {
+              "op": "regex",
+              "from": "html",
+              "pattern": "window\\s*\\[[^\\]]*\\]\\s*=\\s*([^\\n;]+)",
+              "all": true,
+              "into": "nonceLines"
+            },
+            {
+              "op": "set",
+              "value": "",
+              "into": "nonce"
+            },
+            {
+              "op": "map",
+              "over": "nonceLines",
+              "as": "line",
+              "steps": [
+                {
+                  "op": "jsConcat",
+                  "from": "line.1",
+                  "into": "piece"
+                },
+                {
+                  "op": "set",
+                  "value": "{piece}",
+                  "into": "nonce"
+                }
+              ]
+            },
+            {
+              "op": "get",
+              "from": "dm",
+              "path": "1",
+              "into": "packed"
+            },
+            {
+              "op": "nonceStrip",
+              "from": "packed",
+              "tokensFrom": "nonce",
+              "into": "clean"
+            },
+            {
+              "op": "decode",
+              "from": "clean",
+              "into": "plain",
+              "stripNonBase64": true,
+              "optional": true
+            },
+            {
+              "op": "json",
+              "from": "plain",
+              "into": "data",
+              "optional": true
+            },
+            {
+              "op": "get",
+              "from": "data",
+              "path": "picture",
+              "into": "pictures",
+              "default": []
+            },
+            {
+              "op": "emit",
+              "each": "pictures",
+              "value": "{item.url}"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "official": true,
+    "site": "https://ac.qq.com",
+    "logo": "https://ac.qq.com/favicon.ico",
+    "groups": [
+      {
+        "label": "属性",
+        "values": [
+          "全部",
+          "付费",
+          "免费"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载",
+          "完结"
+        ]
+      },
+      {
+        "label": "标签",
+        "values": [
+          "全部",
+          "恋爱",
+          "玄幻",
+          "异能",
+          "恐怖",
+          "剧情",
+          "科幻",
+          "悬疑",
+          "奇幻",
+          "冒险",
+          "犯罪",
+          "动作",
+          "日常",
+          "竞技",
+          "武侠",
+          "历史",
+          "战争"
+        ]
+      }
+    ]
+  },
+  "enabled": true
+}

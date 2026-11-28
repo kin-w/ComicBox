@@ -1,0 +1,36 @@
+{
+  "id": "bh3",
+  "version": 1,
+  "name": "崩坏3漫画",
+  "baseUrl": "https://comic.bh3.com",
+  "listPath": "/",
+  "listPattern": "<a\\s+href=\"(?P<id>/book/\\d+)\"[^>]*>[\\s\\S]{0,300}?<img[^>]+src=\"(?P<cover>[^\"]+book_cover[^\"]+)\"[\\s\\S]{0,200}?<div>(?P<title>[^<]+)</div>",
+  "titlePattern": "<div\\s+class='header_word'>\\s*(?P<title>[^<]+)",
+  "coverPattern": "<img[^>]+class='cover'[^>]+src='(?P<cover>[^']+book_cover[^']+)'",
+  "descriptionPattern": "<meta\\s+name=\"Description\"\\s+content=\"(?P<description>[^\"]+)\"",
+  "chapterPattern": "enterBookRead\\(['\"](?P<name>[^'\"]+)['\"]\\s*,\\s*['\"](?P<id>/book/\\d+/\\d+)['\"]\\)",
+  "pagePattern": "data-original\\s*=\\s*(?P<src>https?://[^\\s>]+?/comic/book/\\d+/\\d+/\\d{4}\\.jpg)",
+  "pageReferer": "{chapter}",
+  "meta": {
+    "official": true,
+    "site": "https://comic.bh3.com",
+    "logo": "https://comic.bh3.com/favicon.ico",
+    "groups": [
+      {
+        "label": "来源",
+        "values": [
+          "官方"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "国漫",
+          "崩坏3",
+          "衍生同人"
+        ]
+      }
+    ]
+  },
+  "enabled": true
+}

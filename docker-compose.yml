@@ -1,0 +1,50 @@
+services:
+  comicbox:
+    build: .
+    image: comicbox:latest
+    container_name: comicbox
+    restart: unless-stopped
+    # 限制日志体积，避免长期运行把宿主机磁盘写满（磁盘满会导致数据库无法写入）
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    ports:
+      - "7788:7788"
+    environment:
+      TZ: Asia/Shanghai
+      # 访问密码，留空则无需登录（公网部署务必设置）
+      COMIC_PASSWORD: ""
+      COMIC_PORT: "7788"
+      # uvicorn worker 数：图片中转/章节解析并发提升；默认 1，按机器 CPU 上调
+      COMIC_WORKERS: "2"
+      COMIC_DATA: /data
+      # 容器内允许浏览的根目录，多个用 : 分隔
+      # 漫画在 /comic、写真在 /photo，分开存放互不混淆
+      COMIC_ROOTS: /comic:/photo
+    volumes:
+      # 索引、封面缓存、进度、设置
+      # create_host_path: true 表示宿主机目录不存在时由 Compose 自动创建
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: true
+      # 网络源规则：挂载后修改 rules/*.json 只需重启容器，无需重建镜像
+      - type: bind
+        source: ./rules
+        target: /app/rules
+        read_only: true
+      # 漫画目录：网络源下载会直接写入这里，因此不能设只读
+      - type: bind
+        source: ./comic
+        target: /comic
+        bind:
+          create_host_path: true
+      # 写真目录：在「书库管理」添加为「写真」类型书库
+      - type: bind
+        source: ./photo
+        target: /photo
+        bind:
+          create_host_path: true

@@ -1,0 +1,491 @@
+{
+  "id": "8comic",
+  "version": 1,
+  "name": "無限動漫",
+  "baseUrl": "https://www.8comic.com",
+  "listPath": "https://www.8comic.com/",
+  "listPattern": "href=\"(?P<id>/html/\\d+\\.html)\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*>[\\s\\S]{0,500}?data-cc-src=\"(?P<cover>/pics/0/\\d+\\.jpg)\"",
+  "filterListPattern": "href=\"(?P<id>/html/\\d+\\.html)\"[^>]*title=\"(?P<title>[^\"]+)\"[^>]*>[\\s\\S]{0,500}?data-cc-src=\"(?P<cover>/pics/0/\\d+\\.jpg)\"",
+  "searchPath": "https://www.8comic.com/search?keyword={q}",
+  "searchPattern": "href=\"(?P<id>/html/\\d+\\.html)\"[^>]*>[\\s\\S]{0,500}?data-cc-src=\"(?P<cover>/pics/0/\\d+\\.jpg)\"[\\s\\S]{0,400}?cu-title\"[^>]*>(?P<title>[^<]+)<",
+  "titlePattern": "<meta\\s+name=\"keywords\"[^>]*content=\"(?P<title>[^,\"]+)",
+  "authorPattern": "<span class=\"[^\"]*item-info-author[^\"]*\"[^>]*>\\s*作者:\\s*(?P<author>[^<]+)",
+  "genrePattern": "<nav class=\"comic-topic-tags\"[^>]*>\\s*(?P<genre>(?:<a[^>]*>[^<]+</a>\\s*)+)",
+  "statusPattern": "<span class=\"item-info-status\">\\s*(?P<status>[^<]+?)\\s*</span>",
+  "updatedPattern": "<span class=\"item-info-date\">\\s*(?P<updated>\\d{4}-\\d{1,2}-\\d{1,2})",
+  "descriptionPattern": "<li class=\"item_info_detail\"[^>]*>\\s*(?P<description>[\\s\\S]*?)\\s*</li>",
+  "coverPattern": "/pics/0/(?P<id>\\d+)\\.jpg",
+  "chapterPattern": "cview\\('(?P<id>\\d+-\\d+\\.html)'[^)]*\\)[^>]*>\\s*(?P<name>[^<]+)</a>",
+  "chapterPath": "https://www.8comic.com/{id}",
+  "pageApi": {
+    "match": "/(?P<bid>\\d+)-(?P<cn>\\d+)\\.html",
+    "minPages": 1,
+    "strict": true,
+    "error": "8comic 图片地址解码失败，请稍后重试",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "https://articles.onemoreplace.tw/online/new-{bid}.html?ch={cn}",
+        "referer": "https://www.8comic.com/html/{bid}.html",
+        "into": "r"
+      },
+      {
+        "op": "8comic",
+        "from": "r",
+        "ch": "{cn}"
+      }
+    ]
+  },
+  "pageReferer": "https://articles.onemoreplace.tw/",
+  "meta": {
+    "official": false,
+    "site": "https://www.8comic.com",
+    "logo": "https://www.8comic.com/favicon.ico",
+    "groups": [
+      {
+        "label": "分類",
+        "values": [
+          "全部",
+          "格鬥系列",
+          "競技系列",
+          "少女系列",
+          "青春系列",
+          "休閑系列",
+          "職業系列",
+          "科幻懸疑",
+          "陸漫系列"
+        ]
+      },
+      {
+        "label": "標籤",
+        "values": [
+          "全部",
+          "熱血",
+          "戰鬥",
+          "格鬥",
+          "武俠",
+          "戰爭",
+          "運動",
+          "電子競技",
+          "生存遊戲",
+          "智鬥",
+          "超級英雄",
+          "奇幻",
+          "異世界",
+          "轉生",
+          "穿越時空",
+          "時間迴圈",
+          "魔法",
+          "超能力",
+          "修仙",
+          "神話",
+          "地下城",
+          "科幻",
+          "機甲",
+          "賽博龐克",
+          "太空",
+          "末日",
+          "人工智慧",
+          "機器人",
+          "虛擬世界",
+          "冒險",
+          "怪獸",
+          "懸疑",
+          "推理",
+          "犯罪",
+          "驚悚",
+          "恐怖",
+          "靈異",
+          "心理",
+          "復仇",
+          "黑暗奇幻",
+          "妖怪",
+          "戀愛",
+          "戀愛喜劇",
+          "友情",
+          "家庭",
+          "成長",
+          "治癒",
+          "催淚",
+          "後宮",
+          "BL",
+          "GL",
+          "校園",
+          "日常",
+          "搞笑",
+          "歷史",
+          "職場",
+          "社團",
+          "美食",
+          "音樂",
+          "偶像",
+          "魔法少女"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filters": [
+    {
+      "label": "分類",
+      "key": "cate",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "格鬥系列",
+          "value": "1",
+          "path": "/html/1"
+        },
+        {
+          "label": "競技系列",
+          "value": "2",
+          "path": "/html/2"
+        },
+        {
+          "label": "少女系列",
+          "value": "11",
+          "path": "/html/11"
+        },
+        {
+          "label": "青春系列",
+          "value": "12",
+          "path": "/html/12"
+        },
+        {
+          "label": "休閑系列",
+          "value": "13",
+          "path": "/html/13"
+        },
+        {
+          "label": "職業系列",
+          "value": "21",
+          "path": "/html/21"
+        },
+        {
+          "label": "科幻懸疑",
+          "value": "22",
+          "path": "/html/22"
+        },
+        {
+          "label": "陸漫系列",
+          "value": "20",
+          "path": "/html/20"
+        }
+      ]
+    },
+    {
+      "label": "標籤",
+      "key": "tag",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "熱血",
+          "value": "1",
+          "path": "/comic/1-1.html"
+        },
+        {
+          "label": "戰鬥",
+          "value": "2",
+          "path": "/comic/2-1.html"
+        },
+        {
+          "label": "格鬥",
+          "value": "3",
+          "path": "/comic/3-1.html"
+        },
+        {
+          "label": "武俠",
+          "value": "4",
+          "path": "/comic/4-1.html"
+        },
+        {
+          "label": "戰爭",
+          "value": "5",
+          "path": "/comic/5-1.html"
+        },
+        {
+          "label": "運動",
+          "value": "6",
+          "path": "/comic/6-1.html"
+        },
+        {
+          "label": "電子競技",
+          "value": "7",
+          "path": "/comic/7-1.html"
+        },
+        {
+          "label": "生存遊戲",
+          "value": "8",
+          "path": "/comic/8-1.html"
+        },
+        {
+          "label": "智鬥",
+          "value": "9",
+          "path": "/comic/9-1.html"
+        },
+        {
+          "label": "超級英雄",
+          "value": "10",
+          "path": "/comic/10-1.html"
+        },
+        {
+          "label": "奇幻",
+          "value": "11",
+          "path": "/comic/11-1.html"
+        },
+        {
+          "label": "異世界",
+          "value": "12",
+          "path": "/comic/12-1.html"
+        },
+        {
+          "label": "轉生",
+          "value": "13",
+          "path": "/comic/13-1.html"
+        },
+        {
+          "label": "穿越時空",
+          "value": "14",
+          "path": "/comic/14-1.html"
+        },
+        {
+          "label": "時間迴圈",
+          "value": "15",
+          "path": "/comic/15-1.html"
+        },
+        {
+          "label": "魔法",
+          "value": "16",
+          "path": "/comic/16-1.html"
+        },
+        {
+          "label": "超能力",
+          "value": "17",
+          "path": "/comic/17-1.html"
+        },
+        {
+          "label": "修仙",
+          "value": "18",
+          "path": "/comic/18-1.html"
+        },
+        {
+          "label": "神話",
+          "value": "19",
+          "path": "/comic/19-1.html"
+        },
+        {
+          "label": "地下城",
+          "value": "20",
+          "path": "/comic/20-1.html"
+        },
+        {
+          "label": "科幻",
+          "value": "21",
+          "path": "/comic/21-1.html"
+        },
+        {
+          "label": "機甲",
+          "value": "22",
+          "path": "/comic/22-1.html"
+        },
+        {
+          "label": "賽博龐克",
+          "value": "23",
+          "path": "/comic/23-1.html"
+        },
+        {
+          "label": "太空",
+          "value": "24",
+          "path": "/comic/24-1.html"
+        },
+        {
+          "label": "末日",
+          "value": "25",
+          "path": "/comic/25-1.html"
+        },
+        {
+          "label": "人工智慧",
+          "value": "26",
+          "path": "/comic/26-1.html"
+        },
+        {
+          "label": "機器人",
+          "value": "27",
+          "path": "/comic/27-1.html"
+        },
+        {
+          "label": "虛擬世界",
+          "value": "28",
+          "path": "/comic/28-1.html"
+        },
+        {
+          "label": "冒險",
+          "value": "29",
+          "path": "/comic/29-1.html"
+        },
+        {
+          "label": "怪獸",
+          "value": "30",
+          "path": "/comic/30-1.html"
+        },
+        {
+          "label": "懸疑",
+          "value": "31",
+          "path": "/comic/31-1.html"
+        },
+        {
+          "label": "推理",
+          "value": "32",
+          "path": "/comic/32-1.html"
+        },
+        {
+          "label": "犯罪",
+          "value": "33",
+          "path": "/comic/33-1.html"
+        },
+        {
+          "label": "驚悚",
+          "value": "34",
+          "path": "/comic/34-1.html"
+        },
+        {
+          "label": "恐怖",
+          "value": "35",
+          "path": "/comic/35-1.html"
+        },
+        {
+          "label": "靈異",
+          "value": "36",
+          "path": "/comic/36-1.html"
+        },
+        {
+          "label": "心理",
+          "value": "37",
+          "path": "/comic/37-1.html"
+        },
+        {
+          "label": "復仇",
+          "value": "38",
+          "path": "/comic/38-1.html"
+        },
+        {
+          "label": "黑暗奇幻",
+          "value": "39",
+          "path": "/comic/39-1.html"
+        },
+        {
+          "label": "妖怪",
+          "value": "40",
+          "path": "/comic/40-1.html"
+        },
+        {
+          "label": "戀愛",
+          "value": "41",
+          "path": "/comic/41-1.html"
+        },
+        {
+          "label": "戀愛喜劇",
+          "value": "42",
+          "path": "/comic/42-1.html"
+        },
+        {
+          "label": "友情",
+          "value": "43",
+          "path": "/comic/43-1.html"
+        },
+        {
+          "label": "家庭",
+          "value": "44",
+          "path": "/comic/44-1.html"
+        },
+        {
+          "label": "成長",
+          "value": "45",
+          "path": "/comic/45-1.html"
+        },
+        {
+          "label": "治癒",
+          "value": "46",
+          "path": "/comic/46-1.html"
+        },
+        {
+          "label": "催淚",
+          "value": "47",
+          "path": "/comic/47-1.html"
+        },
+        {
+          "label": "後宮",
+          "value": "48",
+          "path": "/comic/48-1.html"
+        },
+        {
+          "label": "BL",
+          "value": "49",
+          "path": "/comic/49-1.html"
+        },
+        {
+          "label": "GL",
+          "value": "50",
+          "path": "/comic/50-1.html"
+        },
+        {
+          "label": "校園",
+          "value": "51",
+          "path": "/comic/51-1.html"
+        },
+        {
+          "label": "日常",
+          "value": "52",
+          "path": "/comic/52-1.html"
+        },
+        {
+          "label": "搞笑",
+          "value": "53",
+          "path": "/comic/53-1.html"
+        },
+        {
+          "label": "歷史",
+          "value": "54",
+          "path": "/comic/54-1.html"
+        },
+        {
+          "label": "職場",
+          "value": "55",
+          "path": "/comic/55-1.html"
+        },
+        {
+          "label": "社團",
+          "value": "56",
+          "path": "/comic/56-1.html"
+        },
+        {
+          "label": "美食",
+          "value": "57",
+          "path": "/comic/57-1.html"
+        },
+        {
+          "label": "音樂",
+          "value": "58",
+          "path": "/comic/58-1.html"
+        },
+        {
+          "label": "偶像",
+          "value": "59",
+          "path": "/comic/59-1.html"
+        },
+        {
+          "label": "魔法少女",
+          "value": "60",
+          "path": "/comic/60-1.html"
+        }
+      ]
+    }
+  ],
+  "filterPath": "/"
+}

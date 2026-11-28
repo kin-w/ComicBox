@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5fa">
+<title>漫匣 ComicBox｜个人漫画书库</title>
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css?v=20261128a">
+<script src="/static/theme.js"></script>
+<script src="/static/mobile.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.1A1.7 1.7 0 0 0 21 10a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6"/><path d="M20 4.5V11h-6.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H4Z"/><path d="M20 4.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H20Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="10" height="17" rx="2"/><path d="M17 6.5h2.5a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H10"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 16.5v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5C9.6 18.1 8.4 15.2 8.4 12S9.6 5.9 12 3.5Z"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13" rx="2.6"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 6.5 10 4.5h4l1.5 2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 4.8-4.6a1.7 1.7 0 0 1 2.3 0L20 20"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.8" y="5.5" width="13.4" height="13" rx="2.6"/><path d="m16.2 11 4-2.4v6.8l-4-2.4"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><ellipse cx="12" cy="6.2" rx="7.5" ry="2.9"/><path d="M4.5 6.2v11.6c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9V6.2"/><path d="M4.5 12c0 1.6 3.4 2.9 7.5 2.9s7.5-1.3 7.5-2.9"/></symbol>
+  <symbol id="i-single" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.2"/><path d="M9 7h6"/></symbol>
+  <symbol id="i-double" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></symbol>
+  <symbol id="i-strip" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="5" rx="1.6"/><rect x="6" y="9.5" width="12" height="5" rx="1.6"/><rect x="6" y="16" width="12" height="5" rx="1.6"/></symbol>
+  <symbol id="i-swipe" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M3 12h2M19 12h2M9.5 8 7.5 12l2 4M14.5 8l2 4-2 4"/></symbol>
+  <symbol id="i-fit-width" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="m7 8-4 4 4 4"/><path d="m17 8 4 4-4 4"/></symbol>
+  <symbol id="i-fit-original" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><path d="M12 14.5v2"/></symbol>
+  <symbol id="i-sort-asc" viewBox="0 0 24 24"><path d="M4 7h6M4 12h9M4 17h12"/><path d="M19 19V6.5"/><path d="m16 9.5 3-3 3 3"/></symbol>
+  <symbol id="i-sort-desc" viewBox="0 0 24 24"><path d="M4 7h12M4 12h9M4 17h6"/><path d="M19 5v12.5"/><path d="m16 14.5 3 3 3-3"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 8V12h4"/></symbol>
+  <symbol id="i-lib-comic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M8.6 3v18"/><path d="M11.6 7.5h5.4M11.6 11h5.4M11.6 14.5h3.2"/></symbol>
+  <symbol id="i-lib-western" viewBox="0 0 24 24"><path d="M12 2.9l2.8 5.6 6.2.9-4.5 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L3 9.4l6.2-.9Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.4l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.5l5.8-.8Z"/></symbol>
+</svg>
+
+<div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/home" aria-label="漫匣首页">
+      <img src="/static/logo.svg" alt="" class="brand-logo">
+      <span class="brand-text"><strong>漫匣</strong><em>ComicBox</em></span>
+    </a>
+    <nav class="nav" id="mainNav">
+      <a href="#/home" data-nav="home" title="首页：继续阅读与最近更新"><svg class="icon"><use href="#i-home"/></svg><span>首页</span></a>
+      <a href="#/library" data-nav="library" title="书库：浏览本地漫画与单行本"><svg class="icon"><use href="#i-grid"/></svg><span>书库</span></a>
+      <a href="#/photo" data-nav="photo" title="写真：浏览图片型书库"><svg class="icon"><use href="#i-photo"/></svg><span>写真</span></a>
+      <a href="#/favorites" data-nav="favorites" title="收藏：收藏的网络漫画与本地系列"><svg class="icon"><use href="#i-star"/></svg><span>收藏</span></a>
+      <a href="#/network" data-nav="network" title="网络：搜索并阅读网络漫画源"><svg class="icon"><use href="#i-globe"/></svg><span>网络</span></a>
+      <a href="#/admin" data-nav="admin" title="管理：书库目录与扫描"><svg class="icon"><use href="#i-folder"/></svg><span>管理</span></a>
+      <a href="#/downloads" data-nav="downloads" title="下载：查看下载任务与实时进度"><svg class="icon"><use href="#i-download"/></svg><span>下载</span><em class="nav-badge" data-dl-badge hidden>0</em></a>
+      <a href="#/settings" data-nav="settings" title="设置：阅读、主题与网络源规则"><svg class="icon"><use href="#i-settings"/></svg><span>设置</span></a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="storage-chip" id="storageChip"><span class="dot"></span><span id="storageText">正在连接…</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="菜单" title="打开导航菜单"><svg class="icon"><use href="#i-grid"/></svg></button>
+      <div class="search-wrap">
+        <svg class="icon search-icon"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" placeholder="搜索系列、作者、标签…" autocomplete="off" aria-label="搜索" title="搜索：输入关键字后回车（按 / 快速聚焦）">
+        <select class="search-scope" id="searchScope" aria-label="搜索范围" title="搜索范围：选择在本地书库还是全部网络源中搜索">
+          <option value="all">全部网络</option>
+          <option value="local">本地书库</option>
+        </select>
+        <kbd>/</kbd>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">
+          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#/home" data-nav="home"><svg class="icon"><use href="#i-home"/></svg><span>首页</span></a>
+  <a href="#/library" data-nav="library"><svg class="icon"><use href="#i-grid"/></svg><span>书库</span></a>
+  <a href="#/photo" data-nav="photo"><svg class="icon"><use href="#i-photo"/></svg><span>写真</span></a>
+  <a href="#/favorites" data-nav="favorites"><svg class="icon"><use href="#i-star"/></svg><span>收藏</span></a>
+  <a href="#/network" data-nav="network"><svg class="icon"><use href="#i-globe"/></svg><span>网络</span></a>
+  <a href="#/admin" data-nav="admin"><svg class="icon"><use href="#i-folder"/></svg><span>管理</span></a>
+  <a href="#/downloads" data-nav="downloads"><svg class="icon"><use href="#i-download"/></svg><span>下载</span><em class="nav-badge" data-dl-badge hidden>0</em></a>
+  <a href="#/settings" data-nav="settings"><svg class="icon"><use href="#i-settings"/></svg><span>设置</span></a>
+</nav>
+
+<div class="reader" id="reader" hidden>
+  <div class="reader-top">
+    <button class="icon-btn ghost" id="readerBack" aria-label="返回" title="返回作品详情页（保留阅读进度）"><svg class="icon"><use href="#i-left"/></svg></button>
+    <div class="reader-meta"><strong id="readerTitle">—</strong><span id="readerSub"></span></div>
+    <div class="reader-actions">
+      <button class="icon-btn ghost cycle-btn" id="readerMode" data-mode="swipe" title="阅读模式：滑动模式（点击切换）" aria-label="切换阅读模式">
+        <svg class="icon"><use id="readerModeIcon" href="#i-swipe"/></svg>
+        <span class="cycle-label" id="readerModeLabel">滑动</span>
+      </button>
+      <span class="reader-divider" aria-hidden="true"></span>
+      <button class="icon-btn ghost cycle-btn" id="readerFit" data-fit="height" title="页面适配：适应高度（点击切换）" aria-label="切换页面适配">
+        <svg class="icon"><use id="readerFitIcon" href="#i-expand"/></svg>
+        <span class="cycle-label" id="readerFitLabel">高度</span>
+      </button>
+      <button class="icon-btn ghost" id="readerClose" aria-label="关闭" title="关闭阅读器并保存进度"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="reader-stage" id="readerStage">
+    <div class="reader-pages" id="readerPages"></div>
+  </div>
+  <div class="reader-bar">
+    <button class="icon-btn ghost" id="prevPage" aria-label="上一页" title="上一页（← / 上滑）"><svg class="icon"><use href="#i-left"/></svg></button>
+    <div class="reader-slider">
+      <div class="slider-track">
+        <i class="slider-dl" id="readerDlFill"></i>
+        <i class="slider-rd" id="readerRdFill"></i>
+        <input type="range" id="pageSlider" min="0" max="1" value="0" aria-label="页码" title="拖动跳转到指定页">
+      </div>
+      <div class="slider-meta">
+        <span id="pageLabel">1 / 1</span>
+        <span id="readerDlSpeed" hidden></span>
+      </div>
+    </div>
+    <button class="icon-btn ghost" id="nextPage" aria-label="下一页" title="下一页（→ / 下滑）"><svg class="icon"><use href="#i-right"/></svg></button>
+    <button type="button" class="net-btn bar-retry" id="readerNetRetry" hidden title="重新获取本章加载失败的图片">重新获取</button>
+  </div>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal" role="dialog" aria-modal="true" id="modalBody"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="/static/language.js?v=20261126o"></script>
+<script src="/static/app.js?v=20261128a"></script>
+<script src="/static/reader.js?v=20261126f"></script>
+</body>
+</html>

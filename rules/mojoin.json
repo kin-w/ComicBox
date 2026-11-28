@@ -1,0 +1,247 @@
+{
+  "id": "mojoin",
+  "version": 1,
+  "name": "MOJOIN",
+  "baseUrl": "https://mojoin.com",
+  "sites": [
+    "https://mojoin.com"
+  ],
+  "apiAuth": {
+    "url": "https://mojoin-api.com/comics/guest",
+    "method": "GET",
+    "field": "data",
+    "header": "uuid",
+    "ttl": 1800
+  },
+  "headers": {
+    "device": "web"
+  },
+  "searchApi": {
+    "steps": [
+      {
+        "op": "branch",
+        "if": {
+          "value": "{filters.type}",
+          "empty": false
+        },
+        "then": [
+          {
+            "op": "fetch",
+            "url": "https://mojoin-api.com/comics/book?page=1&rows_per_page=60&type={filters.type}",
+            "into": "r"
+          }
+        ],
+        "else": [
+          {
+            "op": "fetch",
+            "url": "https://mojoin-api.com/comics/book?page=1&rows_per_page=60",
+            "into": "r"
+          }
+        ]
+      },
+      {
+        "op": "json",
+        "from": "r",
+        "into": "d"
+      },
+      {
+        "op": "get",
+        "from": "d",
+        "path": "data.data",
+        "into": "items"
+      },
+      {
+        "op": "loop",
+        "over": "items",
+        "var": "it",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{base}/comics/{it.id}\t{it.name}\t{it.cover}\t{it.display_author}"
+          }
+        ]
+      }
+    ]
+  },
+  "detailApi": {
+    "match": "/comics/(?P<comicId>\\d+)",
+    "url": "https://mojoin-api.com/comics/book/info/{comicId}",
+    "method": "GET",
+    "list": "data",
+    "fields": {
+      "title": "name",
+      "cover": "cover",
+      "author": "display_author",
+      "description": "intro|text",
+      "updated": "display_update_at",
+      "genre": "hash_tag"
+    }
+  },
+  "chaptersApi": {
+    "match": "/comics/(?P<comicId>\\d+)",
+    "url": "https://mojoin-api.com/comics/book/{comicId}/chapter",
+    "method": "GET",
+    "list": "data",
+    "name": "name",
+    "number": "customized_number",
+    "order": "sequence",
+    "chapterUrl": "{base}/comics/{comicId}/{customized_number}"
+  },
+  "pageApi": {
+    "match": "/comics/(?P<comicId>\\d+)/(?P<cn>\\d+)",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "https://mojoin-api.com/comics/book/{comicId}/chapter/{cn}",
+        "into": "r"
+      },
+      {
+        "op": "json",
+        "from": "r",
+        "into": "d"
+      },
+      {
+        "op": "get",
+        "from": "d",
+        "path": "data.content",
+        "into": "pages"
+      },
+      {
+        "op": "map",
+        "over": "pages",
+        "as": "p",
+        "steps": [
+          {
+            "op": "emit",
+            "value": "{p.url}#__mb_key__={p.key}"
+          }
+        ]
+      }
+    ]
+  },
+  "imageDecode": "mojoin",
+  "accessToken": "freereadingcomicstar",
+  "meta": {
+    "official": true,
+    "site": "https://mojoin.com",
+    "logo": "https://mojoin.com/favicon.ico",
+    "groups": [
+      {
+        "label": "來源",
+        "values": [
+          "官方"
+        ]
+      },
+      {
+        "label": "題材",
+        "values": [
+          "全部作品",
+          "劇情",
+          "幽默搞笑",
+          "愛情",
+          "奇幻架空",
+          "恐怖",
+          "冒險動作",
+          "歷史古裝",
+          "推理懸疑",
+          "圖文記事",
+          "BL耽美",
+          "科幻",
+          "GL百合",
+          "軍事",
+          "武俠",
+          "溫馨療癒",
+          "校園",
+          "Global",
+          "成人向🔞"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "impersonate": "chrome",
+  "filters": [
+    {
+      "label": "題材",
+      "key": "type",
+      "options": [
+        {
+          "label": "全部作品",
+          "value": ""
+        },
+        {
+          "label": "劇情",
+          "value": "1"
+        },
+        {
+          "label": "幽默搞笑",
+          "value": "2"
+        },
+        {
+          "label": "愛情",
+          "value": "3"
+        },
+        {
+          "label": "奇幻架空",
+          "value": "4"
+        },
+        {
+          "label": "恐怖",
+          "value": "5"
+        },
+        {
+          "label": "冒險動作",
+          "value": "6"
+        },
+        {
+          "label": "歷史古裝",
+          "value": "7"
+        },
+        {
+          "label": "推理懸疑",
+          "value": "8"
+        },
+        {
+          "label": "圖文記事",
+          "value": "9"
+        },
+        {
+          "label": "BL耽美",
+          "value": "11"
+        },
+        {
+          "label": "科幻",
+          "value": "12"
+        },
+        {
+          "label": "GL百合",
+          "value": "13"
+        },
+        {
+          "label": "軍事",
+          "value": "14"
+        },
+        {
+          "label": "武俠",
+          "value": "16"
+        },
+        {
+          "label": "溫馨療癒",
+          "value": "17"
+        },
+        {
+          "label": "校園",
+          "value": "82"
+        },
+        {
+          "label": "Global",
+          "value": "102"
+        },
+        {
+          "label": "成人向🔞",
+          "value": "103"
+        }
+      ]
+    }
+  ]
+}

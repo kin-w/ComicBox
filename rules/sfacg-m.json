@@ -1,0 +1,132 @@
+{
+  "id": "sfacg-m",
+  "name": "SF漫画",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://mm.sfacg.com",
+  "headers": {
+    "Authorization": "Basic Y29taWN1c2VyOmczQGYsRGo1dnJ3c1o=",
+    "User-Agent": "boluobao_comic/1.5.40(android;33)/XIAOMI/",
+    "Accept": "application/json, text/plain, */*"
+  },
+  "searchPath": "https://api.sfacg.com/search/comics/result?q={q}&expand=typeName,authorName,intro,latestchaptitle,chapterCount&sort=hot&page=0&size=20&systagids=",
+  "listPath": "https://api.sfacg.com/comics?type=0&page=0&size=30&expand=typeName,authorName,intro,latestchaptitle,chapterCount",
+  "filterPath": "https://api.sfacg.com/comics?type=0&page=0&size=30&expand=typeName,authorName,intro,latestchaptitle,chapterCount",
+  "listPattern": "\"comicId\":(?P<id>\\d+),\"comicName\":\"(?P<title>(?:[^\"\\\\]|\\\\.)*)\",\"folderName\":\"[^\"]*\",[\\s\\S]{0,400}?\"isFinished\":(?P<status>true|false),\"comicCover\":\"(?P<cover>[^\"]+)\"[\\s\\S]{0,1200}?\"expand\":\\{[\\s\\S]{0,300}?\"typeName\":\"(?P<genre>[^\"]*)\",\"authorName\":\"(?P<author>[^\"]*)\",\"intro\":\"(?P<description>(?:[^\"\\\\]|\\\\.)*)\"",
+  "filterListPattern": "\"comicId\":(?P<id>\\d+),\"comicName\":\"(?P<title>(?:[^\"\\\\]|\\\\.)*)\",\"folderName\":\"[^\"]*\",[\\s\\S]{0,400}?\"isFinished\":(?P<status>true|false),\"comicCover\":\"(?P<cover>[^\"]+)\"[\\s\\S]{0,1200}?\"expand\":\\{[\\s\\S]{0,300}?\"typeName\":\"(?P<genre>[^\"]*)\",\"authorName\":\"(?P<author>[^\"]*)\"",
+  "searchPattern": "\"comicId\":(?P<id>\\d+),\"comicName\":\"(?P<title>(?:[^\"\\\\]|\\\\.)*)\",\"folderName\":\"[^\"]*\",[\\s\\S]{0,400}?\"isFinished\":(?P<status>true|false),\"comicCover\":\"(?P<cover>[^\"]+)\"[\\s\\S]{0,1200}?\"expand\":\\{[\\s\\S]{0,300}?\"typeName\":\"(?P<genre>[^\"]*)\",\"authorName\":\"(?P<author>[^\"]*)\",\"intro\":\"(?P<description>(?:[^\"\\\\]|\\\\.)*)\"",
+  "detailPattern": "\"comicId\":(?P<id>\\d+),\"comicName\":\"(?P<title>(?:[^\"\\\\]|\\\\.)*)\",\"folderName\":\"[^\"]*\"[\\s\\S]{0,400}?\"isFinished\":(?P<status>true|false),\"comicCover\":\"(?P<cover>[^\"]+)\"",
+  "updatedPattern": "\"lastUpdateTime\":\"(?P<updated>[^\"]+)\"",
+  "chaptersPath": "https://api.sfacg.com/comics/{comicSlug}/chaps?expand=needFireMoney,originNeedFireMoney,chapcover",
+  "chapterPattern": "\"chapterTitle\":\"(?P<name>(?:[^\"\\\\]|\\\\.)*)\",\"pathName\":\"(?P<id>[^\"]+)\"",
+  "chapterPath": "https://api.sfacg.com/comics/{comicId}/chappics/{id}",
+  "chapterReverse": true,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/comics/(?P<bid>\\d+)/chappics/(?P<pn>[^/?#]+)",
+    "url": "{chapter}?autoOrder=true&useCoupon=true",
+    "referer": "{chapter}",
+    "list": "data",
+    "strict": true,
+    "minPages": 1,
+    "error": "该章节为 VIP/付费章节，或接口拒绝匿名访问，无法在线阅读"
+  },
+  "filters": [
+    {
+      "label": "分类",
+      "key": "tid",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "value": "1"
+        },
+        {
+          "label": "校园",
+          "value": "2"
+        },
+        {
+          "label": "悬疑",
+          "value": "3"
+        },
+        {
+          "label": "冒险",
+          "value": "5"
+        },
+        {
+          "label": "恋爱",
+          "value": "7"
+        },
+        {
+          "label": "搞笑",
+          "value": "8"
+        },
+        {
+          "label": "科幻",
+          "value": "9"
+        },
+        {
+          "label": "奇幻",
+          "value": "10"
+        },
+        {
+          "label": "恐怖",
+          "value": "11"
+        },
+        {
+          "label": "都市",
+          "value": "12"
+        },
+        {
+          "label": "爱情",
+          "value": "13"
+        },
+        {
+          "label": "古风",
+          "value": "14"
+        },
+        {
+          "label": "日常",
+          "value": "15"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "site": "https://mm.sfacg.com",
+    "logo": "https://mm.sfacg.com/images/logo.gif",
+    "official": false,
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "全部",
+          "热血",
+          "校园",
+          "悬疑",
+          "冒险",
+          "恋爱",
+          "搞笑",
+          "科幻",
+          "奇幻",
+          "恐怖",
+          "都市",
+          "爱情",
+          "古风",
+          "日常"
+        ]
+      }
+    ]
+  },
+  "statusMap": {
+    "true": "已完结",
+    "false": "连载中"
+  },
+  "sites": [
+    "https://mm.sfacg.com"
+  ],
+  "detailUrl": "https://api.sfacg.com/comics/{id}"
+}

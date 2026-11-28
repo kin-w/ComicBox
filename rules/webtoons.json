@@ -1,0 +1,77 @@
+{
+  "id": "webtoons",
+  "version": 1,
+  "name": "WEBTOON",
+  "baseUrl": "https://www.webtoons.com",
+  "sites": [
+    "https://www.webtoons.com",
+    "https://us.webtoons.com"
+  ],
+  "listPath": "/zh-hant/",
+  "searchPath": "/zh-hant/search?keyword={q}",
+  "searchPattern": "href=\"(?P<id>https?://[^\"]+/list\\?title_no=\\d+)\"[\\s\\S]{0,600}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<strong\\s+class=\"title\">(?P<title>[^<]+)</strong>",
+  "listPattern": "href=\"(?P<id>https?://[^\"]+/list\\?title_no=\\d+)\"[\\s\\S]{0,600}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<strong\\s+class=\"title\">(?P<title>[^<]+)</strong>",
+  "titlePattern": "<h1\\s+class=\"subj\">(?P<title>[^<]+)</h1>",
+  "coverPattern": "<meta\\s+property=\"og:image\"\\s+content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<meta\\s+property=\"com-linewebtoon:webtoon:author\"\\s+content=\"(?P<author>[^\"]+)\"",
+  "genrePattern": "<h2\\s+class=\"genre[^\"]*\"[^>]*>(?P<genre>[^<]+)</h2>",
+  "descriptionPattern": "<meta\\s+property=\"og:description\"\\s+content=\"(?P<description>[^\"]+)\"",
+  "chapterPattern": "<a\\s+href=\"(?P<id>https?://[^\"]+/viewer\\?title_no=\\d+&episode_no=\\d+)\"[^>]*class=\"detail_list_link\"[\\s\\S]{0,400}?<span class=\"subj\"><span>(?P<name>[^<]+)</span>",
+  "chapterSort": "number",
+  "pagePattern": "class=\"_images\"[^>]*data-url=\"(?P<src>https?://webtoon-phinf\\.pstatic\\.net/[^\"]+)",
+  "pageReferer": "{chapter}",
+  "impersonate": "chrome",
+  "meta": {
+    "official": true,
+    "site": "https://www.webtoons.com",
+    "logo": "https://webtoons-static.pstatic.net/image/favicon/favicon.ico?dt=2017082301",
+    "groups": [
+      {
+        "label": "来源",
+        "values": [
+          "官方"
+        ]
+      },
+      {
+        "label": "语言",
+        "values": [
+          "繁体中文",
+          "英文"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "条漫",
+          "繁体中文",
+          "英文"
+        ]
+      }
+    ]
+  },
+  "enabled": true,
+  "filters": [
+    {
+      "label": "排行榜",
+      "key": "rank",
+      "options": [
+        {
+          "label": "今日漫畫",
+          "path": "/zh-hant/"
+        },
+        {
+          "label": "即時熱門",
+          "path": "/zh-hant/ranking/trending"
+        },
+        {
+          "label": "人氣排行榜",
+          "path": "/zh-hant/ranking/popular"
+        },
+        {
+          "label": "分類人氣排行榜",
+          "path": "/zh-hant/ranking/originals"
+        }
+      ]
+    }
+  ]
+}

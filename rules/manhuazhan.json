@@ -1,0 +1,236 @@
+{
+  "id": "manhuazhan",
+  "name": "漫画栈",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.mh03.com",
+  "sites": [
+    "https://www.mh03.com",
+    "https://www.60ti.com"
+  ],
+  "listPath": "/category/",
+  "filterPath": "/category{topic}{finish}{order}",
+  "searchPath": "/search?key={q}",
+  "listPattern": "(?=<(?:div|a)[^>]*class=\"comic-item\")(?=[\\s\\S]{0,1000}?href=\"(?P<id>/comic_[^\"]+)\")<(?:div|a)[^>]*class=\"comic-item\"[^>]*>[\\s\\S]{0,300}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+?)(?:\\s+漫画)?\"[^>]*>[\\s\\S]{0,600}?<h3",
+  "searchPattern": "(?=<(?:div|a)[^>]*class=\"comic-item\")(?=[\\s\\S]{0,1000}?href=\"(?P<id>/comic_[^\"]+)\")<(?:div|a)[^>]*class=\"comic-item\"[^>]*>[\\s\\S]{0,300}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[^>]*alt=\"(?P<title>[^\"]+?)(?:\\s+漫画)?\"[^>]*>[\\s\\S]{0,600}?<h3",
+  "titlePattern": "<h1>\\s*《?(?P<title>[^<》]+?)》?\\s*</h1>",
+  "coverPattern": "<div class=\"comic-cover-large\">[\\s\\S]{0,200}?<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "作者：\\s*(?P<author>[^<]+?)\\s*</span>",
+  "genrePattern": "<div class=\"comic-tags\">\\s*<span class=\"tag\">\\s*(?P<genre>[^<]+?)\\s*</span>",
+  "genreSeparator": "\\s+",
+  "statusPattern": "<span class=\"tag\">[^<]*</span>\\s*<span class=\"tag\">\\s*(?P<status>[^<]+?)\\s*</span>",
+  "descriptionPattern": "<div class=\"comic-description\">[\\s\\S]{0,300}?<p>(?P<description>[^<]+)</p>",
+  "publishedPattern": "\"datePublished\"\\s*:\\s*\"(?P<published>[^\"]+)\"",
+  "updatedPattern": "\"datePublished\"\\s*:\\s*\"(?P<updated>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<div class=\"chapter-item\">\\s*<a href=\"(?P<id>/chapter_\\d+_\\d+\\.html)\">(?P<name>[^<]+)</a>",
+  "pagesPath": "{chapter}",
+  "pagePattern": "<img[^>]+src=\"(?P<src>[^\"]+)\"[^>]+class=\"comic-image",
+  "filters": [
+    {
+      "label": "题材",
+      "key": "topic",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "热血",
+          "value": "/tags/6"
+        },
+        {
+          "label": "冒险",
+          "value": "/tags/7"
+        },
+        {
+          "label": "科幻",
+          "value": "/tags/8"
+        },
+        {
+          "label": "霸总",
+          "value": "/tags/9"
+        },
+        {
+          "label": "玄幻",
+          "value": "/tags/10"
+        },
+        {
+          "label": "校园",
+          "value": "/tags/11"
+        },
+        {
+          "label": "修真",
+          "value": "/tags/12"
+        },
+        {
+          "label": "搞笑",
+          "value": "/tags/13"
+        },
+        {
+          "label": "穿越",
+          "value": "/tags/14"
+        },
+        {
+          "label": "后宫",
+          "value": "/tags/15"
+        },
+        {
+          "label": "恋爱",
+          "value": "/tags/17"
+        },
+        {
+          "label": "悬疑",
+          "value": "/tags/18"
+        },
+        {
+          "label": "古风",
+          "value": "/tags/28"
+        },
+        {
+          "label": "都市",
+          "value": "/tags/31"
+        },
+        {
+          "label": "灵异",
+          "value": "/tags/26"
+        },
+        {
+          "label": "纯爱",
+          "value": "/tags/54"
+        },
+        {
+          "label": "剧情",
+          "value": "/tags/55"
+        },
+        {
+          "label": "逆袭",
+          "value": "/tags/56"
+        },
+        {
+          "label": "奇幻",
+          "value": "/tags/60"
+        },
+        {
+          "label": "格斗",
+          "value": "/tags/69"
+        },
+        {
+          "label": "大女主",
+          "value": "/tags/80"
+        },
+        {
+          "label": "异能",
+          "value": "/tags/84"
+        },
+        {
+          "label": "重生",
+          "value": "/tags/94"
+        },
+        {
+          "label": "系统",
+          "value": "/tags/114"
+        },
+        {
+          "label": "修仙",
+          "value": "/tags/134"
+        },
+        {
+          "label": "战斗",
+          "value": "/tags/109"
+        }
+      ]
+    },
+    {
+      "label": "状态",
+      "key": "finish",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载中",
+          "value": "/finish/1"
+        },
+        {
+          "label": "已完结",
+          "value": "/finish/2"
+        }
+      ]
+    },
+    {
+      "label": "排序",
+      "key": "order",
+      "options": [
+        {
+          "label": "默认",
+          "value": ""
+        },
+        {
+          "label": "热门人气",
+          "value": "/order/hits"
+        },
+        {
+          "label": "最新更新",
+          "value": "/order/addtime"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "site": "",
+    "logo": "https://www.manhuazhan.com/static/img/favicon.ico",
+    "official": false,
+    "groups": [
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "热血",
+          "冒险",
+          "科幻",
+          "霸总",
+          "玄幻",
+          "校园",
+          "修真",
+          "搞笑",
+          "穿越",
+          "后宫",
+          "恋爱",
+          "悬疑",
+          "古风",
+          "都市",
+          "灵异",
+          "纯爱",
+          "剧情",
+          "逆袭",
+          "奇幻",
+          "格斗",
+          "大女主",
+          "异能",
+          "重生",
+          "系统",
+          "修仙",
+          "战斗"
+        ]
+      },
+      {
+        "label": "状态",
+        "values": [
+          "全部",
+          "连载中",
+          "已完结"
+        ]
+      },
+      {
+        "label": "排序",
+        "values": [
+          "默认",
+          "热门人气",
+          "最新更新"
+        ]
+      }
+    ]
+  }
+}

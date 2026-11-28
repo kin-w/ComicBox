@@ -1,0 +1,228 @@
+{
+  "id": "hitomi",
+  "version": 1,
+  "name": "Hitomi",
+  "baseUrl": "https://hitomi.la",
+  "sites": [
+    "https://hitomi.la"
+  ],
+  "headers": {
+    "Referer": "https://hitomi.la/"
+  },
+  "searchApi": {
+    "steps": [
+      {
+        "op": "script",
+        "assign": {
+          "ns": "split(q, ':')[0] if find(q, ':') >= 0 else ('language' if not q else 'female')",
+          "term": "slice(q, find(q, ':') + 1) if find(q, ':') >= 0 else (q if q else 'chinese')",
+          "ty": "get(filters, 'type')",
+          "idx": "'type/' + ty + '-all.nozomi' if ty else ('index-' + term + '.nozomi' if ns == 'language' else ('type/' + term + '-all.nozomi' if ns == 'type' else 'tag/' + ns + ':' + term + '-all.nozomi'))"
+        }
+      },
+      {
+        "op": "fetch",
+        "url": "https://ltn.gold-usergeneratedcontent.net/n/{idx}",
+        "binary": true,
+        "into": "rawids"
+      },
+      {
+        "op": "binaryInts",
+        "from": "rawids",
+        "into": "ids",
+        "size": 4,
+        "endian": "big",
+        "min": 1000000,
+        "limit": 25
+      },
+      {
+        "op": "map",
+        "over": "ids",
+        "as": "nid",
+        "steps": [
+          {
+            "op": "fetch",
+            "url": "https://ltn.gold-usergeneratedcontent.net/galleryblock/{nid}.html",
+            "into": "blk"
+          },
+          {
+            "op": "regex",
+            "from": "blk",
+            "pattern": "<h1 class=\"lillie\"><a href=\"[^\"]*?-(?P<gid>\\d+)\\.html\">(?P<title>[^<]+)</a>",
+            "into": "m1"
+          },
+          {
+            "op": "regex",
+            "from": "blk",
+            "pattern": "data-src=\"(?P<cover>//[^\"]+)\"",
+            "into": "m2"
+          },
+          {
+            "op": "regex",
+            "from": "blk",
+            "pattern": "<div class=\"artist-list\">[\\s\\S]{0,300}?<li><a[^>]*>(?P<author>[^<]+)</a>",
+            "into": "m3"
+          },
+          {
+            "op": "emit",
+            "value": "https://hitomi.la/galleries/{m1.gid}.html\t{m1.title}\t{m2.cover}\t{m3.author}"
+          }
+        ]
+      }
+    ]
+  },
+  "detailUrl": "https://ltn.gold-usergeneratedcontent.net/galleryblock/{id}.html",
+  "titlePattern": "<h1 class=\"lillie\"><a[^>]*>(?P<title>[^<]+)</a>",
+  "coverPattern": "data-src=\"(?P<cover>//[^\"]+)\"",
+  "authorPattern": "<div class=\"artist-list\">[\\s\\S]{0,300}?<li><a[^>]*>(?P<author>[^<]+)</a>",
+  "genrePattern": "<li><a href=\"/tag/[^\"]*\">(?P<genre>[^<]+)</a></li>",
+  "publishedPattern": "data-posted=\"(?P<published>[^\"]+)\"",
+  "chaptersApi": {
+    "match": "/galleries/(?P<gid>\\d+)",
+    "url": "https://ltn.gold-usergeneratedcontent.net/galleries/{gid}.js",
+    "jsonPrefix": "var galleryinfo = ",
+    "jsonSuffix": ";",
+    "list": "files",
+    "id": "hash",
+    "name": "name",
+    "chapterUrl": "{base}/galleries/{gid}/{hash}"
+  },
+  "pageApi": {
+    "match": "/galleries/(?P<gid>\\d+)",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "https://ltn.gold-usergeneratedcontent.net/galleries/{gid}.js",
+        "into": "js"
+      },
+      {
+        "op": "regex",
+        "from": "js",
+        "pattern": "var galleryinfo = (?P<json>\\{[\\s\\S]*\\});?",
+        "into": "gm"
+      },
+      {
+        "op": "get",
+        "from": "gm",
+        "path": "json",
+        "into": "gj"
+      },
+      {
+        "op": "json",
+        "from": "gj",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "files",
+        "into": "files"
+      },
+      {
+        "op": "fetch",
+        "url": "https://ltn.gold-usergeneratedcontent.net/gg.js",
+        "into": "ggjs"
+      },
+      {
+        "op": "regex",
+        "from": "ggjs",
+        "pattern": "b: '([^']+)'",
+        "into": "bm"
+      },
+      {
+        "op": "get",
+        "from": "bm",
+        "path": "1",
+        "into": "b"
+      },
+      {
+        "op": "loop",
+        "over": "files",
+        "var": "f",
+        "steps": [
+          {
+            "op": "regex",
+            "from": "f.hash",
+            "pattern": "([0-9a-f]{2})([0-9a-f])$",
+            "into": "hm"
+          },
+          {
+            "op": "script",
+            "assign": {
+              "s": "int('0x' + hm['2'] + hm['1'])"
+            }
+          },
+          {
+            "op": "script",
+            "assign": {
+              "sub": "1 if find(ggjs, 'case ' + str(s) + ':') >= 0 else 2"
+            }
+          },
+          {
+            "op": "emit",
+            "value": "https://w{sub}.gold-usergeneratedcontent.net/{b}{s}/{f.hash}.webp"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "official": false,
+    "site": "https://hitomi.la",
+    "groups": [
+      {
+        "label": "搜索",
+        "values": [
+          "命名空间标签",
+          "如 female:futanari",
+          "language:chinese"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "doujinshi",
+          "imageset",
+          "manga",
+          "artist CG"
+        ]
+      }
+    ],
+    "logo": "https://ltn.gold-usergeneratedcontent.net/favicon-192x192.png"
+  },
+  "enabled": true,
+  "filters": [
+    {
+      "label": "分类",
+      "key": "type",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "同人誌",
+          "value": "doujinshi"
+        },
+        {
+          "label": "圖集",
+          "value": "imageset"
+        },
+        {
+          "label": "漫畫",
+          "value": "manga"
+        },
+        {
+          "label": "插畫",
+          "value": "artistcg"
+        },
+        {
+          "label": "動畫",
+          "value": "anime"
+        }
+      ]
+    }
+  ],
+  "singleChapter": true,
+  "singleChapterName": "全一册"
+}

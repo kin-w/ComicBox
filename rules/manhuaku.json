@@ -1,0 +1,560 @@
+{
+  "id": "manhuaku",
+  "name": "漫画库",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.manhuaku.com.cn",
+  "searchPath": "/search?query={q}",
+  "listPath": "/categories",
+  "filterPath": "/categories",
+  "listPattern": "<a class=\"book\" href=\"(?P<id>/comic/\\d+\\.html)\">\\s*<div class=\"thumb\"[^>]*aria-label=\"(?P<title>[^\"]+?)\"[^>]*style=\"background-image:url\\('(?P<cover>[^']+)'\\)\"[^>]*>\\s*</div>\\s*<h3>[^<]*</h3>\\s*</a>",
+  "titlePattern": "<div class=\"profile-title\">\\s*<h1>\\s*(?P<title>[^<]+?)\\s*</h1>",
+  "coverPattern": "<div class=\"cover\"[^>]*style=\"background-image:url\\('(?P<cover>[^']+)'\\)\"",
+  "authorPattern": "<b>作者：</b>\\s*(?P<author>[^<]+?)\\s*</p>",
+  "statusPattern": "<div class=\"profile-title\">[\\s\\S]{0,400}?<span>\\s*(?P<status>[^<]+?)\\s*</span>",
+  "typePattern": "<b>类型：</b>\\s*(?P<type>[^<]+?)\\s*</p>",
+  "genrePattern": "<div class=\"profile-tags\">\\s*(?P<genre>[\\s\\S]*?)</div>",
+  "descriptionPattern": "<p class=\"profile-desc\">\\s*(?P<description>[^<]+?)\\s*</p>",
+  "updatedPattern": "<b>更新：</b>\\s*<time[^>]*datetime=\"(?P<updated>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "accessWindow": 120,
+  "pagesPath": "{chapter}",
+  "pageApi": {
+    "match": "/chapter/(?P<cid>\\d+)-(?P<chap>\\d+)\\.html",
+    "url": "{chapter}",
+    "referer": "{chapter}",
+    "minPages": 1,
+    "maxPages": 2000,
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{chapter}",
+        "referer": "{chapter}",
+        "into": "text"
+      },
+      {
+        "op": "regex",
+        "from": "text",
+        "into": "tp",
+        "pattern": "var\\s+totalPages\\s*=\\s*parseInt\\('(?P<total>\\d+)'\\)"
+      },
+      {
+        "op": "regex",
+        "from": "text",
+        "into": "iu",
+        "pattern": "var\\s+imgBaseUrl\\s*=\\s*'(?P<dir>[^']*)'\\s*\\+\\s*\\(\\s*'(?P<uuid>[^']*)'"
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "tp.total",
+          "truthy": true
+        },
+        "then": [
+          {
+            "op": "set",
+            "into": "prefix",
+            "value": "{iu.dir}{iu.uuid}/"
+          },
+          {
+            "op": "loop",
+            "var": "i",
+            "start": 1,
+            "end": "{tp.total}",
+            "max": "{maxPages}",
+            "steps": [
+              {
+                "op": "emit",
+                "value": "{prefix}{i}.webp"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pagePatternStrict": true,
+  "pageReferer": "{chapter}",
+  "filters": [
+    {
+      "label": "分类",
+      "key": "category",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "日本漫画",
+          "value": "1"
+        },
+        {
+          "label": "韩国漫画",
+          "value": "2"
+        },
+        {
+          "label": "大陆漫画",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "label": "题材",
+      "key": "tag",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "节操",
+          "value": "1"
+        },
+        {
+          "label": "冒險",
+          "value": "2"
+        },
+        {
+          "label": "轻小说",
+          "value": "3"
+        },
+        {
+          "label": "爱情",
+          "value": "4"
+        },
+        {
+          "label": "魔幻",
+          "value": "5"
+        },
+        {
+          "label": "冒险",
+          "value": "6"
+        },
+        {
+          "label": "轻改",
+          "value": "7"
+        },
+        {
+          "label": "竞技",
+          "value": "8"
+        },
+        {
+          "label": "励志",
+          "value": "9"
+        },
+        {
+          "label": "奇幻",
+          "value": "10"
+        },
+        {
+          "label": "校园",
+          "value": "11"
+        },
+        {
+          "label": "搞笑",
+          "value": "12"
+        },
+        {
+          "label": "欢乐",
+          "value": "13"
+        },
+        {
+          "label": "萌系",
+          "value": "14"
+        },
+        {
+          "label": "热血",
+          "value": "15"
+        },
+        {
+          "label": "悬疑",
+          "value": "16"
+        },
+        {
+          "label": "性转",
+          "value": "17"
+        },
+        {
+          "label": "历史",
+          "value": "18"
+        },
+        {
+          "label": "战争",
+          "value": "19"
+        },
+        {
+          "label": "伪娘",
+          "value": "20"
+        },
+        {
+          "label": "格斗",
+          "value": "21"
+        },
+        {
+          "label": "科幻",
+          "value": "22"
+        },
+        {
+          "label": "后宫",
+          "value": "23"
+        },
+        {
+          "label": "生活",
+          "value": "24"
+        },
+        {
+          "label": "百合",
+          "value": "25"
+        },
+        {
+          "label": "四格",
+          "value": "26"
+        },
+        {
+          "label": "音乐",
+          "value": "27"
+        },
+        {
+          "label": "舞蹈",
+          "value": "28"
+        },
+        {
+          "label": "美食",
+          "value": "29"
+        },
+        {
+          "label": "职场",
+          "value": "30"
+        },
+        {
+          "label": "灵异",
+          "value": "31"
+        },
+        {
+          "label": "惊悚",
+          "value": "32"
+        },
+        {
+          "label": "治愈",
+          "value": "33"
+        },
+        {
+          "label": "耽美",
+          "value": "34"
+        },
+        {
+          "label": "重生",
+          "value": "35"
+        },
+        {
+          "label": "异界",
+          "value": "36"
+        },
+        {
+          "label": "机战",
+          "value": "37"
+        },
+        {
+          "label": "恐怖",
+          "value": "38"
+        },
+        {
+          "label": "末世",
+          "value": "39"
+        },
+        {
+          "label": "末日",
+          "value": "40"
+        },
+        {
+          "label": "战斗",
+          "value": "41"
+        },
+        {
+          "label": "玄幻",
+          "value": "42"
+        },
+        {
+          "label": "穿越",
+          "value": "43"
+        },
+        {
+          "label": "游戏",
+          "value": "44"
+        },
+        {
+          "label": "都市",
+          "value": "45"
+        },
+        {
+          "label": "系统",
+          "value": "46"
+        },
+        {
+          "label": "修仙",
+          "value": "47"
+        },
+        {
+          "label": "诡异",
+          "value": "48"
+        },
+        {
+          "label": "复仇",
+          "value": "49"
+        },
+        {
+          "label": "宫廷",
+          "value": "50"
+        },
+        {
+          "label": "女主",
+          "value": "51"
+        },
+        {
+          "label": "异能",
+          "value": "52"
+        },
+        {
+          "label": "逆袭",
+          "value": "53"
+        },
+        {
+          "label": "武侠",
+          "value": "54"
+        },
+        {
+          "label": "侦探",
+          "value": "55"
+        },
+        {
+          "label": "舰娘",
+          "value": "56"
+        },
+        {
+          "label": "AA",
+          "value": "57"
+        },
+        {
+          "label": "生存",
+          "value": "58"
+        },
+        {
+          "label": "转生",
+          "value": "59"
+        },
+        {
+          "label": "东方",
+          "value": "60"
+        },
+        {
+          "label": "长篇",
+          "value": "61"
+        },
+        {
+          "label": "仙侠",
+          "value": "62"
+        },
+        {
+          "label": "言情",
+          "value": "63"
+        },
+        {
+          "label": "性转换",
+          "value": "64"
+        },
+        {
+          "label": "病娇",
+          "value": "65"
+        },
+        {
+          "label": "魔法",
+          "value": "66"
+        },
+        {
+          "label": "歡樂向",
+          "value": "67"
+        },
+        {
+          "label": "推理",
+          "value": "68"
+        },
+        {
+          "label": "愛情",
+          "value": "69"
+        },
+        {
+          "label": "宅系",
+          "value": "70"
+        },
+        {
+          "label": "TL",
+          "value": "71"
+        },
+        {
+          "label": "C105",
+          "value": "72"
+        },
+        {
+          "label": "C108",
+          "value": "73"
+        },
+        {
+          "label": "爱倩",
+          "value": "74"
+        },
+        {
+          "label": "古风",
+          "value": "75"
+        },
+        {
+          "label": "其他",
+          "value": "76"
+        },
+        {
+          "label": "神鬼",
+          "value": "77"
+        },
+        {
+          "label": "网游",
+          "value": "78"
+        }
+      ]
+    },
+    {
+      "label": "进度",
+      "key": "status",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "连载中",
+          "value": "1"
+        },
+        {
+          "label": "已完结",
+          "value": "2"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "site": "https://www.manhuaku.com.cn",
+    "official": false,
+    "logo": "https://www.manhuaku.com.cn/resource/favicon.ico",
+    "groups": [
+      {
+        "label": "分类",
+        "values": [
+          "全部",
+          "日本漫画",
+          "韩国漫画",
+          "大陆漫画"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "节操",
+          "冒險",
+          "轻小说",
+          "爱情",
+          "魔幻",
+          "冒险",
+          "轻改",
+          "竞技",
+          "励志",
+          "奇幻",
+          "校园",
+          "搞笑",
+          "欢乐",
+          "萌系",
+          "热血",
+          "悬疑",
+          "性转",
+          "历史",
+          "战争",
+          "伪娘",
+          "格斗",
+          "科幻",
+          "后宫",
+          "生活",
+          "百合",
+          "四格",
+          "音乐",
+          "舞蹈",
+          "美食",
+          "职场",
+          "灵异",
+          "惊悚",
+          "治愈",
+          "耽美",
+          "重生",
+          "异界",
+          "机战",
+          "恐怖",
+          "末世",
+          "末日",
+          "战斗",
+          "玄幻",
+          "穿越",
+          "游戏",
+          "都市",
+          "系统",
+          "修仙",
+          "诡异",
+          "复仇",
+          "宫廷",
+          "女主",
+          "异能",
+          "逆袭",
+          "武侠",
+          "侦探",
+          "舰娘",
+          "AA",
+          "生存",
+          "转生",
+          "东方",
+          "长篇",
+          "仙侠",
+          "言情",
+          "性转换",
+          "病娇",
+          "魔法",
+          "歡樂向",
+          "推理",
+          "愛情",
+          "宅系",
+          "TL",
+          "C105",
+          "C108",
+          "爱倩",
+          "古风",
+          "其他",
+          "神鬼",
+          "网游"
+        ]
+      },
+      {
+        "label": "进度",
+        "values": [
+          "全部",
+          "连载中",
+          "已完结"
+        ]
+      }
+    ]
+  },
+  "chaptersApi": {
+    "match": "/comic/(?P<cid>\\d+)\\.html",
+    "url": "{base}/comic/{cid}",
+    "method": "POST",
+    "list": "data.chapters",
+    "name": "chapterName",
+    "order": "id",
+    "number": "chapterName",
+    "chapterUrl": "{base}/chapter/{contentId}-{id}.html"
+  }
+}

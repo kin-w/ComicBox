@@ -1,0 +1,115 @@
+{
+  "id": "mangaread",
+  "name": "MangaRead",
+  "version": 1,
+  "enabled": true,
+  "baseUrl": "https://www.mangaread.org",
+  "searchPath": "/?s={q}&post_type=wp-manga",
+  "listPath": "/manga/",
+  "searchPattern": "<div class=\"tab-thumb c-image-hover\">\\s*<a href=\"(?P<id>[^\"]+)\" title=\"(?P<title>[^\"]+)\">\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "listPattern": "<div id=\"manga-item-\\d+\"[^>]*>\\s*<a href=\"(?P<id>[^\"]+)\" title=\"(?P<title>[^\"]+)\">\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+  "detailPattern": "<div class=\"post-title\">[\\s\\S]{0,300}?<h1>\\s*(?P<title>[^<]+)",
+  "coverPattern": "<meta property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "authorPattern": "<h5>\\s*Author\\(s\\)\\s*</h5>[\\s\\S]{0,300}?<div class=\"author-content\">\\s*<a[^>]*>(?P<author>[^<]+)",
+  "statusPattern": "<div class=\"post-status\">[\\s\\S]{0,1500}?<h5>\\s*Status\\s*</h5>\\s*</div>\\s*<div class=\"summary-content\">\\s*(?P<status>[^<]+)",
+  "genrePattern": "<div class=\"genres-content\">\\s*(?P<genre>[\\s\\S]*?)</div>",
+  "descriptionPattern": "<meta property=\"og:description\" content=\"(?P<description>[^\"]+)\"",
+  "chaptersPath": "{id}",
+  "chapterPattern": "<li class=\"wp-manga-chapter[^\"]*\">\\s*<a href=\"(?P<id>[^\"]+)\">\\s*(?P<name>[^<]+)",
+  "pagesPath": "{chapter}",
+  "pagePattern": "(?P<src>https?://[^\\s\"']+/wp-content/uploads/WP-manga/data/[^\\s\"']+)",
+  "pageReferer": "{chapter}",
+  "statusMap": {
+    "OnGoing": "连载中",
+    "Ongoing": "连载中",
+    "Completed": "已完结"
+  },
+  "meta": {
+    "site": "https://www.mangaread.org",
+    "official": false,
+    "logo": "https://www.mangaread.org/favicon.ico",
+    "groups": []
+  },
+  "searchApi": {
+    "steps": [
+      {
+        "op": "script",
+        "assign": {
+          "qq": "replace('one piece' if find(q, '海贼王') >= 0 else q, ' ', '+')"
+        }
+      },
+      {
+        "op": "fetch",
+        "url": "{base}/?s={qq}&post_type=wp-manga",
+        "into": "html",
+        "optional": true
+      },
+      {
+        "op": "regex",
+        "from": "html",
+        "pattern": "<div class=\"tab-thumb c-image-hover\">\\s*<a href=\"(?P<id>[^\"]+)\" title=\"(?P<title>[^\"]+)\">\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+        "all": true,
+        "into": "items",
+        "optional": true
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "items",
+          "empty": true
+        },
+        "then": [
+          {
+            "op": "fetch",
+            "url": "{base}/manga/",
+            "into": "html",
+            "optional": true
+          },
+          {
+            "op": "regex",
+            "from": "html",
+            "pattern": "<div id=\"manga-item-\\d+\"[^>]*>\\s*<a href=\"(?P<id>[^\"]+)\" title=\"(?P<title>[^\"]+)\">\\s*<img[^>]+src=\"(?P<cover>[^\"]+)\"",
+            "all": true,
+            "into": "items",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "op": "map",
+        "over": "items",
+        "as": "item",
+        "steps": [
+          {
+            "op": "get",
+            "from": "item",
+            "path": "id",
+            "into": "sid"
+          },
+          {
+            "op": "get",
+            "from": "item",
+            "path": "title",
+            "into": "title"
+          },
+          {
+            "op": "get",
+            "from": "item",
+            "path": "cover",
+            "into": "cover"
+          },
+          {
+            "op": "script",
+            "assign": {
+              "rec": "sid + '\\t' + title + '\\t' + cover"
+            }
+          },
+          {
+            "op": "emit",
+            "from": "rec"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "id": "baozimh",
+  "name": "包子漫画",
+  "version": 1,
+  "baseUrl": "https://baozimh.org",
+  "sites": [
+    "https://baozimh.org",
+    "https://bzmh.org",
+    "https://m.g-mh.org",
+    "https://g-mh.org",
+    "https://cn.bzmgcn.com",
+    "https://cn.bzmanga.com",
+    "https://cn.czmanga.com",
+    "https://cn.webmota.com"
+  ],
+  "meta": {
+    "site": "https://baozimh.org",
+    "official": false,
+    "logo": "https://baozimh.org/pwa-192x192.png",
+    "regions": [
+      "国漫",
+      "日漫",
+      "韩漫",
+      "欧美",
+      "其他"
+    ],
+    "statuses": [
+      "連載中",
+      "已完結"
+    ],
+    "categories": [
+      "复仇",
+      "古风",
+      "奇幻",
+      "逆袭",
+      "异能",
+      "宅向",
+      "穿越",
+      "热血",
+      "纯爱",
+      "系统",
+      "重生",
+      "冒险",
+      "灵异",
+      "大女主",
+      "剧情",
+      "恋爱",
+      "玄幻",
+      "女神",
+      "科幻",
+      "魔幻",
+      "推理",
+      "猎奇",
+      "治愈",
+      "都市",
+      "异形",
+      "青春",
+      "末日",
+      "悬疑",
+      "修仙",
+      "战斗"
+    ],
+    "types": [],
+    "groups": [
+      {
+        "label": "地区",
+        "values": [
+          "全部",
+          "国漫",
+          "日漫",
+          "韩漫",
+          "欧美",
+          "其他"
+        ]
+      },
+      {
+        "label": "题材",
+        "values": [
+          "全部",
+          "复仇",
+          "古风",
+          "奇幻",
+          "逆袭",
+          "异能",
+          "宅向",
+          "穿越",
+          "热血",
+          "纯爱",
+          "系统",
+          "重生",
+          "冒险",
+          "灵异",
+          "大女主",
+          "剧情",
+          "恋爱",
+          "玄幻",
+          "女神",
+          "科幻",
+          "魔幻",
+          "推理",
+          "猎奇",
+          "治愈",
+          "都市",
+          "异形",
+          "青春",
+          "末日",
+          "悬疑",
+          "修仙",
+          "战斗"
+        ]
+      }
+    ]
+  },
+  "filters": [
+    {
+      "label": "地区",
+      "key": "region",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "国漫",
+          "path": "/manga-genre/cn"
+        },
+        {
+          "label": "日漫",
+          "path": "/manga-genre/jp"
+        },
+        {
+          "label": "韩漫",
+          "path": "/manga-genre/kr"
+        },
+        {
+          "label": "欧美",
+          "path": "/manga-genre/ou-mei"
+        },
+        {
+          "label": "其他",
+          "path": "/manga-genre/qita"
+        }
+      ]
+    },
+    {
+      "label": "题材",
+      "key": "tag",
+      "options": [
+        {
+          "label": "全部",
+          "value": ""
+        },
+        {
+          "label": "复仇",
+          "path": "/manga-tag/fuchou"
+        },
+        {
+          "label": "古风",
+          "path": "/manga-tag/gufeng"
+        },
+        {
+          "label": "奇幻",
+          "path": "/manga-tag/qihuan"
+        },
+        {
+          "label": "逆袭",
+          "path": "/manga-tag/nixi"
+        },
+        {
+          "label": "异能",
+          "path": "/manga-tag/yineng"
+        },
+        {
+          "label": "宅向",
+          "path": "/manga-tag/zhaixiang"
+        },
+        {
+          "label": "穿越",
+          "path": "/manga-tag/chuanyue"
+        },
+        {
+          "label": "热血",
+          "path": "/manga-tag/rexue"
+        },
+        {
+          "label": "纯爱",
+          "path": "/manga-tag/chunai"
+        },
+        {
+          "label": "系统",
+          "path": "/manga-tag/xitong"
+        },
+        {
+          "label": "重生",
+          "path": "/manga-tag/zhongsheng"
+        },
+        {
+          "label": "冒险",
+          "path": "/manga-tag/maoxian"
+        },
+        {
+          "label": "灵异",
+          "path": "/manga-tag/lingyi"
+        },
+        {
+          "label": "大女主",
+          "path": "/manga-tag/danvzhu"
+        },
+        {
+          "label": "剧情",
+          "path": "/manga-tag/juqing"
+        },
+        {
+          "label": "恋爱",
+          "path": "/manga-tag/lianai"
+        },
+        {
+          "label": "玄幻",
+          "path": "/manga-tag/xuanhuan"
+        },
+        {
+          "label": "女神",
+          "path": "/manga-tag/nvshen"
+        },
+        {
+          "label": "科幻",
+          "path": "/manga-tag/kehuan"
+        },
+        {
+          "label": "魔幻",
+          "path": "/manga-tag/mohuan"
+        },
+        {
+          "label": "推理",
+          "path": "/manga-tag/tuili"
+        },
+        {
+          "label": "猎奇",
+          "path": "/manga-tag/lieqi"
+        },
+        {
+          "label": "治愈",
+          "path": "/manga-tag/zhiyu"
+        },
+        {
+          "label": "都市",
+          "path": "/manga-tag/doushi"
+        },
+        {
+          "label": "异形",
+          "path": "/manga-tag/yixing"
+        },
+        {
+          "label": "青春",
+          "path": "/manga-tag/qingchun"
+        },
+        {
+          "label": "末日",
+          "path": "/manga-tag/mori"
+        },
+        {
+          "label": "悬疑",
+          "path": "/manga-tag/xuanyi"
+        },
+        {
+          "label": "修仙",
+          "path": "/manga-tag/xiuxian"
+        },
+        {
+          "label": "战斗",
+          "path": "/manga-tag/zhandou"
+        }
+      ]
+    }
+  ],
+  "searchPath": "/s?q={q}",
+  "listPath": "/manga",
+  "listPattern": "<a href=\"(?P<id>/manga/[^\"]+)\"[^>]*>[\\s\\S]{0,600}?<img[^>]+src=\"(?P<cover>[^\"]+)\"[\\s\\S]{0,400}?<h3[^>]*>(?P<title>[^<]+)</h3>",
+  "detailPattern": "<h1[^>]*>\\s*(?P<title>[^<]+)[\\s\\S]{0,300}?<span[^>]*>\\s*(?P<status>連載中|已完結|连载中|已完结)",
+  "coverPattern": "<meta property=\"og:image\" content=\"(?P<cover>[^\"]+)\"",
+  "descriptionPattern": "<p class=\"text-sm text-foreground/90[^\"]*\"[^>]*>\\s*(?P<description>[^<]+)",
+  "authorPattern": "作者：</span>\\s*<a[^>]*>\\s*<span>\\s*(?P<author>[^<,]+?)\\s*,?\\s*</span>",
+  "regionPattern": "[类類]型：</span>\\s*<a href=\"/manga-genre/(?:cn|jp|kr|ou-mei|qita)\"[^>]*>\\s*<span>\\s*(?P<region>[^,<]+)",
+  "typePattern": "[类類]型：</span>[\\s\\S]{0,400}?<a href=\"/manga-genre/hots\"[^>]*>\\s*<span>\\s*(?P<type>[^<]+)",
+  "genrePattern": "<a href=\"/manga-tag/[^\"]*\"[^>]*>\\s*<span[^>]*>\\s*#?\\s*(?P<genre>[^<]+)",
+  "chaptersApi": {
+    "matchUrl": "/chapterlist/{slug}",
+    "matchFallbackUrl": "{base}/manga/{slug}",
+    "match": "data-mid=\"(?P<mid>\\d+)\"",
+    "url": "https://v2.apikk.top/api/manga/get?mid={mid}&mode=all",
+    "list": "data.chapters",
+    "name": "attributes.title",
+    "order": "attributes.order",
+    "chapterUrl": "/manga/{slug}/{attributes.slug}?c={id}"
+  },
+  "pageApi": {
+    "match": "\\?c=(?P<c>\\d+)",
+    "midUrl": "/chapterlist/{slug}",
+    "midFallbackUrl": "{base}/manga/{slug}",
+    "midPattern": "data-mid=\"(?P<mid>\\d+)\"",
+    "url": "https://v2.apikk.top/api/v2/chapter/getinfo?m={mid}&c={c}",
+    "list": "data.info.images",
+    "steps": [
+      {
+        "op": "fetch",
+        "url": "{apiUrl}",
+        "referer": "{chapter}",
+        "into": "text"
+      },
+      {
+        "op": "json",
+        "from": "text",
+        "into": "data"
+      },
+      {
+        "op": "get",
+        "from": "data",
+        "path": "data.info.images",
+        "into": "node"
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "node",
+          "type": "dict"
+        },
+        "then": [
+          {
+            "op": "get",
+            "from": "node",
+            "path": "images",
+            "into": "payload"
+          },
+          {
+            "op": "get",
+            "from": "node",
+            "path": "line",
+            "into": "line",
+            "default": 0
+          }
+        ],
+        "else": [
+          {
+            "op": "set",
+            "from": "node",
+            "into": "payload"
+          },
+          {
+            "op": "set",
+            "value": "0",
+            "into": "line"
+          }
+        ]
+      },
+      {
+        "op": "segmentReorder",
+        "from": "payload",
+        "head": 3,
+        "tail": 2,
+        "markers": [
+          "kD",
+          "W4s"
+        ],
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "into": "mixed"
+      },
+      {
+        "op": "reverseChunks",
+        "from": "mixed",
+        "size": 7,
+        "into": "mixed"
+      },
+      {
+        "op": "translate",
+        "from": "mixed",
+        "into": "packed",
+        "alphaFrom": "_-9876543210abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "alphaTo": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+      },
+      {
+        "op": "decode",
+        "from": "packed",
+        "into": "plain",
+        "urlsafe": true
+      },
+      {
+        "op": "json",
+        "from": "plain",
+        "into": "items"
+      },
+      {
+        "op": "branch",
+        "if": {
+          "var": "line",
+          "equals": 2
+        },
+        "then": [
+          {
+            "op": "set",
+            "value": "https://c-nd2-1.6wm.top",
+            "into": "prefix",
+            "literal": true
+          }
+        ],
+        "else": [
+          {
+            "op": "set",
+            "value": "https://c-nd3-1.6wm.top",
+            "into": "prefix",
+            "literal": true
+          }
+        ]
+      },
+      {
+        "op": "map",
+        "over": "items",
+        "as": "item",
+        "steps": [
+          {
+            "op": "get",
+            "from": "item",
+            "path": "url",
+            "into": "raw"
+          },
+          {
+            "op": "urljoin",
+            "base": "{prefix}",
+            "path": "{raw}",
+            "into": "full"
+          },
+          {
+            "op": "emit",
+            "value": "{full}"
+          }
+        ]
+      }
+    ]
+  },
+  "filterPath": "/manga"
+}
