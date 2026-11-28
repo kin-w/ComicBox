@@ -51,9 +51,40 @@ bash install.sh -p 你的访问密码 -d /path/to/comic -w /path/to/photo -P 778
 
 ### docker compose
 
-```bash
-docker compose up -d --build
+新建 `compose.yaml`（或 `docker-compose.yml`），使用已发布镜像：
+
+```yaml
+services:
+  comicbox:
+    image: ikimi/comicbox:latest
+    container_name: comicbox
+    restart: unless-stopped
+    ports:
+      - 7788:7788
+    environment:
+      TZ: Asia/Shanghai
+      COMIC_PASSWORD: 改成你的访问密码
+      COMIC_DATA: /data
+      COMIC_ROOTS: /comic:/photo
+    volumes:
+      - ./data:/data
+      - ./comic:/comic
+      - ./photo:/photo
+      # 可选：挂载自定义网络源规则
+      # - ./rules:/app/rules:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: 3
 ```
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+如果要从源码构建，把 `image:` 换成 `build: .`，然后执行 `docker compose up -d --build`。
 
 启动后访问 `http://服务器IP:7788`，进入「书库管理」添加 `/comic` 并扫描（漫画），
 再添加 `/photo` 并把类型选为「写真」。
@@ -69,7 +100,7 @@ docker run -d --name comicbox --restart unless-stopped \
   -v ./data:/data \
   -v /volume1/comic:/comic \
   -v /volume1/photo:/photo \
-  comicbox:latest
+  ikimi/comicbox:latest
 ```
 
 ### 升级 / 卸载
